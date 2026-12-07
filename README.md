@@ -6,16 +6,19 @@ intervene on a language direction in the residual stream, and compare the cost w
 
 Vijay Vankadaru and Luan Ye, UC Berkeley. DATASCI 266 final project.
 
-Paper: [`paper/paper.pdf`](paper/paper.pdf)
+Final paper: [`paper/final_paper.pdf`](paper/final_paper.pdf)
+
+Final presentation: [`presentation/final_presentation.pptx`](presentation/final_presentation.pptx)
 
 ## Layout
 
 ```
-data/          build the datasets and the data pack
+data/          raw BangorTalk files, processed files, and the scripts that build them
 experiments/   experiment code, notebook builders, Colab runner
 analysis/      extra analyses from the result files
 results/       tables, run logs and per-item files behind the paper
-paper/         paper source and PDF, table and figure scripts, figures
+paper/         final paper (PDF and LaTeX source), table and figure scripts, figures
+presentation/  final presentation slides
 ```
 
 ## Models
@@ -31,19 +34,29 @@ Larger base models: Gemma-2-9b and Qwen2.5-7B.
 | LinCE | eng-hin | LinCE (Aguilar et al., 2020) |
 | PingPong | six pairs | PingPong (Farhansyah et al., 2026) |
 
-The raw corpora are not in this repo. Download them from their sources and arrange them as
+```
+data/raw/bangor/         BangorTalk downloads (word-level TSVs and CHAT transcripts)
+data/processed/bangor/   utterance files built from them (gzipped JSONL) and the matched pairs
+data/scripts/            build and export scripts
+```
+
+The BangorTalk files are redistributed under GPL v3 or later (see `data/README.md`). LinCE and PingPong are
+not in this repo. Download them from their sources.
+
+To rebuild, unpack and arrange the raw files as
 
 ```
-<raw_root>/extract/<corpus>/<corpus>/*_cgwords.tsv   BangorTalk
-<raw_root>/raw_hf/data/train-*.parquet               LinCE word tags
-<raw_root>/raw_hf_mt/data/train-*.parquet            LinCE parallel
-<raw_root>/raw_pingpong/<subset>/test-*.csv          PingPong
+<raw_root>/extract/<corpus>/<corpus>/*_cgwords.tsv    from data/raw/bangor/<corpus>_tsvs.tar.gz
+<raw_root>/extract/<corpus>_chats/<corpus>/*.cha      from data/raw/bangor/<corpus>_chats.tar.gz
+<raw_root>/raw_hf/data/train-*.parquet                LinCE word tags
+<raw_root>/raw_hf_mt/data/train-*.parquet             LinCE parallel
+<raw_root>/raw_pingpong/<subset>/test-*.csv           PingPong
 ```
 
 Then build the data pack:
 
 ```
-cd data
+cd data/scripts
 python build_all.py <raw_root> <out_dir>
 python validate.py <out_dir>
 python export_pack.py <raw_root> <pack_dir>

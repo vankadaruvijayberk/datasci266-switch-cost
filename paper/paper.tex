@@ -32,10 +32,10 @@ the switch. The cost fades within three words, is nearly absent in randomly init
 similar or higher in larger models. Flipping the preceding context along a single residual-stream direction that
 separates the two languages lowers that word's surprisal by about the size of the cost, and the same flip before a
 monolingual word creates a cost. None of 20 random directions moved the same distance has an effect as large as the
-flip. On the Welsh corpora, however, the drop is smaller than the cost of a switch out of Welsh (the direction of
+flip. On the Welsh corpora the drop is smaller than the cost of a switch out of Welsh (the direction of
 most tested switches), and a control direction lowers surprisal by up to 3.4 bits. The cost is not associated with
-how slowly speakers articulate the same utterances. These results place the difficulty of mixed-language text right
-at the switch point and tie it to one direction of the context.
+how slowly speakers articulate the same utterances. These results place the difficulty of mixed-language text
+at the switch point and in one direction of the context.
 \end{abstract}
 
 \section{Introduction}
@@ -43,10 +43,10 @@ at the switch point and tie it to one direction of the context.
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{fig1_A_wide.pdf}
-\caption{The switch cost falls on the switched-into word (position 0) and fades within three words. Points at 0
-and later are $\beta_0$ to $\beta_3$ of Eq.~(\ref{eq:cost}), relative to words before the first switch (drawn at
-zero). The value at $-1$ comes from a second fit with an added indicator for the word just before the first switch,
-shown for the 2B and 1.5B models (Appendix~\ref{app:cost}). Bars are 95\% intervals over conversations.}
+\caption{The switch cost falls on the switched-into word (position 0) and fades within three words. Points from 0 on
+are $\beta_0$ to $\beta_3$ of Eq.~(\ref{eq:cost}), relative to words before the first switch (drawn at
+zero). The value at $-1$ is from a second fit with an indicator for the word before the first switch
+(2B and 1.5B models, Appendix~\ref{app:cost}). Bars are 95\% intervals.}
 \label{fig:distance}
 \end{figure*}
 
@@ -59,11 +59,11 @@ used controlled mixtures and task accuracy \citep{park2026anchor}. This leaves t
 natural utterance cause difficulty for the model? What inside the model produces that difficulty? Does it mirror the
 difficulty of human speakers on the same utterances?
 
-We study these questions on text written or spoken by bilingual speakers in which every word carries a gold language
-tag \citep{deuchar2014bangor,aguilar2020lince}. The tags fix the position of each switch without a heuristic. We
+We study these questions on text written or spoken by bilingual speakers in which every word carries a language
+tag from the corpus annotators \citep{deuchar2014bangor,aguilar2020lince}. The tags fix the position of each switch without a heuristic. We
 define the \textbf{switch cost} as the extra surprisal, in bits, of the first word after a switch, the
 \emph{switched-into word}. We test what produces this cost by intervening on the context before that word, and we
-compare the cost with how fast speakers produced the same utterances.
+compare the cost with speakers' articulation rate.
 
 Our setup differs from prior work in three ways. First, studies of the latent language of multilingual models read
 out or steer the language of the output
@@ -71,44 +71,39 @@ out or steer the language of the output
 language direction on the prediction of an observed next word in human text. Second, existing studies of
 code-switching in language models compare whole inputs \citep{park2026anchor}, and we locate the difficulty at single
 words. Third, surprisal has been used to predict where bilinguals switch \citep{calvillo2020surprisal}, and we use it
-in the other direction, as the cost of a switch.
+as the cost of a switch.
 
 The primary metric is the switch cost (Section~\ref{sec:methods}), which is also the standard measure of human
 language switching \citep{meuter1999switching}. The study succeeds if (i) the cost is separated from zero and from
 the same measurement on a randomly initialized copy of the model, in every corpus and model family, and (ii) an
-intervention on one direction changes the cost, with an interval that excludes the effect of a matched null
-direction. Both criteria are met.
+intervention on one direction changes the cost, with an interval that excludes the effect of a null
+direction. Both are met.
 
-\textbf{A switch costs 3 to 13 bits, mostly at one word.} The cost falls on the switched-into word and fades over
-the next two words. Randomly initialized models show almost no cost. The larger model of each family pays a similar
-or higher cost.
+\textbf{A switch costs 3 to 13 bits, mostly at one word.} The cost fades over the next two words. Randomly
+initialized models show almost no cost, and the larger models pay a similar or higher cost.
 
 \textbf{One language direction of the context changes the cost.} Reversing the context's coordinate along this
 direction lowers the switched-into word's surprisal by about the size of the cost, and by less than the cost of a
-switch out of Welsh on the two Welsh corpora. The same change before a monolingual word creates a cost. The
-coordinate matters at earlier words in early layers and at the last context word in late layers.
+switch out of Welsh on the Welsh corpora. The same flip before a monolingual word creates a cost.
 
-\textbf{The cost is not associated with articulation rate.} Utterances the model finds surprising at their other
-words were spoken more slowly. Surprisal at the switched-into words shows no such relation.
+\textbf{The cost is not associated with articulation rate.} Speakers produced utterances more slowly when the
+other words surprised the model, and not when the switched-into words did.
 
 \section{Background}
 \label{sec:related}
 
 \textbf{Code-switching in language models.} \citet{park2026anchor} study grammar-forced code-switching
-and compare pooled hidden states of mixed and monolingual questions. \citet{calvillo2020surprisal} show that
-surprisal predicts where bilinguals switch in Chinese--English sentences. PingPong \citep{pingpong2026} provides
+and compare pooled hidden states of mixed and monolingual questions. PingPong \citep{pingpong2026} provides
 human-written multi-turn code-switched dialogues with five-option questions and reports accuracy for open models.
 
 \textbf{Language inside multilingual models.} \citet{wendler2024llamas} read an English-leaning intermediate
 representation out of Llama-2 with the logit lens. \citet{bayazit2026lingua} report that representation probes and
-decoding probes disagree about this latent language.
-
-\textbf{Language directions.} A mean-difference direction can steer the language a model writes in
+decoding probes disagree about this latent language. A mean-difference direction can steer the language a model writes in
 \citep{gurgurov2026clasbench,qian2026defaults}. These studies measure the output language and do not use
 code-switched input.
 
 \textbf{Human switching.} Bilingual speakers pay a measurable cost when they switch, and the cost is larger for a
-switch into the dominant language \citep{meuter1999switching}. In the Miami corpus, speakers slow their speech before
+switch into the dominant language \citep{meuter1999switching}. Miami speakers slow down before
 a switch \citep{fricke2016phonetic}.
 
 \section{Data}
@@ -127,25 +122,25 @@ LinCE \citep{aguilar2020lince}. The evaluation sets contain 1{,}133 to 7{,}667 s
 \centering
 \includegraphics[width=\textwidth]{fig_method.pdf}
 \caption{The switch cost is a regression coefficient (a), and the intervention moves the context along the language
-direction at one layer and reads the target's surprisal again (b, c). (a) A Miami utterance with its tags $y_i$,
-distances $k_i$ and the indicator each word sets in Eq.~(\ref{eq:cost}). (b) Context tokens are changed at layer
-$\ell$ by Eq.~(\ref{eq:int}), and earlier positions reach $w_t$ only through attention. (c) The flip mirrors one token
+direction at one layer (b, c). (a) A Miami utterance with its tags $y_i$,
+distances $k_i$ and the indicator each word sets in Eq.~(\ref{eq:cost}). (b) Eq.~(\ref{eq:int}) changes context tokens
+at layer $\ell$, and earlier positions reach $w_t$ only through attention. (c) The flip mirrors one token
 across the midpoint $\mathbf o_\ell$, and the null flip moves it the same distance $2c$ at a right angle.}
 \label{fig:method}
 \end{figure*}
 
 \textbf{Models.} We study Gemma-2-2b \citep{gemma2} and Qwen2.5-1.5B \citep{qwen25}, each as a base model, an
-instruction-tuned model and a randomly initialized copy with the same tokenizer. We label them Gemma 2B and Qwen
-1.5B, and ``inst.''\ and ``rand.''\ mark the variants. To test model size we add the larger base models Qwen2.5-7B
-and Gemma-2-9b (Qwen 7B and Gemma 9B). Surprisal experiments feed raw text with no chat template.
+instruction-tuned model and a randomly initialized copy with the same tokenizer. We call them Gemma 2B and Qwen 1.5B, with ``inst.''\ for the instruction-tuned model and ``rand.''\ for the
+randomly initialized copy. To test model size we add the base models Qwen2.5-7B and Gemma-2-9b (Qwen 7B, Gemma 9B). For surprisal,
+models read plain text with no chat template.
 
-\textbf{Notation.} An utterance is a sequence of words $w_1,\dots,w_n$ with gold language tags $y_i\in\{A,B\}$,
-where $A$ and $B$ are the two languages of the corpus. The model reads it as tokens $x_1,\dots,x_T$, and
-$\mathcal T(i)$ is the set of positions of the tokens of $w_i$. A \emph{switched-into word} is a word whose tag
-differs from the tag of the previous tagged word. Ambiguous words and named entities have no tag and never open a
-switch. After the first switch of an utterance, $k_i$ counts the tagged words since the latest switched-into word,
-with $k_i=0$ at the switched-into word itself (Figure~\ref{fig:method}a). The first word of every utterance is left
-out of all analyses.
+\textbf{Notation.} An utterance is a sequence of words $w_1,\dots,w_n$ with language tags $y_i\in\{A,B\}$, where $A$
+and $B$ are the two languages of the corpus. The model reads the utterance as tokens $x_1,\dots,x_T$, and
+$\mathcal T(i)$ is the set of token positions of $w_i$. A \emph{switched-into word} is a word whose tag differs
+from the previous tagged word. Ambiguous words and named entities have no tag and never start a switch. The
+\emph{distance} $k_i$ counts the tagged words since the most recent switched-into word. The switched-into
+word has $k_i=0$, the next tagged word has $k_i=1$, and so on (Figure~\ref{fig:method}a). All analyses exclude the first word
+of every utterance.
 
 \textbf{Surprisal.} The surprisal of word $w_i$, in bits, is
 \begin{equation}
@@ -153,12 +148,12 @@ s_i=-\sum_{j\in\mathcal T(i)}\log_2 p_\theta(x_j\mid x_{<j}).
 \label{eq:surp}
 \end{equation}
 Here $p_\theta(x_j\mid x_{<j})$ is the probability that the model, with its fixed pretrained weights $\theta$, gives
-to token $x_j$ after the tokens $x_1,\dots,x_{j-1}$. The surprisal
-measures how unexpected the word is given everything before it in the utterance. One extra bit means that the
-model gives the word half the probability. Each utterance is scored on its own, without the preceding turns.
+to token $x_j$ after the tokens $x_1,\dots,x_{j-1}$. Surprisal measures how unexpected the word is given the words
+before it in the utterance. Every extra bit halves the probability that the model gives the word. We score each
+utterance without the preceding turns.
 
-\textbf{Switch cost.} For each model and corpus we fit, by least squares on the words of monolingual and
-code-switched utterances together,
+\textbf{Switch cost.} For each model and corpus, we fit one least-squares regression on all words of the monolingual
+and code-switched utterances,
 \begin{equation}
 \begin{split}
 s_i={}&\beta_0D^0_i+\beta_1D^1_i+\beta_2D^2_i+\beta_3D^{3+}_i\\
@@ -166,77 +161,87 @@ s_i={}&\beta_0D^0_i+\beta_1D^1_i+\beta_2D^2_i+\beta_3D^{3+}_i\\
 \end{split}
 \label{eq:cost}
 \end{equation}
-$D^k_i$ is 1 when $w_i$ is in a code-switched utterance and $k_i=k$ ($D^{3+}_i$ when $k_i\ge3$). $\mathrm{Mix}_i$ is 1
-for every word of a code-switched utterance, and $\mathbf z_i$ holds the word's language, position, length and frequency (Appendix~\ref{app:cost}). The
-coefficients $\gamma$ and $\boldsymbol\delta$ absorb these other influences, and $\varepsilon_i$ is the error. The \emph{switch cost} is $\beta_0$, the extra surprisal of a switched-into word
-over a word of a code-switched utterance before its first switch, at equal language, position, length and
-frequency. These pre-switch words are the reference because $\mathrm{Mix}_i$ absorbs the overall level of
-code-switched utterances. A cost of $\beta_0$ bits means that the model gives a switched-into word on average
-$2^{-\beta_0}$ times the probability of such a word, as a geometric mean. The coefficients $\beta_1$ to $\beta_3$ trace
-how the cost fades over the next words (Figure~\ref{fig:distance}). All intervals are 95\% percentile intervals over 200 to 1,000 bootstrap resamples of conversations.
+$D^k_i$ is 1 when $w_i$ is in a code-switched utterance at distance $k_i=k$, and $D^{3+}_i$ covers $k_i\ge3$.
+$\mathrm{Mix}_i$ is 1 for every word of a code-switched utterance, and $\mathbf z_i$ holds the word's language,
+position, length and frequency (Appendix~\ref{app:cost}). Their coefficients $\gamma$ and $\boldsymbol\delta$ absorb
+these influences, and $\varepsilon_i$ is the error. The \emph{switch cost} is $\beta_0$. It is the extra surprisal
+of a switched-into word over a word that precedes the first switch of a code-switched utterance, at equal language,
+position, length and frequency. These pre-switch words are the reference because $\mathrm{Mix}_i$ absorbs the
+overall level of code-switched utterances. A cost of $\beta_0$ bits means that the model gives a switched-into word
+$2^{-\beta_0}$ times the probability of a reference word, as a geometric mean. The coefficients $\beta_1$ to
+$\beta_3$ trace how the cost fades over the next words (Figure~\ref{fig:distance}). All intervals are 95\%
+percentile intervals over 200 to 1,000 bootstrap resamples of conversations.
 
 \textbf{Language direction.} Let $\mathbf h_{\ell,j}\in\mathbb R^{q}$ be the residual stream after layer $\ell$ at
-token $j$, the vector of size $q$ (the model's hidden size) that layer $\ell$ passes to the next layer, and let a word be represented by the token of its last subword. Averaging $\mathbf h_\ell$ over the
-monolingual words of each language in one half of the conversations gives $\boldsymbol\mu^A_\ell$ and
-$\boldsymbol\mu^B_\ell$, and
+token $j$. It is the vector that layer $\ell$ passes to the next layer, and $q$ is the model's hidden size. The last
+token of a word represents the word. We average $\mathbf h_\ell$ over the monolingual words of each language in one
+half of the conversations, which gives the means $\boldsymbol\mu^A_\ell$ and $\boldsymbol\mu^B_\ell$, and we define
 \begin{equation}
 \mathbf d_\ell=\boldsymbol\mu^B_\ell-\boldsymbol\mu^A_\ell,\;\;
 \mathbf u_\ell=\frac{\mathbf d_\ell}{\lVert\mathbf d_\ell\rVert},\;\;
 \mathbf o_\ell=\frac{\boldsymbol\mu^A_\ell+\boldsymbol\mu^B_\ell}{2}.
 \label{eq:dir}
 \end{equation}
-We call $\mathbf u_\ell$ the \emph{language direction}. The \emph{language coordinate}
-$c_{\ell,j}=(\mathbf h_{\ell,j}-\mathbf o_\ell)^{\top}\mathbf u_\ell$ says how far token
-$j$ sits toward language $B$ ($c>0$) or language $A$ ($c<0$) on the line through the two language means. A layer
-passes the direction check when the sign of $c$ classifies held-out monolingual words of each language with
-accuracy at least 0.9, and only such layers can be selected for the intervention. The depth of layer $\ell$ in a
-model with $L$ layers is $\ell/L$.
+We call $\mathbf u_\ell$ the \emph{language direction} and $\mathbf o_\ell$ the midpoint. The \emph{language
+coordinate} $c_{\ell,j}=(\mathbf h_{\ell,j}-\mathbf o_\ell)^{\top}\mathbf u_\ell$ says how far token $j$ sits toward
+language $B$ ($c>0$) or language $A$ ($c<0$) on the line through the two means. A layer passes the direction check
+when the sign of $c$ classifies held-out monolingual words of each language with an accuracy of at least 0.9.
+For trained models, Table~\ref{tab:flip} uses only layers that pass this check. The depth of layer $\ell$ in a model with $L$ layers
+is $\ell/L$.
 
-\textbf{Intervention.} The target is the first switched-into word $w_t$ of an utterance, and the context $C$ is the
-set of tokens before it, without the first word. At one layer $\ell$ we change every token $j$ in a chosen set
-$S\subseteq C$ along a unit vector $\mathbf v$ by
+\textbf{Intervention.} The target $w_t$ is the first switched-into word of an utterance. The context $C$ is the set
+of tokens before the target, without the first word. At one layer $\ell$ we move every token $j$ in a chosen set
+$S\subseteq C$ along a unit vector $\mathbf v$,
 \begin{equation}
-\mathbf h_{\ell,j}\leftarrow\mathbf h_{\ell,j}-(1-m)\,c_{\ell,j}\,\mathbf v
+\mathbf h_{\ell,j}\leftarrow\mathbf h_{\ell,j}-(1-m)\,c_{\ell,j}\,\mathbf v ,
 \label{eq:int}
 \end{equation}
-and let the later layers run as usual (Figure~\ref{fig:method}b). With $\mathbf v=\mathbf u_\ell$, Eq.~(\ref{eq:int})
-sets the token's coordinate to $m\,c_{\ell,j}$ and leaves every component orthogonal to $\mathbf u_\ell$ unchanged
+and the later layers run as usual (Figure~\ref{fig:method}b). With $\mathbf v=\mathbf u_\ell$, Eq.~(\ref{eq:int})
+sets the token's coordinate to $m\,c_{\ell,j}$ and leaves the rest of the vector unchanged
 (Figure~\ref{fig:method}c). The \emph{multiplier} $m$ scales the language coordinate. $m=1$ leaves the model
-untouched, $m=2$ doubles the coordinate, $m=0.5$ halves it and $m=-1$ reverses its sign. The \emph{flip}, $m=-1$, mirrors each context token to the other language's side of the
-midpoint. The \emph{midpoint} condition, $m=0$, removes the coordinate. The four values form a dose test, where a language
-variable predicts a change that falls steadily from $m=2$ to $m=-1$ and changes sign at $m=1$. We compare the target's
-surprisal with and without the intervention, $s_t^{\mathrm{int}}$ and $s_t$, and set the change against the cost,
+untouched, $m=2$ doubles the coordinate and $m=0.5$ halves it. The \emph{midpoint} condition, $m=0$, removes the
+coordinate. The \emph{flip}, $m=-1$, reverses its sign and mirrors each context token to the other language's side
+of the midpoint. If the coordinate records the context's language, the change in surprisal falls steadily from
+$m=2$ to $m=-1$ and changes sign at $m=1$. We measure the
+target's surprisal with and without the intervention, $s_t^{\mathrm{int}}$ and $s_t$, and compare the change with
+the switch cost,
 \begin{equation}
 \Delta=\operatorname*{mean}_t\bigl(s_t^{\mathrm{int}}-s_t\bigr),\qquad \rho=-\Delta/\beta_0 .
 \label{eq:delta}
 \end{equation}
-The mean runs over the targets of one corpus. A negative $\Delta$ means that the switched-into word became easier, and $\rho=1$ means that the drop equals the
-switch cost. The moved set $S$ is all of $C$, all of $C$ except the \emph{final position} (the token right before $w_t$), or the
-final position alone. A change at earlier positions reaches $w_t$ only through attention in later layers.
+The mean runs over the targets of one corpus. A negative $\Delta$ means that the intervention made the switched-into
+word easier to predict, and $\rho=1$ means that the drop equals the switch cost. The set $S$ is all of $C$, the
+\emph{final position} alone (the token right before $w_t$), or the \emph{earlier positions} (all of $C$ except the
+final position). A change at earlier positions reaches
+$w_t$ only through attention.
 
-\textbf{Controls for the intervention.} The \emph{null direction} $\mathbf u^0_\ell$ is built like $\mathbf u_\ell$
-from the same words split by an arbitrary label, then made orthogonal to $\mathbf u_\ell$ and scaled to length 1.
-With $\mathbf v=\mathbf u^0_\ell$, Eq.~(\ref{eq:int}) moves every token exactly as far as the real intervention,
-along a direction that carries no language label. At about 25, 50 and 75\% of depth we also apply the flip along 20
-random unit directions orthogonal to $\mathbf u_\ell$. The third control applies the flip before a monolingual word
-at a matched position, where the prediction is $\Delta>0$ (Appendix~\ref{app:intervention}). Directions are fitted on one half of the conversations and tested on the other. We test
-eight layers, and Table~\ref{tab:flip} reads each cell at the layer with the largest drop on the other half
+\textbf{Controls for the intervention.} We build the \emph{null direction} $\mathbf u^0_\ell$ as in
+Eq.~(\ref{eq:dir}) from the same words split by an arbitrary label, make it orthogonal to $\mathbf u_\ell$ and
+scale it to length 1. With $\mathbf v=\mathbf u^0_\ell$, Eq.~(\ref{eq:int}) moves every token
+as far as the flip does, along a direction that carries no language label. We also flip along 20 random
+unit directions orthogonal to $\mathbf u_\ell$, at about 25, 50 and 75\% of depth, and we apply the flip before a
+monolingual word at a matched position, where a language coordinate predicts $\Delta>0$. We fit the directions on
+one half of the conversations and test them on the other half. For Table~\ref{tab:flip} we test eight layers,
+choose the layer with the largest effect on one half and report the other half
 (Appendix~\ref{app:intervention}).
 
-\textbf{Human timing.} For a code-switched utterance $u$ of $n_u\ge4$ words and duration $\tau_u$ in milliseconds we fit
+\textbf{Human timing.} For each code-switched utterance $u$ with $n_u\ge4$ words and duration $\tau_u$ in
+milliseconds, we fit
 \begin{equation}
 \log\frac{\tau_u}{n_u}=\boldsymbol\alpha^{\top}\mathbf g_u+\eta_{\mathrm{sw}}\,\tilde s^{\,\mathrm{sw}}_u+\eta_{\mathrm{oth}}\,\tilde s^{\,\mathrm{oth}}_u+e_u .
 \label{eq:time}
 \end{equation}
-Here $\tilde s^{\,\mathrm{sw}}_u$ and $\tilde s^{\,\mathrm{oth}}_u$ are the mean surprisal of the switched-into words and
-of the other words of $u$, each z-scored over utterances. The covariates $\mathbf g_u$, with coefficients $\boldsymbol\alpha$ and error $e_u$, include the number of
-switches, utterance length, pauses and repairs (Appendix~\ref{app:timing}). A larger $\tau_u/n_u$ is slower speech.
-The coefficient $\eta_{\mathrm{sw}}$ asks whether utterances whose switched-into words surprise the model more were
-spoken more slowly, with the surprisal of the other words held fixed, and $\eta_{\mathrm{oth}}$ asks the same of the
-other words.
+Here $\tilde s^{\,\mathrm{sw}}_u$ and $\tilde s^{\,\mathrm{oth}}_u$ are the mean surprisal of the switched-into
+words and of the other words of $u$, each z-scored over utterances. The
+covariates $\mathbf g_u$ include the number of switches, utterance length, pauses and repairs
+(Appendix~\ref{app:timing}), $\boldsymbol\alpha$ holds their coefficients and $e_u$ is the error. A larger
+$\tau_u/n_u$ means slower speech. A positive $\eta_{\mathrm{sw}}$ means that speakers produced an utterance more
+slowly when its switched-into words surprised the model more, with the surprisal of the other words held fixed.
+$\eta_{\mathrm{oth}}$ is the same quantity for the other words.
 
-\textbf{Design revisions.} Four designs changed after a check failed, among them the length covariates of
-Eq.~(\ref{eq:cost}) and the orthogonal null direction (Appendix~\ref{app:revisions}).
+\textbf{Design revisions.} Without length covariates, randomly initialized models showed a switch cost of up to
+9.4 bits, against below 0.4 bits with Eq.~(\ref{eq:cost}). The first null direction overlapped the language
+direction and is now orthogonal to it (Appendix~\ref{app:revisions}).
 
 \section{Results}
 \label{sec:results}
@@ -261,24 +266,23 @@ Appendix~\ref{app:cost}.}
 \label{tab:cost}
 \end{table}
 
-\textbf{Every trained model pays a cost right at the switched-into word.} For Gemma 2B on Miami this cost is
-$\beta_0=11.93$ bits with interval [11.26, 12.66], against 0.15 bits for its randomly initialized copy
-(Table~\ref{tab:cost}). In every trained cell the interval excludes
-zero and the value of the randomly initialized model. Success criterion (i) is therefore met.
-
-\textbf{The cost is brief.} The next word after the switch carries only 3\% to 47\% of the switch cost. From the
-third word on, the cost lies between $-0.66$ and $+0.17$ bits (Figure~\ref{fig:distance}, Appendix~\ref{app:cost}).
-The difficulty is tied to the switch point and does not spread over the rest of the utterance.
+\textbf{Every trained model pays a cost at the switched-into word, and the cost is brief.} For Gemma 2B on Miami
+the cost is $\beta_0=11.93$ bits with interval [11.26, 12.66], against 0.15 bits for its randomly initialized copy
+(Table~\ref{tab:cost}). Every other trained model and corpus shows the same separation from zero and from the
+randomly initialized copy, which points to training as the source. The next word carries
+3\% to 47\% of the cost, and from the third word on the cost lies between $-0.66$ and $+0.17$ bits
+(Figure~\ref{fig:distance}, Appendix~\ref{app:cost}).
 
 \textbf{Larger models pay a similar or higher cost.} Qwen 7B pays 8.42 bits on Miami while Qwen 1.5B pays 8.47 bits,
-and the two models differ by at most 0.45 bits on the other corpora. Gemma 9B pays 1.0 to 1.4 bits more than Gemma 2B
-on the three conversation corpora and 0.04 bits less on LinCE (Table~\ref{tab:cost}).
+and they differ by at most 0.45 bits on the other corpora. Gemma 9B pays 1.0 to 1.4 bits more than Gemma 2B
+on the three conversation corpora and 0.04 bits less on LinCE.
 
 \textbf{The cost depends on the direction of the switch.} In Siarad, a switch into Welsh costs Gemma 2B 4.06 bits and
 a switch into English costs 12.49 bits. Patagonia shows the same asymmetry, and Miami and LinCE show a small
 difference (Appendix~\ref{app:cost}). Welsh is the main language of these conversations, and a switch into Welsh is
-usually a return to it. For human speakers the larger cost falls on the switch into the dominant language
-\citep{meuter1999switching}. In the models the larger cost falls on the switch out of the main language.
+usually a return to it. For human speakers the larger cost falls on the switch \emph{into} the dominant language
+\citep{meuter1999switching}. In contrast, for language models the larger cost falls on the switch \emph{out of} the
+main language.
 
 \subsection{Intervention on the Context}
 \label{sec:flip}
@@ -303,33 +307,26 @@ Mid.\ for $m=0$ and Earl.\ for the earlier positions.}
 
 \textbf{Flipping the coordinate lowers surprisal by about the size of the cost.} For Gemma 2B on Miami the flip gives
 $\Delta=-12.24$ bits, against $+0.09$ bits for the null direction and a switch cost of 11.93 bits
-(Table~\ref{tab:flip}). In all sixteen cells of the four trained 2B and
-1.5B models and four corpora, the interval of the flip excludes the effect of the null direction, and
-$\rho$ of the flip is 0.65 to 1.26 (Appendix~\ref{app:intervention}). Success criterion (ii) is met in every trained cell.
+(Table~\ref{tab:flip}). In all sixteen cells of the four trained 2B and 1.5B models and four corpora, the interval
+of the flip excludes the effect of the null direction, and $\rho$ of the flip is 0.65 to 1.26
+(Appendix~\ref{app:intervention}). For Gemma 2B on Miami the
+midpoint condition lowers surprisal by 0.76 times the cost, against 1.03 for the flip, and the midpoint effect is
+smaller in all sixteen cells. The drop therefore grows as the context moves further toward the other language.
 
-\textbf{On the Welsh corpora the drop is smaller than the cost of a switch out of Welsh.} The targets of the
-intervention are first switches, while the cost in Table~\ref{tab:cost} pools all switches. In
-Siarad and Patagonia most first switches leave Welsh, and a switch out of Welsh costs more than the pooled cost
-(Section~\ref{sec:cost}). Against a cost weighted to the directions of the targets, which we call the
-direction-weighted cost, the drop is 0.37 times the cost for Gemma 2B on Siarad, where the pooled ratio is 0.65
-(Table~\ref{tab:denominators}, Appendix~\ref{app:first}).
-
-\textbf{After the flip the word is still harder than a monolingual word.} In every cell the switched-into word
+\textbf{The flip lowers the difficulty of a switch without removing it.} In every cell the switched-into word
 remains more surprising after the flip than a monolingual word of the same language and position
-(Table~\ref{tab:denominators}). The ratio exceeds 1 in six of the sixteen cells against the pooled cost and in one
-cell against the direction-weighted cost. Ratios above 1 were also reported for a related intervention by
-\citet{kulumba2026detour}.
+(Table~\ref{tab:denominators}). The ratio also depends on the reference cost. The targets of the intervention are
+first switches, while the cost in Table~\ref{tab:cost} pools all switches. In Siarad and Patagonia most first
+switches leave Welsh, and a switch out of Welsh costs more than the pooled cost (Section~\ref{sec:cost}). Against a
+cost weighted to the directions of the targets, which we call the direction-weighted cost, the drop is 0.37 times
+the cost for Gemma 2B on Siarad, where the pooled ratio is 0.65 (Appendix~\ref{app:first}). The ratio exceeds 1 in
+six of the sixteen cells against the pooled cost and in one cell against the direction-weighted cost, and
+\citet{kulumba2026detour} report ratios above 1 for a related intervention.
 
-\textbf{Removing the coordinate lowers surprisal less than the flip.} For Gemma 2B on Miami the midpoint condition lowers surprisal by
-0.76 times the cost, against 1.03 for the flip (Table~\ref{tab:flip}). The midpoint effect is the smaller one in all
-sixteen cells (Appendix~\ref{app:intervention}).
-
-\textbf{The same flip creates a cost in monolingual text.} Before a monolingual word, the flip raises the surprisal of
-that word by 13.05 bits for Gemma 2B on Miami, where the null direction raises it by 0.27 bits
-(Appendix~\ref{app:intervention}).
-
-\textbf{No random direction matches the flip.} In all 96 tests, which cover four models, four corpora, three
-depths and two kinds of target, none of the 20 random directions has an effect as large as the flip. The null
+\textbf{The same flip creates a cost in monolingual text, and no random direction matches it.} Before a monolingual
+word, the flip raises the surprisal of that word by 13.05 bits for Gemma 2B on Miami, where the null direction
+raises it by 0.27 bits (Appendix~\ref{app:intervention}). In all 96 tests, which cover four models, four corpora,
+three depths and two kinds of target, none of the 20 random directions has an effect as large as the flip. The null
 direction is less clean on the Welsh corpora, where it moves surprisal by up to 2.3 bits at layers before the last,
 against at most 0.61 bits on Miami and LinCE (Appendix~\ref{app:intervention}).
 
@@ -346,18 +343,18 @@ Where in the context, and at which depth, does the coordinate matter?
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{fig_depth_A_two_sets.pdf}
-\caption{Earlier positions carry the effect in early layers and the final position carries it in late layers. Lines
-show the change in surprisal of the switched-into word when the coordinate is flipped at one layer, at all context
-positions except the final one (teal) or at the final position alone (purple). Gray lines are the null direction at
-all positions. Bars are 95\% intervals. At the last layer a flip of earlier positions is zero by construction.}
+\caption{Earlier positions matter in early layers and the final position in late layers. Lines
+show the change in surprisal of the switched-into word after a flip at one layer of the earlier
+positions (teal) or the final position (purple). Gray lines show the null direction at all positions. A flip of earlier positions at the last layer is zero by construction.}
 \label{fig:depth}
 \end{figure*}
 
-\textbf{Earlier positions matter early and the final position matters late.} For Gemma 2B on Miami, flipping all
-tokens except the final position lowers surprisal by 9.00 bits at 23\% of depth and by 2.64 bits at 88\%. Flipping
+\textbf{Earlier positions matter early and the final position matters late.} For Gemma 2B on Miami, flipping the
+earlier positions lowers surprisal by 9.00 bits at 23\% of depth and by 2.64 bits at 88\%. Flipping
 the final position alone shows the opposite trend (Figure~\ref{fig:depth}). The final position overtakes the
 earlier positions between 38\% and 76\% of depth in all sixteen combinations of corpus and base model
-(Appendix~\ref{app:large}). 
+(Appendix~\ref{app:large}). The information that the flip changes therefore moves from the earlier words to the
+last word of the context by mid-depth.
 
 \textbf{Creating a cost depends more on the final position.} Before a monolingual word, flipping only the earlier
 positions raises surprisal by at most 1.42 bits at any layer for Gemma 2B on Miami, against 13.05 bits for the
@@ -369,37 +366,54 @@ flip of all positions (Table~\ref{tab:mono}).
 Does the cost at a switch predict slower speech?
 
 \textbf{The cost at the switch does not predict articulation rate.} In Eq.~(\ref{eq:time}) for Gemma 2B on Miami,
-$\eta_{\mathrm{sw}}=+0.002$ [$-0.017$, 0.017] against $\eta_{\mathrm{oth}}=+0.045$ [0.029, 0.063]. In eleven of twelve combinations of conversation corpus and base
-model, the interval of $\eta_{\mathrm{oth}}$ excludes zero and the interval of $\eta_{\mathrm{sw}}$ includes it.
-The exception is Qwen 1.5B on Siarad (Table~\ref{tab:timing}). On Miami each extra switch slows speech by 2.3\% (Appendix~\ref{app:timing}). \citet{fricke2016phonetic} find slowing just before a switch, which utterance durations cannot test.
+$\eta_{\mathrm{sw}}=+0.002$ [$-0.017$, 0.017] against $\eta_{\mathrm{oth}}=+0.045$ [0.029, 0.063]. In eleven of
+twelve combinations of conversation corpus and base model, the interval of $\eta_{\mathrm{oth}}$ excludes zero and
+the interval of $\eta_{\mathrm{sw}}$ includes it. The exception is Qwen 1.5B on Siarad (Table~\ref{tab:timing}).
+On Miami each extra switch slows speech by 2.3\% (Appendix~\ref{app:timing}).
 
 \subsection{Further Checks}
 \label{sec:further}
 
-Moving a switch within its utterance raises its cost less than the same reordering raises the surprisal of
-monolingual text, which shows no separate effect of where speakers place a switch (Appendix~\ref{app:moved}).
-Instruction tuning lowers the cost in Gemma 2B on the three conversation corpora and raises it slightly in Qwen 1.5B
-(Appendix~\ref{app:instruct}). On the Sundanese--Indonesian--English subset of PingPong \citep{pingpong2026}, three
-instruction-tuned models score 0.85 to 0.89 with no dialogue and 0.91 to 0.95 with it, against a chance level of
-0.20, which shows little use of the dialogue (Appendix~\ref{app:qa}).
+Moving a switch to another place in its utterance raises its cost less than the same reordering raises the surprisal
+of monolingual text. We therefore find no sign that the cost depends on where speakers place a switch
+(Appendix~\ref{app:moved}). Instruction tuning lowers the cost in Gemma 2B on the three conversation corpora and
+raises it slightly in Qwen 1.5B (Appendix~\ref{app:instruct}). On the Sundanese--Indonesian--English subset of
+PingPong \citep{pingpong2026}, three instruction-tuned models score 0.85 to 0.89 with no dialogue and 0.91 to 0.95
+with it, against a chance level of 0.20. These models answer most questions without reading the
+dialogue, and a high score on this subset says little about how a model handles a switch
+(Appendix~\ref{app:qa}).
 
 \section{Discussion}
 \label{sec:discussion}
 
-The intervention suggests that one residual-stream direction records the language of the context, at the earlier
-words in early layers and at the last word in late layers. \citet{qian2026defaults} find that a larger Gemma model sets its output language at 47\% of depth, inside our 38 to 76\% range.
+A switch is costly for a language model at essentially one word. The cost is nearly absent in randomly initialized
+models, which means that models learn it, and it stays similar or grows in larger models. Reversing
+the context's coordinate along one residual-stream direction removes about as much surprisal as the switch adds, and
+no random direction matches it. This direction behaves like a record of the context's language, acting
+through earlier words in early layers and the last word in later layers. \citet{qian2026defaults} place the
+output-language decision at 47\% of depth in a larger Gemma model, inside our 38 to 76\% range.
 
-The models have at most 9B parameters and come from two families. The intervention uses one
-mean-difference direction per layer and does not identify the components that carry it. We have not measured the
-flip on words whose prediction should not depend on the language of the context, and a simpler reading, that the
-flip promotes words of the other language in general, therefore remains open (further limits in Appendix~\ref{app:limits}).
+The models also differ from human speakers. Their larger cost falls on a switch out of the main language, whereas
+humans pay more for a switch into their dominant language \citep{meuter1999switching}. The cost is also not
+associated with speakers' articulation rate. Because the difficulty is gone by the third word after
+a switch, switch points are the natural place to look for transcription and summarization errors, which we have not tested.
+
+Our experiments cover two model families up to 9B parameters and one direction per layer. On the Welsh corpora, the
+flip removes less than the cost of a switch out of Welsh, and the null direction also lowers surprisal there. The
+context's language is probably not confined to one direction. A simpler reading, that the flip promotes
+words of the other language in general, remains open (Appendix~\ref{app:limits}).
+
+Future work should test whether fine-tuning on code-switched text or shifting the language coordinate at likely
+switch points lowers the switch cost without raising the surprisal of monolingual words. The measurement should also be
+repeated on language pairs without English or Spanish and on other kinds of text.
 
 \section{Conclusion}
 
 In natural code-switched text, a switch costs a language model 3 to 13 bits at the switched-into word, and the
-cost fades within three words. Flipping one language direction of the context lowers that word's surprisal by about the size of the cost and
-creates a cost before a monolingual word. The cost is not associated
-with speakers' articulation rate.
+cost fades within three words. Flipping one language direction of the context lowers that word's surprisal by about
+the size of the cost, and the same flip creates a cost before a monolingual word. The cost is not associated with
+speakers' articulation rate. Placing the difficulty at the switch point and in one direction of the
+context gives future work a concrete target for lowering the cost.
 
 \section*{Authors' contributions}
 The first author ran and analyzed the Gemma-2-2b models (base, instruction-tuned, randomly initialized) and built

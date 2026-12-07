@@ -581,8 +581,8 @@ difference in context. We have not fitted this model (Appendix~\ref{app:limits})
 \emph{Supports Section~\ref{sec:discussion}.}
 
 The four language pairs all include English or Spanish, and Welsh is a low-resource language for both model
-families. Directions other than $\mathbf u_\ell$, or nonlinear features, may carry part of the effect of the context's
-language. The switch cost is a surprisal measure and inherits
+families. The intervention uses one mean-difference direction per layer and does not identify the components that carry it. Directions other than $\mathbf u_\ell$, or nonlinear features, may carry part of the effect of the context's
+language. We have not measured the flip on words whose prediction should not depend on the language of the context, and the simpler reading that the flip promotes words of the other language in general therefore remains open. The switch cost is a surprisal measure and inherits
 effects of tokenization, which the length covariates and the randomly initialized baselines address only in part.
 The ratios in Table~\ref{tab:flip} divide a change measured on the first switch of each utterance by a regression
 coefficient fitted on all switched-into words, and Appendix~\ref{app:first} gives the size of this mismatch. A cost
