@@ -19,5 +19,5 @@ same licence. The site limits use to research and education. Cite Deuchar et al.
 ## LinCE and PingPong (not in this repo)
 
 We found no licence that allows redistribution of LinCE. Download the Hindi-English language identification
-data and the English-Hinglish translation data from https://ritual.uh.edu/lince/ and PingPong from its authors'
-release, then arrange them as the main README describes.
+data and the English-Hinglish translation data from https://ritual.uh.edu/lince/, as described in https://aclanthology.org/2020.lrec-1.223/ 
+and PingPong from its authors' release, then arrange them as the main README describes.
