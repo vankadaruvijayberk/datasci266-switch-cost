@@ -8,7 +8,8 @@ Vijay Vankadaru and Luan Ye, UC Berkeley. DATASCI 266 final project.
 
 Final paper: [`paper/final_paper.pdf`](paper/final_paper.pdf)
 
-Final presentation: [`presentation/final_presentation.pptx`](presentation/final_presentation.pptx)
+Final presentation: [`presentation/final_presentation.pdf`](presentation/final_presentation.pdf) (slides as PDF) and
+[`presentation/final_presentation.pptx`](presentation/final_presentation.pptx)
 
 ## Layout
 
