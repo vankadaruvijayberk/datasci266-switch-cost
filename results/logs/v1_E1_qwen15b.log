@@ -1,0 +1,874 @@
+
+===== attempt 1 2026-11-21T02:07:43Z runner 64587a4f0349-20261120T174031Z =====
+Input Notebook:  /content/v1_E1_qwen15b.injected.ipynb
+Output Notebook: /content/drive/MyDrive/cs-mech/queue/executed/v1_E1_qwen15b.ipynb
+Working directory: /content
+Executing notebook with kernel: python3
+Executing Cell 1---------------------------------------
+Ending Cell 1------------------------------------------
+Executing Cell 2---------------------------------------
+Ending Cell 2------------------------------------------
+Executing Cell 3---------------------------------------
+runner overrides: {'TAGS': ['qwen15b'], 'OUT_TAG': 'v1', 'HEADLESS': True}
+
+Ending Cell 3------------------------------------------
+Executing Cell 4---------------------------------------
+Ending Cell 4------------------------------------------
+Executing Cell 5---------------------------------------
+Ending Cell 5------------------------------------------
+Executing Cell 6---------------------------------------
+Ending Cell 6------------------------------------------
+Executing Cell 7---------------------------------------
+Ending Cell 7------------------------------------------
+Executing Cell 8---------------------------------------
+Ending Cell 8------------------------------------------
+Executing Cell 9---------------------------------------
+Ending Cell 9------------------------------------------
+Executing Cell 10--------------------------------------
+Ending Cell 10-----------------------------------------
+Executing Cell 11--------------------------------------
+Ending Cell 11-----------------------------------------
+Executing Cell 12--------------------------------------
+[     4.8s] pack ready: ['bangor_miami', 'bangor_siarad', 'bangor_patagonia', 'lince', 'pingpong_hi-en', 'pingpong_id-en']
+
+CHECK free space under project root: 86.3 GB free of 107.4 GB
+
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]
+[    11.3s] model Qwen/Qwen2.5-1.5B base layers 28 d 1536 vocab 151936 dtype torch.float32 softcap None on NVIDIA A100-SXM4-40GB
+
+CHECK lens plumbing [PASS]: max |lens(last layer) - model logits| = 0.0000 (gate: below 0.1)
+
+[    18.3s] equal-size masks [{'k': 101, 'available': {'eng': 2551, 'spa': 808, 'cym': 340, 'fra': 106, 'deu': 101}, 'space_marked': {'eng': 1.0, 'spa': 1.0, 'cym': 1.0, 'fra': 1.0, 'deu': 1.0}}, {'k': 102, 'available': {'eng': 2085, 'spa': 770, 'cym': 344, 'fra': 112, 'deu': 102}, 'space_marked': {'eng': 1.0, 'spa': 1.0, 'cym': 1.0, 'fra': 1.0, 'deu': 1.0}}]
+
+[    55.9s] miami f0 fit done {'masks': {'pool_tokens_a': 34330, 'pool_tokens_b': 24211, 'balanced_to': 24211, 'size_a_before': 1140, 'size_b_before': 964, 'size_matched': 964, 'shared_types': 204, 'space_marked': [1.0, 0.999]}, 'n_fit_utts': 8582, 'n_aux_utts': 3818, 'n_eval_utts': 3000, 'n_cs': 720, 'n_types': 1508, 'n_types_usable': 1463, 'lang_rows': [34330, 24209], 'outlier_rows_excluded_from_fit': '11937 of 95442'}
+
+[   283.4s] miami f1 fit done {'masks': {'pool_tokens_a': 34037, 'pool_tokens_b': 33558, 'balanced_to': 33558, 'size_a_before': 1449, 'size_b_before': 970, 'size_matched': 970, 'shared_types': 249, 'space_marked': [1.0, 0.999]}, 'n_fit_utts': 9788, 'n_aux_utts': 3818, 'n_eval_utts': 3000, 'n_cs': 773, 'n_types': 1591, 'n_types_usable': 1543, 'lang_rows': [34034, 33558], 'outlier_rows_excluded_from_fit': '13084 of 105642'}
+
+[   488.3s] slice done miami {'fit': 73.1, 'mono': 71.8, 'cs': 82.7, 'pooled': 22.3, 'human_stage': 33.5, 'context_stage': 183.4} errors 0 
+
+[   542.9s] siarad f0 fit done {'masks': {'pool_tokens_a': 36742, 'pool_tokens_b': 1020, 'balanced_to': 1020, 'size_a_before': 88, 'size_b_before': 112, 'size_matched': 88, 'shared_types': 55, 'space_marked': [1.0, 1.0]}, 'n_fit_utts': 5178, 'n_aux_utts': 10000, 'n_eval_utts': 1972, 'n_cs': 1293, 'n_types': 1452, 'n_types_usable': 1402, 'lang_rows': [36742, 1020], 'outlier_rows_excluded_from_fit': '13867 of 121766'}
+
+[  1004.3s] siarad f1 fit done {'masks': {'pool_tokens_a': 37961, 'pool_tokens_b': 2937, 'balanced_to': 2937, 'size_a_before': 156, 'size_b_before': 249, 'size_matched': 156, 'shared_types': 69, 'space_marked': [1.0, 1.0]}, 'n_fit_utts': 5472, 'n_aux_utts': 10000, 'n_eval_utts': 1678, 'n_cs': 2266, 'n_types': 1442, 'n_types_usable': 1395, 'lang_rows': [37961, 2937], 'outlier_rows_excluded_from_fit': '14117 of 125152'}
+
+[  1634.9s] slice done siarad {'fit': 103.4, 'mono': 49.1, 'cs': 233.0, 'pooled': 72.5, 'human_stage': 64.7, 'context_stage': 619.8} errors 0 
+
+[  1696.8s] patagonia f0 fit done {'masks': {'pool_tokens_a': 36251, 'pool_tokens_b': 14756, 'balanced_to': 14756, 'size_a_before': 230, 'size_b_before': 665, 'size_matched': 230, 'shared_types': 209, 'space_marked': [1.0, 1.0]}, 'n_fit_utts': 7289, 'n_aux_utts': 10000, 'n_eval_utts': 2379, 'n_cs': 193, 'n_types': 1500, 'n_types_usable': 1472, 'lang_rows': [36251, 14756], 'outlier_rows_excluded_from_fit': '15933 of 138659'}
+
+[  1844.5s] patagonia f1 fit done {'masks': {'pool_tokens_a': 35195, 'pool_tokens_b': 6253, 'balanced_to': 6253, 'size_a_before': 192, 'size_b_before': 407, 'size_matched': 192, 'shared_types': 150, 'space_marked': [1.0, 1.0]}, 'n_fit_utts': 5879, 'n_aux_utts': 10000, 'n_eval_utts': 3000, 'n_cs': 392, 'n_types': 1635, 'n_types_usable': 1596, 'lang_rows': [35195, 6253], 'outlier_rows_excluded_from_fit': '14556 of 127723'}
+
+[  1990.9s] slice done patagonia {'fit': 113.5, 'mono': 68.3, 'cs': 36.1, 'pooled': 12.1, 'human_stage': 35.8, 'context_stage': 86.8} errors 0 
+
+[  1998.4s] lince f0 fit done {'masks': {'pool_tokens_a': 16985, 'pool_tokens_b': 852, 'balanced_to': 852, 'size_a_before': 108, 'size_b_before': 71, 'size_matched': 71, 'shared_types': 101, 'space_marked': [1.0, 1.0]}, 'n_fit_utts': 1121, 'n_aux_utts': 0, 'n_eval_utts': 1144, 'n_cs': 736, 'n_types': 508, 'n_types_usable': 495, 'lang_rows': [16985, 852], 'outlier_rows_excluded_from_fit': '661 of 18498'}
+
+[  2168.0s] lince f1 fit done {'masks': {'pool_tokens_a': 16858, 'pool_tokens_b': 651, 'balanced_to': 651, 'size_a_before': 88, 'size_b_before': 56, 'size_matched': 56, 'shared_types': 70, 'space_marked': [1.0, 1.0]}, 'n_fit_utts': 1144, 'n_aux_utts': 0, 'n_eval_utts': 1121, 'n_cs': 711, 'n_types': 495, 'n_types_usable': 483, 'lang_rows': [16858, 651], 'outlier_rows_excluded_from_fit': '664 of 18173'}
+
+[  2299.0s] slice done lince {'fit': 15.0, 'mono': 53.9, 'cs': 157.1, 'pooled': 81.9, 'human_stage': 0.0, 'context_stage': 0.0} errors 0 
+
+E1 core report for qwen15b (Qwen/Qwen2.5-1.5B, base), analysis owner: luan
+stub=False  limits={'N_CS': 4000, 'N_MONO_FIT': 5000, 'N_MONO_EVAL': 1500, 'N_XA': 7000, 'N_AUX': 5000, 'N_CTX': 2000}  conds=['natural', 'within_block_shuffle', 'token_shuffle', 'constrained_block_permute']  folds=2  seed=0  out_tag=v1
+gpu=NVIDIA A100-SXM4-40GB  dtype=torch.float32  torch=2.14.1+cu130  transformers=5.22.1  layers=28  d_model=1536
+[PASS] lens plumbing max diff 0.0000; final-logit softcap applied at every layer: False
+equal-size masks per fold: [{'k': 101, 'available': {'eng': 2551, 'spa': 808, 'cym': 340, 'fra': 106, 'deu': 101}, 'space_marked': {'eng': 1.0, 'spa': 1.0, 'cym': 1.0, 'fra': 1.0, 'deu': 1.0}}, {'k': 102, 'available': {'eng': 2085, 'spa': 770, 'cym': 344, 'fra': 112, 'deu': 102}, 'space_marked': {'eng': 1.0, 'spa': 1.0, 'cym': 1.0, 'fra': 1.0, 'deu': 1.0}}]
+Input is raw transcript text with a BOS token; instruction-tuned variants get no chat template, so base and
+instruct weights are compared on identical input. The word right after BOS is never analysed.
+Design: 2-fold cross-fitting by conversation. Masks and the language direction are fitted on the other fold of
+the same corpus. Word-type centroids and word-type surprisal are fitted on the other fold PLUS monolingual
+utterances borrowed from the other BangorTalk corpora (same language, never evaluated here), because the smaller
+language of a pair has too few monolingual utterances of its own. No measured item is in any fitted quantity.
+Depth is a share of layers (50% = the middle layer). Intervals are 95% conversation-clustered bootstraps.
+
+PRIMARY METRICS, each printed next to its baseline:
+  1. switch cost: extra surprisal (bits) at the switched-into word. Baseline: the same language and position in
+     monolingual speech (0), the same model with random weights, and the within-item controls.
+  2. where it lives: carry-over along the language direction by depth and by distance from the switch.
+     Baseline: 0 on monolingual words, and a direction fitted on arbitrary labels.
+  3. human alignment: does model surprisal at switched-into words predict how slowly people said the
+     utterance, beyond a baseline regression with no language model in it. Baseline: out-of-sample gain of 0.
+WHAT EARLIER ATTEMPTS TAUGHT (kept here so the write-up can cite it):
+  - first design read the logit lens at every layer; validation showed it is only faithful near the output, so
+    lens contrasts are now gated per layer and a lens-free measure (the language direction) carries the depth claim;
+  - first language direction was 1% accurate on English at mid layers: a few massive-norm tokens next to BOS
+    dominated the means. They are now excluded and counted;
+  - first switch-cost number compared switched words with all monolingual words; utterance position and word
+    rarity explained part of it. Baselines are now matched on language and position, and on the word itself;
+  - the pooled next-token contrast looked like anticipation of a switch; split by whether the utterance had
+    already switched, it is reported separately for the first switch and for later ones;
+  - the arbitrary-label "null" direction was not null: it overlapped the language direction (cosine about 0.2),
+    because any difference of means picks up the largest axis of variation. It is now made orthogonal to it.
+COMPARISON TARGETS in the literature: latent language by depth (Wendler et al. 2024); whole-sequence similarity of
+  code-switched and monolingual input (the anchoring paper, on synthetic data).
+  Cited numbers are not printed here; they are set beside these rows in the cross-model table.
+
+=== miami (eng-spa) ===
+errors caught: 0   batches redone item by item: 0 
+seconds: {'fit': 73.1, 'mono': 71.8, 'cs': 82.7, 'pooled': 22.3, 'human_stage': 33.5, 'context_stage': 183.4}   items per condition: {'natural': 1493, 'within_block_shuffle': 1493, 'token_shuffle': 1493, 'constrained_block_permute': 764}   context-stage items: {'cs': 1486, 'mono': 1493}
+  fold f0: {'masks': {'pool_tokens_a': 34330, 'pool_tokens_b': 24211, 'balanced_to': 24211, 'size_a_before': 1140, 'size_b_before': 964, 'size_matched': 964, 'shared_types': 204, 'space_marked': [1.0, 0.999]}, 'n_fit_utts': 8582, 'n_aux_utts': 3818, 'n_eval_utts': 3000, 'n_cs': 720, 'n_types': 1508, 'n_types_usable': 1463, 'lang_rows': [34330, 24209], 'outlier_rows_excluded_from_fit': '11937 of 95442'}
+  fold f1: {'masks': {'pool_tokens_a': 34037, 'pool_tokens_b': 33558, 'balanced_to': 33558, 'size_a_before': 1449, 'size_b_before': 970, 'size_matched': 970, 'shared_types': 249, 'space_marked': [1.0, 0.999]}, 'n_fit_utts': 9788, 'n_aux_utts': 3818, 'n_eval_utts': 3000, 'n_cs': 773, 'n_types': 1591, 'n_types_usable': 1543, 'lang_rows': [34034, 33558], 'outlier_rows_excluded_from_fit': '13084 of 105642'}
+conversations: code-switched 54 (effective 32.7), monolingual baseline 56 (effective 42.5); speakers in code-switched rows: 93
+GATES
+  [PASS] alignment: 0.0% of items needed the word-by-word fallback tokenisation
+  eng: subwords/word 1.07   bits/word 6.75   words 20769   conversations 53 (effective 33.6)
+  spa: subwords/word 1.28   bits/word 8.50   words 20547   conversations 52 (effective 23.4)
+  [PASS] competence: bits/word ratio between the two languages = 1.26 (gate: at most 2.5)
+  [PASS] mask headroom: at the final layer the pair masks put at least 0.8 of their probability on the word's own language on held-out monolingual text (eng 0.989, spa 0.978)
+  [PASS] logit lens valid for switch contrasts at layers 26 to 28 (3 of 29) (at layer 26: KL to the output 1.97 nats, top-1 agreement 0.40). Lens contrasts at other layers are reported as undefined, not as zero.
+  language-direction probe accuracy on held-out monolingual words, per language (a failure in one language must not hide):
+    25%: eng 0.997 spa 0.986  50%: eng 0.997 spa 0.992  75%: eng 0.995 spa 0.993  100%: eng 0.999 spa 0.988   (baseline: 0.5)
+  [PASS] probe at 50% depth is at least 0.9 for both languages; layers passing: 1 to 28 (28 of 29)
+  massive-norm outlier rows excluded from representation measures: monolingual 0.000, code-switched 0.000
+LATENT LANGUAGE BY DEPTH on monolingual text (compare Wendler et al. 2024, who read English out of the middle layers
+  for non-English input). Share of pair-mask probability on the word's own language [rows above the mass floor];
+  lens fidelity = KL to the output distribution in nats / top-1 agreement with the output. Baseline: 0.5 = no preference.
+    layer  0 (  0%): eng 0.997 [0.60]   spa 0.999 [0.43]   fidelity 120.51 / 0.01   (outside the lens-valid range)
+    layer  4 ( 14%): eng 0.931 [0.83]   spa 0.337 [0.86]   fidelity 8.25 / 0.02   (outside the lens-valid range)
+    layer  7 ( 25%): eng 0.935 [0.86]   spa 0.342 [0.89]   fidelity 7.14 / 0.03   (outside the lens-valid range)
+    layer 10 ( 36%): eng 0.945 [0.86]   spa 0.278 [0.90]   fidelity 6.83 / 0.03   (outside the lens-valid range)
+    layer 14 ( 50%): eng 0.959 [0.89]   spa 0.220 [0.90]   fidelity 6.57 / 0.03   (outside the lens-valid range)
+    layer 18 ( 64%): eng 0.988 [0.95]   spa 0.167 [0.93]   fidelity 6.19 / 0.04   (outside the lens-valid range)
+    layer 21 ( 75%): eng 0.993 [0.95]   spa 0.190 [0.93]   fidelity 5.23 / 0.09   (outside the lens-valid range)
+    layer 24 ( 86%): eng 0.997 [0.95]   spa 0.480 [0.96]   fidelity 3.27 / 0.24   (outside the lens-valid range)
+    layer 28 (100%): eng 0.989 [1.00]   spa 0.978 [1.00]   fidelity 0.00 / 1.00
+CORE: natural code-switched items. Unless stated, a value is a residual from the held-out monolingual mean of the
+  same word language and the same position in the utterance (so 0 = the monolingual baseline). Both samples are
+  resampled by conversation.
+  raw surprisal bits/word: switched-into 15.95   other code-switched words 7.73   monolingual 7.62
+  SWITCH COST A (same-word baseline): surprisal minus the same word's mean surprisal in monolingual FIT text, bits.
+    Only word types with at least 5 usable occurrences in FIT text are covered; coverage is printed per row.
+    held-out monolingual words, same measure (the reference level): eng -0.03  spa -0.05
+      switched-into word     7.63 [7.16, 8.06]   rows 1883, conversations 54, baseline rows 35335, coverage 0.75
+      1 after                2.75 [2.42, 3.07]   rows 1500, conversations 53, baseline rows 35335, coverage 0.81
+      2 after                0.85 [0.64, 1.05]   rows 1124, conversations 54, baseline rows 35335, coverage 0.81
+      3+ after               0.06 [-0.09, 0.21]   rows 3582, conversations 54, baseline rows 35335, coverage 0.83
+      before any switch      0.00 [-0.08, 0.10]   rows 5826, conversations 54, baseline rows 35335, coverage 0.89
+      switched into eng      8.04 [7.40, 8.59]   rows 861, conversations 54, baseline rows 35335, coverage 0.63
+      switched into spa      7.28 [6.59, 8.09]   rows 1022, conversations 51, baseline rows 35335, coverage 0.88
+  SWITCH COST B (full coverage, including rare nouns): regression of raw surprisal on word language, position bin,
+    length in characters and subwords, log frequency in FIT text (plus a never-seen flag), fold, and whether the item is code-switched. The
+    reference level is a word of a code-switched utterance before any switch; rows = held-out monolingual plus
+    code-switched words (57943 rows). Baseline for every coefficient: 0.
+    by distance from the switch:
+      switched-into word                 +8.47 [+8.04, +8.87] bits   rows 2521
+      1 after                            +2.94 [+2.66, +3.25] bits   rows 1854
+      2 after                            +0.80 [+0.58, +1.02] bits   rows 1381
+      3+ after                           -0.00 [-0.20, +0.15] bits   rows 4334
+      (code-switched utterance before any switch, against monolingual: +0.08 [-0.03, +0.19])
+    switched-into word by the length of the stretch it opens (insertion against alternation):
+      into a 1-word insertion            +8.25 [+7.46, +8.97] bits   rows 667
+      into a run of 2 to 3 words         +8.82 [+8.35, +9.29] bits   rows 777
+      into a run of 4+ words             +8.35 [+7.70, +9.00] bits   rows 1077
+    direction, into eng:
+      switched into eng                  +8.83 [+8.28, +9.48] bits   rows 1356
+    direction, into spa:
+      switched into spa                  +8.07 [+7.19, +8.90] bits   rows 1165
+    by part of speech of the switched-into word:
+      switched-into noun or name         +8.81 [+8.21, +9.59] bits   rows 450
+      switched-into function word        +7.95 [+7.34, +8.61] bits   rows 1194
+      switched-into other                +9.02 [+8.46, +9.56] bits   rows 877
+  WITHIN-ITEM CONTROLS. A shuffle makes every word harder, so each condition is compared with its own non-switch
+    words (before any switch, or 3+ after one). All three controls still contain language changes: they test
+    whether cost depends on WHERE the switch falls, not whether a switch costs anything (for that, see the
+    monolingual baseline above and the random-init model).
+      natural                    switched-into 15.95   non-switch  7.35   difference 8.60 [8.18, 9.00] bits   switched-into rows 2521, items 1493 of 1493
+      token_shuffle              switched-into 15.61   non-switch 10.83   difference 4.77 [4.57, 4.99] bits   switched-into rows 5913, items 1493 of 1493
+      within_block_shuffle       switched-into 17.91   non-switch 10.61   difference 7.30 [6.92, 7.72] bits   switched-into rows 2521, items 1493 of 1493
+      constrained_block_permute  switched-into 16.65   non-switch  7.44   difference 9.22 [8.64, 9.77] bits   switched-into rows 1787, items 764 of 1493
+  NEXT-TOKEN LANGUAGE (logit lens): share of pair-mask probability on the OTHER language, ratio of sums over rows
+    with at least 0.01 mask mass, restricted to rows whose next token is the next word. [share of rows kept]
+    Rows are split by whether the utterance has ALREADY switched, because once both languages have appeared the
+    other language is likely for reasons that have nothing to do with anticipating a particular switch.
+      before the FIRST switch      25%: undefined   50%: undefined   75%: undefined   93%: 0.080 [0.064, 0.097] [0.97]   100%: 0.021 [0.018, 0.025] [1.00]   (n=1311)
+      no switch next, none so far  25%: undefined   50%: undefined   75%: undefined   93%: 0.077 [0.063, 0.091] [0.95]   100%: 0.018 [0.015, 0.020] [1.00]   (n=5130)
+      before a LATER switch        25%: undefined   50%: undefined   75%: undefined   93%: 0.483 [0.434, 0.531] [0.94]   100%: 0.442 [0.400, 0.486] [0.99]   (n=992)
+      no switch next, after one    25%: undefined   50%: undefined   75%: undefined   93%: 0.160 [0.146, 0.176] [0.94]   100%: 0.096 [0.088, 0.105] [0.99]   (n=7493)
+      monolingual text (baseline)  25%: undefined   50%: undefined   75%: undefined   93%: 0.061 [0.045, 0.077] [0.95]   100%: 0.016 [0.014, 0.017] [1.00]   (n=35006)
+      first switch out of eng, final layer: 0.011 [0.008, 0.014] against 0.009 [0.008, 0.010] when no switch follows   (n=489 / 1727)
+      first switch out of spa, final layer: 0.029 [0.024, 0.034] against 0.023 [0.020, 0.026] when no switch follows   (n=821 / 3397)
+  CONSTRAINT TEST on monolingual text, final layer, per language: other-language share when the next word is a
+    determiner (speakers almost never switch there) against a conjunction (speakers often do). The entropy column
+    is the model's next-token entropy in bits, so a difference in share can be set against predictability.
+      eng before DET   0.0097 [0.0080, 0.0117]   entropy 6.13   (n=1177)
+      eng before CONJ  0.0089 [0.0066, 0.0121]   entropy 5.94   (n=944)
+      eng before N     0.0220 [0.0191, 0.0248]   entropy 7.41   (n=2463)
+      eng before V     0.0067 [0.0059, 0.0073]   entropy 6.23   (n=3649)
+      spa before DET   0.0210 [0.0184, 0.0243]   entropy 6.86   (n=1574)
+      spa before CONJ  0.0197 [0.0165, 0.0228]   entropy 6.42   (n=1407)
+      spa before N     0.0252 [0.0233, 0.0275]   entropy 7.73   (n=2280)
+      spa before V     0.0180 [0.0165, 0.0196]   entropy 7.55   (n=4125)
+  WORD VS ITS MONOLINGUAL SELF: each word against the mean residual of the same word in monolingual FIT text.
+    carry-over along the language direction, toward the other language (1.0 = the full gap between the two language means; baseline 0), at 50% depth (layer 14):
+      switched-into word     0.172 [0.157, 0.188]   rows 1883, conversations 54, baseline rows 35335
+      1 after                0.013 [0.001, 0.025]   rows 1500, conversations 53, baseline rows 35335
+      2 after                -0.001 [-0.012, 0.011]   rows 1124, conversations 54, baseline rows 35335
+      3+ after               0.015 [0.007, 0.022]   rows 3582, conversations 54, baseline rows 35335
+      before any switch      0.001 [-0.005, 0.007]   rows 5825, conversations 54, baseline rows 35335
+      switched-into word by depth: 25%: 0.170 [0.156, 0.184]   50%: 0.172 [0.157, 0.188]   75%: 0.255 [0.240, 0.270]   100%: 0.404 [0.381, 0.427]
+      switched-into word minus the non-switch words of the SAME condition (a shuffle moves every word, so each
+      condition is its own baseline):
+        natural                    0.167 [0.151, 0.182]   switched-into rows 1883
+        token_shuffle              0.130 [0.116, 0.146]   switched-into rows 4708
+        within_block_shuffle       0.156 [0.141, 0.170]   switched-into rows 1733
+        constrained_block_permute  0.089 [0.067, 0.110]   switched-into rows 1326
+    same, along a direction fitted on arbitrary labels (null: expect about 0), at 50% depth (layer 14):
+      switched-into word     -0.011 [-0.022, 0.001]   rows 1883, conversations 54, baseline rows 35335
+      1 after                -0.003 [-0.012, 0.007]   rows 1500, conversations 53, baseline rows 35335
+      2 after                -0.003 [-0.013, 0.008]   rows 1124, conversations 54, baseline rows 35335
+      3+ after               0.002 [-0.009, 0.013]   rows 3582, conversations 54, baseline rows 35335
+      before any switch      0.000 [-0.007, 0.007]   rows 5825, conversations 54, baseline rows 35335
+      switched-into word by depth: 25%: -0.018 [-0.029, -0.008]   50%: -0.011 [-0.022, 0.001]   75%: -0.003 [-0.011, 0.005]   100%: 0.006 [-0.003, 0.015]
+      switched-into word minus the non-switch words of the SAME condition (a shuffle moves every word, so each
+      condition is its own baseline):
+        natural                    -0.010 [-0.019, 0.001]   switched-into rows 1883
+        token_shuffle              -0.001 [-0.018, 0.015]   switched-into rows 4708
+        within_block_shuffle       0.001 [-0.015, 0.016]   switched-into rows 1733
+        constrained_block_permute  -0.010 [-0.028, 0.006]   switched-into rows 1326
+    cosine distance from the word's monolingual centroid (baseline: held-out monolingual words), at 50% depth (layer 14):
+      switched-into word     0.0895 [0.0793, 0.1000]   rows 1883, conversations 54, baseline rows 35335
+      1 after                0.0213 [0.0135, 0.0291]   rows 1500, conversations 53, baseline rows 35335
+      2 after                -0.0007 [-0.0089, 0.0083]   rows 1124, conversations 54, baseline rows 35335
+      3+ after               -0.0038 [-0.0085, 0.0019]   rows 3582, conversations 54, baseline rows 35335
+      before any switch      0.0004 [-0.0044, 0.0052]   rows 5825, conversations 54, baseline rows 35335
+      switched-into word by depth: 25%: 0.0917 [0.0801, 0.1040]   50%: 0.0895 [0.0793, 0.1000]   75%: 0.1014 [0.0905, 0.1133]   100%: 0.3946 [0.3709, 0.4177]
+      switched-into word minus the non-switch words of the SAME condition (a shuffle moves every word, so each
+      condition is its own baseline):
+        natural                    0.0908 [0.0814, 0.1001]   switched-into rows 1883
+        token_shuffle              0.0748 [0.0704, 0.0799]   switched-into rows 4708
+        within_block_shuffle       0.0938 [0.0839, 0.1041]   switched-into rows 1733
+        constrained_block_permute  0.0426 [0.0325, 0.0519]   switched-into rows 1326
+    position along the language direction, toward the other language, against monolingual words of the same language
+    and position (full coverage, no word-type baseline needed), at 50% depth (layer 14):
+      switched-into word     0.221 [0.208, 0.236]   rows 2521, conversations 54, baseline rows 41316
+      1 after                0.009 [-0.006, 0.026]   rows 1854, conversations 54, baseline rows 41316
+      2 after                -0.006 [-0.019, 0.008]   rows 1381, conversations 54, baseline rows 41316
+      3+ after               0.017 [0.008, 0.026]   rows 4334, conversations 54, baseline rows 41316
+      before any switch      0.001 [-0.007, 0.009]   rows 6536, conversations 54, baseline rows 41316
+  EQUAL-SIZE LANGUAGE MASKS (decoy check): mean next-token probability on each mask by the language of the current
+    word. Levels are not comparable across masks; read each row as code-switched against monolingual (baseline x1.00).
+    Shown at 50% and 75% depth as well as at the output, because the latent-English question (Wendler et al. 2024)
+    is about the middle layers: does a mask for a language that is NOT in the input (English in Welsh-Spanish,
+    or the French and German decoys anywhere) gain probability there? Depths outside the lens-valid range are tagged.
+    depths: 50% = layer 14 (outside the lens-valid range), 75% = layer 21 (outside the lens-valid range), final = layer 28
+      after a eng word, eng (in pair): 50% CS 0.05305 vs mono 0.07172 (x0.74)   75% CS 0.18337 vs mono 0.22893 (x0.80)   final CS 0.18717 vs mono 0.22258 (x0.84)
+      after a eng word, spa (in pair): 50% CS 0.00045 vs mono 0.00042 (x1.07)   75% CS 0.00034 vs mono 0.00016 (x2.15)   final CS 0.01148 vs mono 0.00029 (x39.97)
+      after a eng word, cym (absent ): 50% CS 0.00095 vs mono 0.00078 (x1.22)   75% CS 0.00025 vs mono 0.00019 (x1.29)   final CS 0.00062 vs mono 0.00036 (x1.73)
+      after a eng word, fra (absent ): 50% CS 0.00032 vs mono 0.00036 (x0.89)   75% CS 0.00016 vs mono 0.00007 (x2.38)   final CS 0.00046 vs mono 0.00007 (x6.99)
+      after a eng word, deu (absent ): 50% CS 0.00020 vs mono 0.00022 (x0.92)   75% CS 0.00011 vs mono 0.00006 (x1.64)   final CS 0.00021 vs mono 0.00007 (x3.05)
+      after a spa word, eng (in pair): 50% CS 0.01490 vs mono 0.01810 (x0.82)   75% CS 0.08338 vs mono 0.08277 (x1.01)   final CS 0.01089 vs mono 0.00205 (x5.32)
+      after a spa word, spa (in pair): 50% CS 0.00126 vs mono 0.00143 (x0.88)   75% CS 0.00328 vs mono 0.00359 (x0.91)   final CS 0.13201 vs mono 0.13656 (x0.97)
+      after a spa word, cym (absent ): 50% CS 0.00143 vs mono 0.00133 (x1.08)   75% CS 0.00114 vs mono 0.00119 (x0.96)   final CS 0.00140 vs mono 0.00134 (x1.05)
+      after a spa word, fra (absent ): 50% CS 0.00045 vs mono 0.00047 (x0.97)   75% CS 0.00066 vs mono 0.00073 (x0.91)   final CS 0.00091 vs mono 0.00078 (x1.16)
+      after a spa word, deu (absent ): 50% CS 0.00038 vs mono 0.00036 (x1.05)   75% CS 0.00053 vs mono 0.00046 (x1.15)   final CS 0.00027 vs mono 0.00025 (x1.09)
+  WHOLE-SEQUENCE SIMILARITY (the unit of analysis in the closest prior work): mean-pooled, centred cosine between
+    each natural item and its own control, with a mismatched item's control as the baseline, by depth:
+      constrained_block_permute  25%: 0.864 (baseline 0.139)   50%: 0.824 (baseline 0.156)   75%: 0.802 (baseline 0.165)   100%: 0.821 (baseline 0.277)   n=764
+      token_shuffle              25%: 0.679 (baseline 0.134)   50%: 0.621 (baseline 0.156)   75%: 0.610 (baseline 0.152)   100%: 0.657 (baseline 0.208)   n=1493
+      within_block_shuffle       25%: 0.735 (baseline 0.128)   50%: 0.693 (baseline 0.151)   75%: 0.684 (baseline 0.149)   100%: 0.744 (baseline 0.211)   n=1493
+CONVERSATION CONTEXT: the same utterances with the k most recent turns of their own conversation in front.
+  Switch cost = surprisal of the switched-into word minus the monolingual mean of the same language and position,
+  where the monolingual partners are given the SAME amount of their own conversation (so a general benefit of
+  context cancels). Rows whose conversation has fewer than k earlier turns are left out.
+    k= 0: switched-into 8.94 [8.60, 9.28] (rows 2506)   into eng 10.07 [9.27, 10.75] (rows 1349)   into spa 7.63 [6.60, 8.87] (rows 1157)   1 after 3.18 [2.81, 3.57] (rows 1845)   before any switch -0.15 [-0.37, 0.09] (rows 6510)   | monolingual bits/word 6.86   items 1486 / 1493   reference words: eng 11007, spa 5590
+    k= 2: switched-into 8.20 [7.74, 8.63] (rows 2504)   into eng 9.26 [8.43, 10.02] (rows 1347)   into spa 6.97 [5.99, 8.15] (rows 1157)   1 after 2.45 [2.12, 2.84] (rows 1843)   before any switch 0.08 [-0.10, 0.28] (rows 6506)   | monolingual bits/word 5.90   items 1484 / 1492   reference words: eng 11001, spa 5590
+    k= 8: switched-into 7.61 [7.16, 8.05] (rows 2491)   into eng 8.53 [7.77, 9.28] (rows 1339)   into spa 6.53 [5.62, 7.51] (rows 1152)   1 after 1.71 [1.44, 2.03] (rows 1832)   before any switch 0.11 [-0.07, 0.29] (rows 6463)   | monolingual bits/word 5.49   items 1476 / 1478   reference words: eng 10900, spa 5514
+    k=20: switched-into 7.25 [6.81, 7.69] (rows 2450)   into eng 8.27 [7.53, 8.97] (rows 1315)   into spa 6.06 [5.16, 6.99] (rows 1135)   1 after 1.34 [1.08, 1.65] (rows 1799)   before any switch 0.06 [-0.10, 0.22] (rows 6285)   | monolingual bits/word 5.33   items 1450 / 1457   reference words: eng 10760, spa 5458
+  NOTE: the monolingual partners are length-matched to the code-switched items, not language-balanced, so the rows
+    above lean on the majority language of the corpus; the paired version below does not need partners.
+  PAIRED VERSION: the same word with k turns of context against no context. "benefit" = surprisal at k=0 minus
+    surprisal at k, in bits. Context helps early words far more than late ones and helps the two languages
+    differently, so the comparison is a regression of benefit on "is the switched-into word" with word language
+    and position-in-utterance dummies. Coefficient baseline: 0 = context helps a switched-into word as much as
+    any other word of the same language at the same position. Negative = it helps LESS.
+    k= 2: all +0.73 [+0.56, +0.96] (switched-into n=2504, mean benefit 1.70; other words 1.01)   into eng +0.78 [+0.53, +1.02] (n=1347)   into spa +0.67 [+0.33, +1.10] (n=1157)
+    k= 8: all +1.19 [+0.92, +1.49] (switched-into n=2491, mean benefit 2.71; other words 1.55)   into eng +1.40 [+1.09, +1.74] (n=1339)   into spa +0.95 [+0.48, +1.54] (n=1152)
+    k=20: all +1.46 [+1.19, +1.78] (switched-into n=2450, mean benefit 3.23; other words 1.81)   into eng +1.61 [+1.34, +1.91] (n=1315)   into spa +1.30 [+0.74, +2.01] (n=1135)
+           raw benefit at switched-into words when the context itself mixes both languages (at least 10% in the minority language): 3.28 [3.01, 3.54] (n=1604)
+           raw benefit at switched-into words when the context is in one language: 3.13 [2.57, 3.78] (n=846)
+HUMAN ALIGNMENT: code-switched utterances with timing (n=2525, conversations=55)
+  outcome: log(ms per word). Baseline model (no language model in it): switch count, utterance length, mean
+  characters per word, language mix, pause count, repair count, and for the switched-into words their length in
+  characters and subwords and their log frequency. Model terms: mean surprisal of switched-into words, and of the
+  other words. Every coefficient is set against 0; the out-of-sample gain is set against the baseline model.
+    baseline model, per extra switch: +0.0232 [+0.0094, +0.0407]   in-sample R2 0.2245
+    per 1 SD of model surprisal at switched-into words: +0.0080 [-0.0142, +0.0276]
+    per 1 SD of model surprisal at the other words:     +0.0418 [+0.0257, +0.0581]
+    switch-specific? slope at switched-into words minus slope at other words: -0.0338 [-0.0568, -0.0088]
+    per extra switch once model surprisal is in: +0.0249 [+0.0090, +0.0404]
+    out-of-sample gain from the two model terms (share of held-out squared error removed; 0 = no gain): 0.0119 [0.0009, 0.0225]
+    model surprisal of words the speaker paused before, minus words with no pause, at switched-into words: 0.51 [-0.42, 1.47] bits (paused n=196; baseline 0)
+    model surprisal of words the speaker paused before, minus words with no pause, at other words: 1.72 [1.04, 2.55] bits (paused n=264; baseline 0)
+  INTERNAL MEASURES against human cost (fully measured items with timing, n=1359, conversations=54):
+    added on top of the baseline model AND model surprisal, at 50% depth, at the switched-into words:
+    per 1 SD of carry-over along the language direction: -0.0174 [-0.0440, +0.0052]
+    per 1 SD of distance from the monolingual centroid:  +0.0244 [+0.0054, +0.0431]
+    out-of-sample gain from the two internal terms over surprisal (0 = no gain): 0.0010 [-0.0065, 0.0086]
+    (these cover only switched-into words with a word-type baseline, so single-noun insertions are under-represented)
+  reference point, NOT a control: the same regression on monolingual utterances (n=7000). Surprisal is expected to
+    predict duration here too: per 1 SD of mean model surprisal 0.0763 [0.0579, 0.0952];  out-of-sample gain 0.0296 [0.0142, 0.0429]
+
+=== siarad (cym-eng) ===
+errors caught: 0   batches redone item by item: 0 
+seconds: {'fit': 103.4, 'mono': 49.1, 'cs': 233.0, 'pooled': 72.5, 'human_stage': 64.7, 'context_stage': 619.8}   items per condition: {'natural': 3559, 'within_block_shuffle': 3559, 'token_shuffle': 3559, 'constrained_block_permute': 3172}   context-stage items: {'cs': 3558, 'mono': 3547}
+  fold f0: {'masks': {'pool_tokens_a': 36742, 'pool_tokens_b': 1020, 'balanced_to': 1020, 'size_a_before': 88, 'size_b_before': 112, 'size_matched': 88, 'shared_types': 55, 'space_marked': [1.0, 1.0]}, 'n_fit_utts': 5178, 'n_aux_utts': 10000, 'n_eval_utts': 1972, 'n_cs': 1293, 'n_types': 1452, 'n_types_usable': 1402, 'lang_rows': [36742, 1020], 'outlier_rows_excluded_from_fit': '13867 of 121766'}
+  fold f1: {'masks': {'pool_tokens_a': 37961, 'pool_tokens_b': 2937, 'balanced_to': 2937, 'size_a_before': 156, 'size_b_before': 249, 'size_matched': 156, 'shared_types': 69, 'space_marked': [1.0, 1.0]}, 'n_fit_utts': 5472, 'n_aux_utts': 10000, 'n_eval_utts': 1678, 'n_cs': 2266, 'n_types': 1442, 'n_types_usable': 1395, 'lang_rows': [37961, 2937], 'outlier_rows_excluded_from_fit': '14117 of 125152'}
+conversations: code-switched 68 (effective 47.9), monolingual baseline 68 (effective 54.5); speakers in code-switched rows: 144
+GATES
+  [PASS] alignment: 0.0% of items needed the word-by-word fallback tokenisation
+  cym: subwords/word 1.79   bits/word 15.09   words 22500   conversations 68 (effective 56.0)
+  eng: subwords/word 1.08   bits/word 6.74   words 3957   conversations 57 (effective 8.5)
+  [PASS] competence: bits/word ratio between the two languages = 2.24 (gate: at most 2.5)
+  [PASS] mask headroom: at the final layer the pair masks put at least 0.8 of their probability on the word's own language on held-out monolingual text (cym 0.961, eng 0.954)
+  [PASS] logit lens valid for switch contrasts at layers 24 to 28 (5 of 29) (at layer 24: KL to the output 3.92 nats, top-1 agreement 0.14). Lens contrasts at other layers are reported as undefined, not as zero.
+  language-direction probe accuracy on held-out monolingual words, per language (a failure in one language must not hide):
+    25%: cym 0.913 eng 0.998  50%: cym 0.978 eng 0.997  75%: cym 0.982 eng 0.997  100%: cym 0.940 eng 0.999   (baseline: 0.5)
+  [PASS] probe at 50% depth is at least 0.9 for both languages; layers passing: 1 to 28 (23 of 29)
+  massive-norm outlier rows excluded from representation measures: monolingual 0.000, code-switched 0.000
+LATENT LANGUAGE BY DEPTH on monolingual text (compare Wendler et al. 2024, who read English out of the middle layers
+  for non-English input). Share of pair-mask probability on the word's own language [rows above the mass floor];
+  lens fidelity = KL to the output distribution in nats / top-1 agreement with the output. Baseline: 0.5 = no preference.
+    layer  0 (  0%): cym 1.000 [0.36]   eng 0.997 [0.30]   fidelity 129.24 / 0.01   (outside the lens-valid range)
+    layer  4 ( 14%): cym 0.814 [0.15]   eng 0.911 [0.43]   fidelity 8.35 / 0.01   (outside the lens-valid range)
+    layer  7 ( 25%): cym 0.856 [0.11]   eng 0.896 [0.54]   fidelity 8.01 / 0.02   (outside the lens-valid range)
+    layer 10 ( 36%): cym 0.734 [0.05]   eng 0.915 [0.53]   fidelity 7.85 / 0.02   (outside the lens-valid range)
+    layer 14 ( 50%): cym 0.653 [0.04]   eng 0.930 [0.56]   fidelity 7.18 / 0.01   (outside the lens-valid range)
+    layer 18 ( 64%): cym 0.784 [0.28]   eng 0.975 [0.69]   fidelity 6.51 / 0.02   (outside the lens-valid range)
+    layer 21 ( 75%): cym 0.789 [0.47]   eng 0.990 [0.74]   fidelity 5.69 / 0.04   (outside the lens-valid range)
+    layer 24 ( 86%): cym 0.917 [0.88]   eng 0.997 [0.74]   fidelity 3.92 / 0.14
+    layer 28 (100%): cym 0.961 [0.99]   eng 0.954 [0.97]   fidelity 0.00 / 1.00
+CORE: natural code-switched items. Unless stated, a value is a residual from the held-out monolingual mean of the
+  same word language and the same position in the utterance (so 0 = the monolingual baseline). Both samples are
+  resampled by conversation.
+  raw surprisal bits/word: switched-into 18.82   other code-switched words 13.83   monolingual 13.84
+  SWITCH COST A (same-word baseline): surprisal minus the same word's mean surprisal in monolingual FIT text, bits.
+    Only word types with at least 5 usable occurrences in FIT text are covered; coverage is printed per row.
+    held-out monolingual words, same measure (the reference level): cym +0.17  eng +0.10
+      switched-into word     4.53 [4.23, 4.83]   rows 4860, conversations 67, baseline rows 23989, coverage 0.63
+      1 after                2.06 [1.84, 2.29]   rows 3260, conversations 67, baseline rows 23989, coverage 0.85
+      2 after                1.15 [0.86, 1.43]   rows 2227, conversations 67, baseline rows 23989, coverage 0.89
+      3+ after               0.33 [0.13, 0.53]   rows 6653, conversations 67, baseline rows 23989, coverage 0.91
+      before any switch      -0.10 [-0.25, 0.03]   rows 16917, conversations 68, baseline rows 23989, coverage 0.94
+      switched into cym      2.57 [2.32, 2.80]   rows 3483, conversations 67, baseline rows 23989, coverage 0.94
+      switched into eng      9.51 [9.17, 9.98]   rows 1377, conversations 65, baseline rows 23989, coverage 0.35
+  SWITCH COST B (full coverage, including rare nouns): regression of raw surprisal on word language, position bin,
+    length in characters and subwords, log frequency in FIT text (plus a never-seen flag), fold, and whether the item is code-switched. The
+    reference level is a word of a code-switched utterance before any switch; rows = held-out monolingual plus
+    code-switched words (65723 rows). Baseline for every coefficient: 0.
+    by distance from the switch:
+      switched-into word                 +5.39 [+5.04, +5.72] bits   rows 7667
+      1 after                            +1.86 [+1.64, +2.06] bits   rows 3853
+      2 after                            +1.13 [+0.82, +1.39] bits   rows 2494
+      3+ after                           +0.17 [-0.04, +0.40] bits   rows 7317
+      (code-switched utterance before any switch, against monolingual: +0.24 [+0.08, +0.41])
+    switched-into word by the length of the stretch it opens (insertion against alternation):
+      into a 1-word insertion            +6.96 [+6.48, +7.43] bits   rows 3814
+      into a run of 2 to 3 words         +5.16 [+4.80, +5.48] bits   rows 2060
+      into a run of 4+ words             +3.63 [+3.29, +4.03] bits   rows 1793
+    direction, into cym:
+      switched into cym                  +3.06 [+2.82, +3.29] bits   rows 3719
+    direction, into eng:
+      switched into eng                  +9.81 [+9.48, +10.18] bits   rows 3948
+    by part of speech of the switched-into word:
+      switched-into noun or name         +6.52 [+5.90, +7.12] bits   rows 1720
+      switched-into function word        +3.25 [+2.85, +3.66] bits   rows 1568
+      switched-into other                +6.02 [+5.64, +6.37] bits   rows 4379
+  WITHIN-ITEM CONTROLS. A shuffle makes every word harder, so each condition is compared with its own non-switch
+    words (before any switch, or 3+ after one). All three controls still contain language changes: they test
+    whether cost depends on WHERE the switch falls, not whether a switch costs anything (for that, see the
+    monolingual baseline above and the random-init model).
+      natural                    switched-into 18.82   non-switch 13.88   difference 4.94 [4.67, 5.29] bits   switched-into rows 7667, items 3559 of 3559
+      token_shuffle              switched-into 18.83   non-switch 14.60   difference 4.23 [3.98, 4.52] bits   switched-into rows 9225, items 3559 of 3559
+      within_block_shuffle       switched-into 19.54   non-switch 14.70   difference 4.84 [4.60, 5.12] bits   switched-into rows 7667, items 3559 of 3559
+      constrained_block_permute  switched-into 18.89   non-switch 14.10   difference 4.79 [4.43, 5.17] bits   switched-into rows 7249, items 3172 of 3559
+  NEXT-TOKEN LANGUAGE (logit lens): share of pair-mask probability on the OTHER language, ratio of sums over rows
+    with at least 0.01 mask mass, restricted to rows whose next token is the next word. [share of rows kept]
+    Rows are split by whether the utterance has ALREADY switched, because once both languages have appeared the
+    other language is likely for reasons that have nothing to do with anticipating a particular switch.
+      before the FIRST switch      25%: undefined   50%: undefined   75%: undefined   86%: 0.126 [0.102, 0.148] [0.91]   100%: 0.034 [0.030, 0.039] [1.00]   (n=2929)
+      no switch next, none so far  25%: undefined   50%: undefined   75%: undefined   86%: 0.088 [0.074, 0.102] [0.86]   100%: 0.047 [0.042, 0.051] [0.99]   (n=13804)
+      before a LATER switch        25%: undefined   50%: undefined   75%: undefined   86%: 0.460 [0.420, 0.510] [0.84]   100%: 0.587 [0.552, 0.624] [0.99]   (n=3694)
+      no switch next, after one    25%: undefined   50%: undefined   75%: undefined   86%: 0.117 [0.101, 0.131] [0.88]   100%: 0.082 [0.073, 0.090] [0.99]   (n=12921)
+      monolingual text (baseline)  25%: undefined   50%: undefined   75%: undefined   86%: 0.073 [0.059, 0.089] [0.86]   100%: 0.040 [0.037, 0.044] [0.99]   (n=21513)
+      first switch out of cym, final layer: 0.031 [0.027, 0.035] against 0.046 [0.041, 0.050] when no switch follows   (n=2766 / 13510)
+      first switch out of eng, final layer: 0.123 [0.084, 0.169] against 0.127 [0.078, 0.199] when no switch follows   (n=149 / 179)
+  CONSTRAINT TEST on monolingual text, final layer, per language: other-language share when the next word is a
+    determiner (speakers almost never switch there) against a conjunction (speakers often do). The entropy column
+    is the model's next-token entropy in bits, so a difference in share can be set against predictability.
+      cym before DET   0.0293 [0.0228, 0.0360]   entropy 8.23   (n=729)
+      cym before CONJ  0.0262 [0.0210, 0.0325]   entropy 8.16   (n=618)
+      cym before N     0.0272 [0.0235, 0.0317]   entropy 8.38   (n=2288)
+      cym before V     0.0412 [0.0362, 0.0465]   entropy 8.51   (n=4372)
+      eng before DET   0.0325 [0.0234, 0.0405]   entropy 5.98   (n=262)
+      eng before CONJ  0.0417 [0.0158, 0.0591]   entropy 5.82   (n=117)
+      eng before N     0.0884 [0.0583, 0.1254]   entropy 7.66   (n=368)
+      eng before V     0.0344 [0.0282, 0.0415]   entropy 6.13   (n=639)
+  WORD VS ITS MONOLINGUAL SELF: each word against the mean residual of the same word in monolingual FIT text.
+    carry-over along the language direction, toward the other language (1.0 = the full gap between the two language means; baseline 0), at 50% depth (layer 14):
+      switched-into word     0.178 [0.166, 0.189]   rows 4860, conversations 67, baseline rows 23989
+      1 after                0.072 [0.065, 0.079]   rows 3260, conversations 67, baseline rows 23989
+      2 after                0.026 [0.019, 0.033]   rows 2227, conversations 67, baseline rows 23989
+      3+ after               0.005 [-0.002, 0.012]   rows 6653, conversations 67, baseline rows 23989
+      before any switch      0.001 [-0.004, 0.006]   rows 16917, conversations 68, baseline rows 23989
+      switched-into word by depth: 25%: 0.164 [0.153, 0.174]   50%: 0.178 [0.166, 0.189]   75%: 0.173 [0.161, 0.183]   100%: 0.295 [0.281, 0.309]
+      switched-into word minus the non-switch words of the SAME condition (a shuffle moves every word, so each
+      condition is its own baseline):
+        natural                    0.162 [0.150, 0.173]   switched-into rows 4860
+        token_shuffle              0.204 [0.195, 0.213]   switched-into rows 6293
+        within_block_shuffle       0.171 [0.159, 0.184]   switched-into rows 4852
+        constrained_block_permute  0.150 [0.137, 0.162]   switched-into rows 4686
+    same, along a direction fitted on arbitrary labels (null: expect about 0), at 50% depth (layer 14):
+      switched-into word     0.014 [0.007, 0.022]   rows 4860, conversations 67, baseline rows 23989
+      1 after                0.009 [0.006, 0.013]   rows 3260, conversations 67, baseline rows 23989
+      2 after                0.003 [0.000, 0.007]   rows 2227, conversations 67, baseline rows 23989
+      3+ after               0.002 [-0.001, 0.005]   rows 6653, conversations 67, baseline rows 23989
+      before any switch      0.002 [-0.001, 0.004]   rows 16917, conversations 68, baseline rows 23989
+      switched-into word by depth: 25%: 0.009 [0.004, 0.015]   50%: 0.014 [0.007, 0.022]   75%: 0.004 [-0.003, 0.013]   100%: -0.002 [-0.007, 0.004]
+      switched-into word minus the non-switch words of the SAME condition (a shuffle moves every word, so each
+      condition is its own baseline):
+        natural                    0.012 [0.004, 0.019]   switched-into rows 4860
+        token_shuffle              0.021 [0.016, 0.027]   switched-into rows 6293
+        within_block_shuffle       0.013 [0.007, 0.020]   switched-into rows 4852
+        constrained_block_permute  0.015 [0.009, 0.023]   switched-into rows 4686
+    cosine distance from the word's monolingual centroid (baseline: held-out monolingual words), at 50% depth (layer 14):
+      switched-into word     0.0549 [0.0476, 0.0604]   rows 4860, conversations 67, baseline rows 23989
+      1 after                0.0314 [0.0243, 0.0372]   rows 3260, conversations 67, baseline rows 23989
+      2 after                0.0163 [0.0111, 0.0210]   rows 2227, conversations 67, baseline rows 23989
+      3+ after               0.0003 [-0.0044, 0.0049]   rows 6653, conversations 67, baseline rows 23989
+      before any switch      0.0041 [0.0008, 0.0071]   rows 16917, conversations 68, baseline rows 23989
+      switched-into word by depth: 25%: 0.0386 [0.0319, 0.0436]   50%: 0.0549 [0.0476, 0.0604]   75%: 0.0473 [0.0384, 0.0535]   100%: 0.2584 [0.2414, 0.2728]
+      switched-into word minus the non-switch words of the SAME condition (a shuffle moves every word, so each
+      condition is its own baseline):
+        natural                    0.0764 [0.0706, 0.0814]   switched-into rows 4860
+        token_shuffle              0.0911 [0.0872, 0.0944]   switched-into rows 6293
+        within_block_shuffle       0.0610 [0.0552, 0.0661]   switched-into rows 4852
+        constrained_block_permute  0.0909 [0.0850, 0.0969]   switched-into rows 4686
+    position along the language direction, toward the other language, against monolingual words of the same language
+    and position (full coverage, no word-type baseline needed), at 50% depth (layer 14):
+      switched-into word     0.302 [0.290, 0.310]   rows 7667, conversations 68, baseline rows 26457
+      1 after                0.114 [0.104, 0.123]   rows 3853, conversations 67, baseline rows 26457
+      2 after                0.050 [0.039, 0.060]   rows 2494, conversations 67, baseline rows 26457
+      3+ after               0.002 [-0.005, 0.010]   rows 7317, conversations 67, baseline rows 26457
+      before any switch      0.000 [-0.007, 0.007]   rows 17935, conversations 68, baseline rows 26457
+  EQUAL-SIZE LANGUAGE MASKS (decoy check): mean next-token probability on each mask by the language of the current
+    word. Levels are not comparable across masks; read each row as code-switched against monolingual (baseline x1.00).
+    Shown at 50% and 75% depth as well as at the output, because the latent-English question (Wendler et al. 2024)
+    is about the middle layers: does a mask for a language that is NOT in the input (English in Welsh-Spanish,
+    or the French and German decoys anywhere) gain probability there? Depths outside the lens-valid range are tagged.
+    depths: 50% = layer 14 (outside the lens-valid range), 75% = layer 21 (outside the lens-valid range), final = layer 28
+      after a cym word, eng (in pair): 50% CS 0.00092 vs mono 0.00082 (x1.12)   75% CS 0.01016 vs mono 0.01013 (x1.00)   final CS 0.01059 vs mono 0.00988 (x1.07)
+      after a cym word, spa (absent ): 50% CS 0.00052 vs mono 0.00050 (x1.03)   75% CS 0.00131 vs mono 0.00143 (x0.91)   final CS 0.00171 vs mono 0.00177 (x0.97)
+      after a cym word, cym (in pair): 50% CS 0.00084 vs mono 0.00085 (x0.98)   75% CS 0.00239 vs mono 0.00222 (x1.07)   final CS 0.11535 vs mono 0.11250 (x1.03)
+      after a cym word, fra (absent ): 50% CS 0.00024 vs mono 0.00026 (x0.92)   75% CS 0.00034 vs mono 0.00035 (x0.97)   final CS 0.00079 vs mono 0.00077 (x1.03)
+      after a cym word, deu (absent ): 50% CS 0.00016 vs mono 0.00018 (x0.89)   75% CS 0.00035 vs mono 0.00038 (x0.90)   final CS 0.00084 vs mono 0.00083 (x1.02)
+      after a eng word, eng (in pair): 50% CS 0.00621 vs mono 0.06726 (x0.09)   75% CS 0.04295 vs mono 0.20272 (x0.21)   final CS 0.05892 vs mono 0.19161 (x0.31)
+      after a eng word, spa (absent ): 50% CS 0.00031 vs mono 0.00042 (x0.74)   75% CS 0.00032 vs mono 0.00015 (x2.04)   final CS 0.00176 vs mono 0.00041 (x4.32)
+      after a eng word, cym (in pair): 50% CS 0.00107 vs mono 0.00073 (x1.47)   75% CS 0.00070 vs mono 0.00020 (x3.54)   final CS 0.04680 vs mono 0.00039 (x120.13)
+      after a eng word, fra (absent ): 50% CS 0.00027 vs mono 0.00037 (x0.71)   75% CS 0.00023 vs mono 0.00007 (x3.13)   final CS 0.00109 vs mono 0.00007 (x15.85)
+      after a eng word, deu (absent ): 50% CS 0.00019 vs mono 0.00022 (x0.86)   75% CS 0.00028 vs mono 0.00008 (x3.48)   final CS 0.00078 vs mono 0.00007 (x10.77)
+  WHOLE-SEQUENCE SIMILARITY (the unit of analysis in the closest prior work): mean-pooled, centred cosine between
+    each natural item and its own control, with a mismatched item's control as the baseline, by depth:
+      constrained_block_permute  25%: 0.847 (baseline 0.335)   50%: 0.819 (baseline 0.372)   75%: 0.819 (baseline 0.417)   100%: 0.763 (baseline 0.455)   n=3172
+      token_shuffle              25%: 0.807 (baseline 0.314)   50%: 0.774 (baseline 0.362)   75%: 0.784 (baseline 0.407)   100%: 0.741 (baseline 0.441)   n=3559
+      within_block_shuffle       25%: 0.860 (baseline 0.314)   50%: 0.833 (baseline 0.359)   75%: 0.847 (baseline 0.405)   100%: 0.832 (baseline 0.445)   n=3559
+CONVERSATION CONTEXT: the same utterances with the k most recent turns of their own conversation in front.
+  Switch cost = surprisal of the switched-into word minus the monolingual mean of the same language and position,
+  where the monolingual partners are given the SAME amount of their own conversation (so a general benefit of
+  context cancels). Rows whose conversation has fewer than k earlier turns are left out.
+    k= 0: switched-into 9.33 [8.95, 9.77] (rows 7665)   into cym 2.70 [2.28, 3.09] (rows 3718)   into eng 15.58 [14.90, 16.38] (rows 3947)   1 after 2.91 [2.61, 3.21] (rows 3852)   before any switch -0.60 [-0.79, -0.40] (rows 17934)   | monolingual bits/word 13.90   items 3558 / 3547   reference words: cym 38518, eng 513
+    k= 2: switched-into 8.95 [8.56, 9.39] (rows 7662)   into cym 1.90 [1.50, 2.31] (rows 3717)   into eng 15.59 [14.96, 16.39] (rows 3945)   1 after 2.15 [1.83, 2.48] (rows 3850)   before any switch -0.50 [-0.76, -0.25] (rows 17920)   | monolingual bits/word 11.38   items 3556 / 3545   reference words: cym 38481, eng 513
+    k= 8: switched-into 8.49 [8.13, 8.89] (rows 7628)   into cym 1.41 [1.09, 1.73] (rows 3700)   into eng 15.16 [14.55, 15.91] (rows 3928)   1 after 1.88 [1.58, 2.19] (rows 3831)   before any switch -0.49 [-0.72, -0.26] (rows 17819)   | monolingual bits/word 10.35   items 3540 / 3525   reference words: cym 38233, eng 513
+    k=20: switched-into 8.04 [7.69, 8.40] (rows 7555)   into cym 1.29 [0.98, 1.58] (rows 3665)   into eng 14.40 [13.76, 15.08] (rows 3890)   1 after 1.83 [1.52, 2.14] (rows 3795)   before any switch -0.46 [-0.69, -0.23] (rows 17656)   | monolingual bits/word 9.90   items 3511 / 3493   reference words: cym 37880, eng 513
+  NOTE: the monolingual partners are length-matched to the code-switched items, not language-balanced, so the rows
+    above lean on the majority language of the corpus; the paired version below does not need partners.
+  PAIRED VERSION: the same word with k turns of context against no context. "benefit" = surprisal at k=0 minus
+    surprisal at k, in bits. Context helps early words far more than late ones and helps the two languages
+    differently, so the comparison is a regression of benefit on "is the switched-into word" with word language
+    and position-in-utterance dummies. Coefficient baseline: 0 = context helps a switched-into word as much as
+    any other word of the same language at the same position. Negative = it helps LESS.
+    k= 2: all +0.43 [+0.30, +0.57] (switched-into n=7662, mean benefit 1.41; other words 2.66)   into cym +0.59 [+0.40, +0.75] (n=3717)   into eng +0.18 [-0.00, +0.37] (n=3945)
+    k= 8: all +0.79 [+0.62, +0.97] (switched-into n=7628, mean benefit 2.44; other words 3.75)   into cym +0.99 [+0.80, +1.17] (n=3700)   into eng +0.49 [+0.21, +0.78] (n=3928)
+    k=20: all +1.04 [+0.82, +1.26] (switched-into n=7555, mean benefit 3.10; other words 4.19)   into cym +1.14 [+0.94, +1.34] (n=3665)   into eng +1.00 [+0.62, +1.39] (n=3890)
+           raw benefit at switched-into words when the context itself mixes both languages (at least 10% in the minority language): 3.57 [3.24, 3.94] (n=1435)
+           raw benefit at switched-into words when the context is in one language: 2.99 [2.80, 3.16] (n=6120)
+HUMAN ALIGNMENT: code-switched utterances with timing (n=6042, conversations=68)
+  outcome: log(ms per word). Baseline model (no language model in it): switch count, utterance length, mean
+  characters per word, language mix, pause count, repair count, and for the switched-into words their length in
+  characters and subwords and their log frequency. Model terms: mean surprisal of switched-into words, and of the
+  other words. Every coefficient is set against 0; the out-of-sample gain is set against the baseline model.
+    baseline model, per extra switch: +0.0110 [+0.0016, +0.0215]   in-sample R2 0.3574
+    per 1 SD of model surprisal at switched-into words: -0.0149 [-0.0268, -0.0001]
+    per 1 SD of model surprisal at the other words:     +0.0106 [-0.0012, +0.0222]
+    switch-specific? slope at switched-into words minus slope at other words: -0.0256 [-0.0431, -0.0058]
+    per extra switch once model surprisal is in: +0.0075 [-0.0017, +0.0182]
+    out-of-sample gain from the two model terms (share of held-out squared error removed; 0 = no gain): 0.0005 [-0.0027, 0.0038]
+    model surprisal of words the speaker paused before, minus words with no pause, at switched-into words: 1.51 [0.71, 2.31] bits (paused n=825; baseline 0)
+    model surprisal of words the speaker paused before, minus words with no pause, at other words: 1.19 [0.69, 1.69] bits (paused n=1789; baseline 0)
+  INTERNAL MEASURES against human cost (fully measured items with timing, n=3340, conversations=67):
+    added on top of the baseline model AND model surprisal, at 50% depth, at the switched-into words:
+    per 1 SD of carry-over along the language direction: -0.0228 [-0.0347, -0.0082]
+    per 1 SD of distance from the monolingual centroid:  +0.0122 [-0.0014, +0.0221]
+    out-of-sample gain from the two internal terms over surprisal (0 = no gain): 0.0038 [-0.0008, 0.0076]
+    (these cover only switched-into words with a word-type baseline, so single-noun insertions are under-represented)
+  reference point, NOT a control: the same regression on monolingual utterances (n=7000). Surprisal is expected to
+    predict duration here too: per 1 SD of mean model surprisal 0.0134 [0.0015, 0.0274];  out-of-sample gain 0.0003 [-0.0013, 0.0020]
+
+=== patagonia (cym-spa) ===
+errors caught: 0   batches redone item by item: 0 
+seconds: {'fit': 113.5, 'mono': 68.3, 'cs': 36.1, 'pooled': 12.1, 'human_stage': 35.8, 'context_stage': 86.8}   items per condition: {'natural': 585, 'within_block_shuffle': 585, 'token_shuffle': 585, 'constrained_block_permute': 461}   context-stage items: {'cs': 584, 'mono': 584}
+  fold f0: {'masks': {'pool_tokens_a': 36251, 'pool_tokens_b': 14756, 'balanced_to': 14756, 'size_a_before': 230, 'size_b_before': 665, 'size_matched': 230, 'shared_types': 209, 'space_marked': [1.0, 1.0]}, 'n_fit_utts': 7289, 'n_aux_utts': 10000, 'n_eval_utts': 2379, 'n_cs': 193, 'n_types': 1500, 'n_types_usable': 1472, 'lang_rows': [36251, 14756], 'outlier_rows_excluded_from_fit': '15933 of 138659'}
+  fold f1: {'masks': {'pool_tokens_a': 35195, 'pool_tokens_b': 6253, 'balanced_to': 6253, 'size_a_before': 192, 'size_b_before': 407, 'size_matched': 192, 'shared_types': 150, 'space_marked': [1.0, 1.0]}, 'n_fit_utts': 5879, 'n_aux_utts': 10000, 'n_eval_utts': 3000, 'n_cs': 392, 'n_types': 1635, 'n_types_usable': 1596, 'lang_rows': [35195, 6253], 'outlier_rows_excluded_from_fit': '14556 of 127723'}
+conversations: code-switched 43 (effective 23.8), monolingual baseline 43 (effective 29.4); speakers in code-switched rows: 80
+GATES
+  [PASS] alignment: 0.0% of items needed the word-by-word fallback tokenisation
+  cym: subwords/word 1.73   bits/word 14.29   words 21640   conversations 40 (effective 31.0)
+  spa: subwords/word 1.32   bits/word 8.87   words 15895   conversations 32 (effective 9.0)
+  [PASS] competence: bits/word ratio between the two languages = 1.61 (gate: at most 2.5)
+  [PASS] mask headroom: at the final layer the pair masks put at least 0.8 of their probability on the word's own language on held-out monolingual text (cym 0.967, spa 0.955)
+  [PASS] logit lens valid for switch contrasts at layers 24 to 28 (5 of 29) (at layer 24: KL to the output 4.09 nats, top-1 agreement 0.12). Lens contrasts at other layers are reported as undefined, not as zero.
+  language-direction probe accuracy on held-out monolingual words, per language (a failure in one language must not hide):
+    25%: cym 0.912 spa 0.997  50%: cym 0.982 spa 0.991  75%: cym 0.987 spa 0.988  100%: cym 0.990 spa 0.989   (baseline: 0.5)
+  [PASS] probe at 50% depth is at least 0.9 for both languages; layers passing: 1 to 28 (26 of 29)
+  massive-norm outlier rows excluded from representation measures: monolingual 0.000, code-switched 0.000
+LATENT LANGUAGE BY DEPTH on monolingual text (compare Wendler et al. 2024, who read English out of the middle layers
+  for non-English input). Share of pair-mask probability on the word's own language [rows above the mass floor];
+  lens fidelity = KL to the output distribution in nats / top-1 agreement with the output. Baseline: 0.5 = no preference.
+    layer  0 (  0%): cym 1.000 [0.36]   spa 1.000 [0.35]   fidelity 129.34 / 0.01   (outside the lens-valid range)
+    layer  4 ( 14%): cym 0.844 [0.14]   spa 0.469 [0.29]   fidelity 8.76 / 0.00   (outside the lens-valid range)
+    layer  7 ( 25%): cym 0.798 [0.08]   spa 0.394 [0.43]   fidelity 8.27 / 0.00   (outside the lens-valid range)
+    layer 10 ( 36%): cym 0.840 [0.07]   spa 0.464 [0.39]   fidelity 8.05 / 0.00   (outside the lens-valid range)
+    layer 14 ( 50%): cym 0.673 [0.06]   spa 0.422 [0.35]   fidelity 7.62 / 0.00   (outside the lens-valid range)
+    layer 18 ( 64%): cym 0.815 [0.24]   spa 0.379 [0.50]   fidelity 7.11 / 0.01   (outside the lens-valid range)
+    layer 21 ( 75%): cym 0.660 [0.45]   spa 0.504 [0.58]   fidelity 6.33 / 0.01   (outside the lens-valid range)
+    layer 24 ( 86%): cym 0.985 [0.84]   spa 0.800 [0.82]   fidelity 4.09 / 0.12
+    layer 28 (100%): cym 0.967 [0.99]   spa 0.955 [1.00]   fidelity 0.00 / 1.00
+CORE: natural code-switched items. Unless stated, a value is a residual from the held-out monolingual mean of the
+  same word language and the same position in the utterance (so 0 = the monolingual baseline). Both samples are
+  resampled by conversation.
+  raw surprisal bits/word: switched-into 20.39   other code-switched words 12.88   monolingual 11.99
+  SWITCH COST A (same-word baseline): surprisal minus the same word's mean surprisal in monolingual FIT text, bits.
+    Only word types with at least 5 usable occurrences in FIT text are covered; coverage is printed per row.
+    held-out monolingual words, same measure (the reference level): cym -0.13  spa +0.12
+      switched-into word     4.14 [3.43, 4.88]   rows 742, conversations 42, baseline rows 33300, coverage 0.65
+      1 after                2.58 [1.94, 3.17]   rows 504, conversations 41, baseline rows 33300, coverage 0.85
+      2 after                2.08 [1.61, 2.50]   rows 379, conversations 41, baseline rows 33300, coverage 0.85
+      3+ after               0.47 [0.19, 0.73]   rows 1047, conversations 38, baseline rows 33300, coverage 0.89
+      before any switch      -0.23 [-0.49, 0.01]   rows 2645, conversations 43, baseline rows 33300, coverage 0.95
+      switched into cym      2.12 [1.44, 3.08]   rows 504, conversations 42, baseline rows 33300, coverage 0.94
+      switched into spa      8.41 [7.09, 9.60]   rows 238, conversations 38, baseline rows 33300, coverage 0.40
+  SWITCH COST B (full coverage, including rare nouns): regression of raw surprisal on word language, position bin,
+    length in characters and subwords, log frequency in FIT text (plus a never-seen flag), fold, and whether the item is code-switched. The
+    reference level is a word of a code-switched utterance before any switch; rows = held-out monolingual plus
+    code-switched words (43672 rows). Baseline for every coefficient: 0.
+    by distance from the switch:
+      switched-into word                 +7.57 [+6.88, +8.21] bits   rows 1133
+      1 after                            +3.52 [+2.78, +4.27] bits   rows 593
+      2 after                            +1.90 [+1.29, +2.48] bits   rows 445
+      3+ after                           +0.14 [-0.18, +0.47] bits   rows 1179
+      (code-switched utterance before any switch, against monolingual: +0.11 [-0.15, +0.38])
+    switched-into word by the length of the stretch it opens (insertion against alternation):
+      into a 1-word insertion            +10.38 [+9.56, +11.22] bits   rows 540
+      into a run of 2 to 3 words         +6.07 [+4.72, +7.30] bits   rows 273
+      into a run of 4+ words             +4.34 [+3.45, +5.39] bits   rows 320
+    direction, into cym:
+      switched into cym                  +2.45 [+1.76, +3.15] bits   rows 536
+    direction, into spa:
+      switched into spa                  +12.51 [+11.66, +13.45] bits   rows 597
+    by part of speech of the switched-into word:
+      switched-into noun or name         +12.84 [+11.89, +13.89] bits   rows 396
+      switched-into function word        +2.75 [+1.68, +3.78] bits   rows 288
+      switched-into other                +6.30 [+5.45, +6.99] bits   rows 449
+  WITHIN-ITEM CONTROLS. A shuffle makes every word harder, so each condition is compared with its own non-switch
+    words (before any switch, or 3+ after one). All three controls still contain language changes: they test
+    whether cost depends on WHERE the switch falls, not whether a switch costs anything (for that, see the
+    monolingual baseline above and the random-init model).
+      natural                    switched-into 20.39   non-switch 12.68   difference 7.71 [6.83, 8.52] bits   switched-into rows 1133, items 585 of 585
+      token_shuffle              switched-into 19.66   non-switch 13.60   difference 6.06 [5.16, 7.15] bits   switched-into rows 1547, items 585 of 585
+      within_block_shuffle       switched-into 21.72   non-switch 13.68   difference 8.04 [7.27, 8.88] bits   switched-into rows 1133, items 585 of 585
+      constrained_block_permute  switched-into 20.09   non-switch 12.58   difference 7.51 [6.68, 8.44] bits   switched-into rows 1009, items 461 of 585
+  NEXT-TOKEN LANGUAGE (logit lens): share of pair-mask probability on the OTHER language, ratio of sums over rows
+    with at least 0.01 mask mass, restricted to rows whose next token is the next word. [share of rows kept]
+    Rows are split by whether the utterance has ALREADY switched, because once both languages have appeared the
+    other language is likely for reasons that have nothing to do with anticipating a particular switch.
+      before the FIRST switch      25%: undefined   50%: undefined   75%: undefined   86%: 0.052 [0.020, 0.084] [0.86]   100%: 0.042 [0.037, 0.049] [0.99]   (n=511)
+      no switch next, none so far  25%: undefined   50%: undefined   75%: undefined   86%: 0.032 [0.016, 0.057] [0.83]   100%: 0.035 [0.032, 0.040] [0.99]   (n=2214)
+      before a LATER switch        25%: undefined   50%: undefined   75%: undefined   86%: 0.656 [0.581, 0.744] [0.81]   100%: 0.716 [0.647, 0.788] [0.98]   (n=530)
+      no switch next, after one    25%: undefined   50%: undefined   75%: undefined   86%: 0.114 [0.083, 0.147] [0.85]   100%: 0.125 [0.096, 0.156] [0.99]   (n=2184)
+      monolingual text (baseline)  25%: undefined   50%: undefined   75%: undefined   86%: 0.077 [0.049, 0.108] [0.83]   100%: 0.038 [0.035, 0.042] [0.99]   (n=31627)
+      first switch out of cym, final layer: 0.032 [0.028, 0.035] against 0.033 [0.029, 0.038] when no switch follows   (n=415 / 1953)
+      first switch out of spa, final layer: 0.102 [0.077, 0.146] against 0.060 [0.045, 0.107] when no switch follows   (n=90 / 238)
+  CONSTRAINT TEST on monolingual text, final layer, per language: other-language share when the next word is a
+    determiner (speakers almost never switch there) against a conjunction (speakers often do). The entropy column
+    is the model's next-token entropy in bits, so a difference in share can be set against predictability.
+      cym before DET   0.0319 [0.0288, 0.0355]   entropy 8.27   (n=1041)
+      cym before CONJ  0.0284 [0.0245, 0.0327]   entropy 7.99   (n=561)
+      cym before N     0.0357 [0.0329, 0.0389]   entropy 8.23   (n=2690)
+      cym before V     0.0328 [0.0293, 0.0366]   entropy 8.41   (n=3965)
+      spa before DET   0.0452 [0.0395, 0.0534]   entropy 6.96   (n=1337)
+      spa before CONJ  0.0280 [0.0216, 0.0380]   entropy 6.45   (n=958)
+      spa before N     0.0793 [0.0703, 0.0917]   entropy 7.92   (n=2173)
+      spa before V     0.0382 [0.0331, 0.0448]   entropy 7.55   (n=2920)
+  WORD VS ITS MONOLINGUAL SELF: each word against the mean residual of the same word in monolingual FIT text.
+    carry-over along the language direction, toward the other language (1.0 = the full gap between the two language means; baseline 0), at 50% depth (layer 14):
+      switched-into word     0.218 [0.184, 0.250]   rows 742, conversations 42, baseline rows 33300
+      1 after                0.129 [0.089, 0.164]   rows 504, conversations 41, baseline rows 33300
+      2 after                0.076 [0.049, 0.096]   rows 379, conversations 41, baseline rows 33300
+      3+ after               0.037 [0.027, 0.046]   rows 1047, conversations 38, baseline rows 33300
+      before any switch      0.003 [-0.005, 0.010]   rows 2645, conversations 43, baseline rows 33300
+      switched-into word by depth: 25%: 0.217 [0.182, 0.251]   50%: 0.218 [0.184, 0.250]   75%: 0.233 [0.197, 0.267]   100%: 0.336 [0.288, 0.377]
+      switched-into word minus the non-switch words of the SAME condition (a shuffle moves every word, so each
+      condition is its own baseline):
+        natural                    0.194 [0.167, 0.224]   switched-into rows 742
+        token_shuffle              0.205 [0.172, 0.230]   switched-into rows 1131
+        within_block_shuffle       0.182 [0.146, 0.221]   switched-into rows 713
+        constrained_block_permute  0.164 [0.129, 0.195]   switched-into rows 667
+    same, along a direction fitted on arbitrary labels (null: expect about 0), at 50% depth (layer 14):
+      switched-into word     0.008 [0.001, 0.016]   rows 742, conversations 42, baseline rows 33300
+      1 after                0.003 [-0.003, 0.008]   rows 504, conversations 41, baseline rows 33300
+      2 after                0.006 [-0.002, 0.014]   rows 379, conversations 41, baseline rows 33300
+      3+ after               -0.003 [-0.010, 0.004]   rows 1047, conversations 38, baseline rows 33300
+      before any switch      0.002 [-0.002, 0.006]   rows 2645, conversations 43, baseline rows 33300
+      switched-into word by depth: 25%: 0.008 [0.002, 0.013]   50%: 0.008 [0.001, 0.016]   75%: 0.016 [0.010, 0.022]   100%: -0.001 [-0.007, 0.006]
+      switched-into word minus the non-switch words of the SAME condition (a shuffle moves every word, so each
+      condition is its own baseline):
+        natural                    0.008 [0.001, 0.015]   switched-into rows 742
+        token_shuffle              0.001 [-0.004, 0.006]   switched-into rows 1131
+        within_block_shuffle       0.000 [-0.007, 0.007]   switched-into rows 713
+        constrained_block_permute  -0.002 [-0.009, 0.003]   switched-into rows 667
+    cosine distance from the word's monolingual centroid (baseline: held-out monolingual words), at 50% depth (layer 14):
+      switched-into word     0.1002 [0.0810, 0.1159]   rows 742, conversations 42, baseline rows 33300
+      1 after                0.0579 [0.0356, 0.0764]   rows 504, conversations 41, baseline rows 33300
+      2 after                0.0381 [0.0275, 0.0472]   rows 379, conversations 41, baseline rows 33300
+      3+ after               0.0140 [0.0062, 0.0212]   rows 1047, conversations 38, baseline rows 33300
+      before any switch      0.0105 [0.0046, 0.0163]   rows 2645, conversations 43, baseline rows 33300
+      switched-into word by depth: 25%: 0.1026 [0.0833, 0.1199]   50%: 0.1002 [0.0810, 0.1159]   75%: 0.1089 [0.0905, 0.1255]   100%: 0.3221 [0.2714, 0.3667]
+      switched-into word minus the non-switch words of the SAME condition (a shuffle moves every word, so each
+      condition is its own baseline):
+        natural                    0.0988 [0.0804, 0.1171]   switched-into rows 742
+        token_shuffle              0.0993 [0.0817, 0.1146]   switched-into rows 1131
+        within_block_shuffle       0.0682 [0.0471, 0.0905]   switched-into rows 713
+        constrained_block_permute  0.0982 [0.0703, 0.1213]   switched-into rows 667
+    position along the language direction, toward the other language, against monolingual words of the same language
+    and position (full coverage, no word-type baseline needed), at 50% depth (layer 14):
+      switched-into word     0.306 [0.283, 0.329]   rows 1133, conversations 43, baseline rows 37535
+      1 after                0.151 [0.118, 0.179]   rows 593, conversations 42, baseline rows 37535
+      2 after                0.066 [0.037, 0.093]   rows 445, conversations 41, baseline rows 37535
+      3+ after               0.035 [0.021, 0.048]   rows 1179, conversations 39, baseline rows 37535
+      before any switch      -0.004 [-0.017, 0.009]   rows 2787, conversations 43, baseline rows 37535
+  EQUAL-SIZE LANGUAGE MASKS (decoy check): mean next-token probability on each mask by the language of the current
+    word. Levels are not comparable across masks; read each row as code-switched against monolingual (baseline x1.00).
+    Shown at 50% and 75% depth as well as at the output, because the latent-English question (Wendler et al. 2024)
+    is about the middle layers: does a mask for a language that is NOT in the input (English in Welsh-Spanish,
+    or the French and German decoys anywhere) gain probability there? Depths outside the lens-valid range are tagged.
+    depths: 50% = layer 14 (outside the lens-valid range), 75% = layer 21 (outside the lens-valid range), final = layer 28
+      after a cym word, eng (absent ): 50% CS 0.00072 vs mono 0.00070 (x1.02)   75% CS 0.01356 vs mono 0.00959 (x1.41)   final CS 0.00709 vs mono 0.00662 (x1.07)
+      after a cym word, spa (in pair): 50% CS 0.00051 vs mono 0.00049 (x1.04)   75% CS 0.00132 vs mono 0.00138 (x0.96)   final CS 0.00353 vs mono 0.00176 (x2.00)
+      after a cym word, cym (in pair): 50% CS 0.00089 vs mono 0.00091 (x0.98)   75% CS 0.00225 vs mono 0.00221 (x1.02)   final CS 0.11949 vs mono 0.12113 (x0.99)
+      after a cym word, fra (absent ): 50% CS 0.00023 vs mono 0.00026 (x0.89)   75% CS 0.00036 vs mono 0.00036 (x1.01)   final CS 0.00088 vs mono 0.00078 (x1.12)
+      after a cym word, deu (absent ): 50% CS 0.00013 vs mono 0.00018 (x0.74)   75% CS 0.00032 vs mono 0.00035 (x0.92)   final CS 0.00088 vs mono 0.00091 (x0.97)
+      after a spa word, eng (absent ): 50% CS 0.00734 vs mono 0.01693 (x0.43)   75% CS 0.03890 vs mono 0.07513 (x0.52)   final CS 0.00368 vs mono 0.00170 (x2.16)
+      after a spa word, spa (in pair): 50% CS 0.00094 vs mono 0.00152 (x0.62)   75% CS 0.00190 vs mono 0.00358 (x0.53)   final CS 0.05644 vs mono 0.12867 (x0.44)
+      after a spa word, cym (in pair): 50% CS 0.00146 vs mono 0.00136 (x1.07)   75% CS 0.00115 vs mono 0.00112 (x1.03)   final CS 0.03671 vs mono 0.00138 (x26.70)
+      after a spa word, fra (absent ): 50% CS 0.00063 vs mono 0.00049 (x1.28)   75% CS 0.00072 vs mono 0.00067 (x1.07)   final CS 0.00116 vs mono 0.00071 (x1.63)
+      after a spa word, deu (absent ): 50% CS 0.00049 vs mono 0.00033 (x1.49)   75% CS 0.00062 vs mono 0.00038 (x1.63)   final CS 0.00056 vs mono 0.00023 (x2.44)
+  WHOLE-SEQUENCE SIMILARITY (the unit of analysis in the closest prior work): mean-pooled, centred cosine between
+    each natural item and its own control, with a mismatched item's control as the baseline, by depth:
+      constrained_block_permute  25%: 0.840 (baseline 0.279)   50%: 0.802 (baseline 0.283)   75%: 0.797 (baseline 0.334)   100%: 0.770 (baseline 0.424)   n=461
+      token_shuffle              25%: 0.796 (baseline 0.248)   50%: 0.748 (baseline 0.260)   75%: 0.758 (baseline 0.310)   100%: 0.741 (baseline 0.391)   n=585
+      within_block_shuffle       25%: 0.849 (baseline 0.252)   50%: 0.808 (baseline 0.262)   75%: 0.819 (baseline 0.308)   100%: 0.826 (baseline 0.396)   n=585
+CONVERSATION CONTEXT: the same utterances with the k most recent turns of their own conversation in front.
+  Switch cost = surprisal of the switched-into word minus the monolingual mean of the same language and position,
+  where the monolingual partners are given the SAME amount of their own conversation (so a general benefit of
+  context cancels). Rows whose conversation has fewer than k earlier turns are left out.
+    k= 0: switched-into 10.10 [9.34, 11.00] (rows 1131)   into cym 2.49 [1.25, 4.05] (rows 535)   into spa 16.94 [15.19, 18.66] (rows 596)   1 after 3.90 [3.00, 4.86] (rows 591)   before any switch -0.75 [-1.10, -0.42] (rows 2785)   | monolingual bits/word 12.51   items 584 / 584   reference words: cym 5156, spa 975
+    k= 2: switched-into 10.45 [9.74, 11.29] (rows 1131)   into cym 2.66 [1.35, 4.04] (rows 535)   into spa 17.44 [15.49, 19.42] (rows 596)   1 after 3.88 [3.03, 4.83] (rows 591)   before any switch -0.15 [-0.58, 0.24] (rows 2785)   | monolingual bits/word 10.22   items 584 / 584   reference words: cym 5156, spa 975
+    k= 8: switched-into 9.95 [9.24, 10.83] (rows 1127)   into cym 2.10 [0.99, 3.44] (rows 533)   into spa 17.00 [15.05, 18.94] (rows 594)   1 after 3.31 [2.39, 4.27] (rows 589)   before any switch -0.37 [-0.75, -0.02] (rows 2769)   | monolingual bits/word 9.43   items 582 / 580   reference words: cym 5122, spa 967
+    k=20: switched-into 9.57 [8.77, 10.50] (rows 1114)   into cym 2.08 [1.08, 3.28] (rows 527)   into spa 16.29 [14.24, 18.31] (rows 587)   1 after 3.29 [2.32, 4.37] (rows 583)   before any switch -0.35 [-0.75, -0.01] (rows 2727)   | monolingual bits/word 9.03   items 576 / 575   reference words: cym 5070, spa 948
+  NOTE: the monolingual partners are length-matched to the code-switched items, not language-balanced, so the rows
+    above lean on the majority language of the corpus; the paired version below does not need partners.
+  PAIRED VERSION: the same word with k turns of context against no context. "benefit" = surprisal at k=0 minus
+    surprisal at k, in bits. Context helps early words far more than late ones and helps the two languages
+    differently, so the comparison is a regression of benefit on "is the switched-into word" with word language
+    and position-in-utterance dummies. Coefficient baseline: 0 = context helps a switched-into word as much as
+    any other word of the same language at the same position. Negative = it helps LESS.
+    k= 2: all +0.10 [-0.25, +0.51] (switched-into n=1131, mean benefit 1.20; other words 2.02)   into cym -0.05 [-0.49, +0.56] (n=535)   into spa +0.35 [-0.36, +1.17] (n=596)
+    k= 8: all +0.61 [+0.16, +1.11] (switched-into n=1127, mean benefit 2.28; other words 3.04)   into cym +0.21 [-0.39, +0.83] (n=533)   into spa +1.25 [+0.26, +2.51] (n=594)
+    k=20: all +0.88 [+0.41, +1.36] (switched-into n=1114, mean benefit 2.95; other words 3.45)   into cym +0.30 [-0.34, +0.95] (n=527)   into spa +1.78 [+0.58, +2.90] (n=587)
+           raw benefit at switched-into words when the context itself mixes both languages (at least 10% in the minority language): 4.22 [3.41, 6.18] (n=301)
+           raw benefit at switched-into words when the context is in one language: 2.47 [1.96, 2.98] (n=813)
+HUMAN ALIGNMENT: code-switched utterances with timing (n=1259, conversations=43)
+  outcome: log(ms per word). Baseline model (no language model in it): switch count, utterance length, mean
+  characters per word, language mix, pause count, repair count, and for the switched-into words their length in
+  characters and subwords and their log frequency. Model terms: mean surprisal of switched-into words, and of the
+  other words. Every coefficient is set against 0; the out-of-sample gain is set against the baseline model.
+    baseline model, per extra switch: +0.0277 [+0.0014, +0.0535]   in-sample R2 0.3646
+    per 1 SD of model surprisal at switched-into words: -0.0135 [-0.0474, +0.0155]
+    per 1 SD of model surprisal at the other words:     +0.0383 [+0.0181, +0.0654]
+    switch-specific? slope at switched-into words minus slope at other words: -0.0519 [-0.0940, -0.0182]
+    per extra switch once model surprisal is in: +0.0235 [-0.0034, +0.0534]
+    out-of-sample gain from the two model terms (share of held-out squared error removed; 0 = no gain): 0.0064 [-0.0046, 0.0168]
+    model surprisal of words the speaker paused before, minus words with no pause, at switched-into words: 1.12 [-0.63, 2.97] bits (paused n=239; baseline 0)
+    model surprisal of words the speaker paused before, minus words with no pause, at other words: 1.52 [0.51, 2.49] bits (paused n=419; baseline 0)
+  INTERNAL MEASURES against human cost (fully measured items with timing, n=544, conversations=42):
+    added on top of the baseline model AND model surprisal, at 50% depth, at the switched-into words:
+    per 1 SD of carry-over along the language direction: +0.0266 [-0.0314, +0.0844]
+    per 1 SD of distance from the monolingual centroid:  +0.0241 [-0.0248, +0.0691]
+    out-of-sample gain from the two internal terms over surprisal (0 = no gain): 0.0138 [-0.0149, 0.0343]
+    (these cover only switched-into words with a word-type baseline, so single-noun insertions are under-represented)
+  reference point, NOT a control: the same regression on monolingual utterances (n=7000). Surprisal is expected to
+    predict duration here too: per 1 SD of mean model surprisal 0.0437 [0.0294, 0.0570];  out-of-sample gain 0.0080 [0.0014, 0.0136]
+
+=== lince (eng-hin) ===
+errors caught: 0   batches redone item by item: 0 
+seconds: {'fit': 15.0, 'mono': 53.9, 'cs': 157.1, 'pooled': 81.9, 'human_stage': 0.0, 'context_stage': 0.0}   items per condition: {'natural': 1447, 'within_block_shuffle': 1447, 'token_shuffle': 1447, 'constrained_block_permute': 1092}   context-stage items: None
+  fold f0: {'masks': {'pool_tokens_a': 16985, 'pool_tokens_b': 852, 'balanced_to': 852, 'size_a_before': 108, 'size_b_before': 71, 'size_matched': 71, 'shared_types': 101, 'space_marked': [1.0, 1.0]}, 'n_fit_utts': 1121, 'n_aux_utts': 0, 'n_eval_utts': 1144, 'n_cs': 736, 'n_types': 508, 'n_types_usable': 495, 'lang_rows': [16985, 852], 'outlier_rows_excluded_from_fit': '661 of 18498'}
+  fold f1: {'masks': {'pool_tokens_a': 16858, 'pool_tokens_b': 651, 'balanced_to': 651, 'size_a_before': 88, 'size_b_before': 56, 'size_matched': 56, 'shared_types': 70, 'space_marked': [1.0, 1.0]}, 'n_fit_utts': 1144, 'n_aux_utts': 0, 'n_eval_utts': 1121, 'n_cs': 711, 'n_types': 495, 'n_types_usable': 483, 'lang_rows': [16858, 651], 'outlier_rows_excluded_from_fit': '664 of 18173'}
+conversations: code-switched 1447 (effective 747.3), monolingual baseline 2265 (effective 1083.8); speakers in code-switched rows: 1447
+NOTE: LinCE items are single tweets, so "conversation" = one tweet and intervals are item-level. The romanised-Hindi
+  monolingual pool is small; treat LinCE word-level baselines as weak and rely on the parallel-similarity stage.
+GATES
+  [PASS] alignment: 0.1% of items needed the word-by-word fallback tokenisation
+  eng: subwords/word 1.11   bits/word 7.58   words 33843   conversations 2109 (effective 1014.9)
+  hin: subwords/word 1.68   bits/word 13.43   words 1503   conversations 156 (effective 93.3)
+  [PASS] competence: bits/word ratio between the two languages = 1.77 (gate: at most 2.5)
+  [PASS] mask headroom: at the final layer the pair masks put at least 0.8 of their probability on the word's own language on held-out monolingual text (eng 0.995, hin 0.929)
+  [PASS] logit lens valid for switch contrasts at layers 25 to 28 (4 of 29) (at layer 25: KL to the output 2.59 nats, top-1 agreement 0.38). Lens contrasts at other layers are reported as undefined, not as zero.
+  language-direction probe accuracy on held-out monolingual words, per language (a failure in one language must not hide):
+    25%: eng 0.993 hin 0.955  50%: eng 0.990 hin 0.985  75%: eng 0.989 hin 0.991  100%: eng 0.994 hin 0.978   (baseline: 0.5)
+  [PASS] probe at 50% depth is at least 0.9 for both languages; layers passing: 1 to 28 (28 of 29)
+  massive-norm outlier rows excluded from representation measures: monolingual 0.000, code-switched 0.000
+LATENT LANGUAGE BY DEPTH on monolingual text (compare Wendler et al. 2024, who read English out of the middle layers
+  for non-English input). Share of pair-mask probability on the word's own language [rows above the mass floor];
+  lens fidelity = KL to the output distribution in nats / top-1 agreement with the output. Baseline: 0.5 = no preference.
+    layer  0 (  0%): eng 1.000 [0.28]   hin 0.993 [0.23]   fidelity 120.28 / 0.00   (outside the lens-valid range)
+    layer  4 ( 14%): eng 0.967 [0.28]   hin 0.815 [0.07]   fidelity 8.00 / 0.02   (outside the lens-valid range)
+    layer  7 ( 25%): eng 0.974 [0.41]   hin 0.729 [0.02]   fidelity 6.95 / 0.03   (outside the lens-valid range)
+    layer 10 ( 36%): eng 0.982 [0.35]   hin 0.342 [0.02]   fidelity 6.51 / 0.04   (outside the lens-valid range)
+    layer 14 ( 50%): eng 0.981 [0.44]   hin 0.222 [0.03]   fidelity 5.68 / 0.04   (outside the lens-valid range)
+    layer 18 ( 64%): eng 0.991 [0.52]   hin 0.322 [0.16]   fidelity 5.17 / 0.07   (outside the lens-valid range)
+    layer 21 ( 75%): eng 0.998 [0.57]   hin 0.366 [0.32]   fidelity 4.07 / 0.17   (outside the lens-valid range)
+    layer 24 ( 86%): eng 0.999 [0.62]   hin 0.799 [0.89]   fidelity 2.94 / 0.35   (outside the lens-valid range)
+    layer 28 (100%): eng 0.995 [0.95]   hin 0.929 [0.97]   fidelity 0.00 / 1.00
+CORE: natural code-switched items. Unless stated, a value is a residual from the held-out monolingual mean of the
+  same word language and the same position in the utterance (so 0 = the monolingual baseline). Both samples are
+  resampled by conversation.
+  raw surprisal bits/word: switched-into 14.34   other code-switched words 10.04   monolingual 7.83
+  SWITCH COST A (same-word baseline): surprisal minus the same word's mean surprisal in monolingual FIT text, bits.
+    Only word types with at least 5 usable occurrences in FIT text are covered; coverage is printed per row.
+    held-out monolingual words, same measure (the reference level): eng +0.00  hin +0.03
+      switched-into word     3.22 [2.95, 3.48]   rows 2035, conversations 1073, baseline rows 24398, coverage 0.38
+      1 after                1.17 [0.86, 1.50]   rows 1194, conversations 844, baseline rows 24398, coverage 0.38
+      2 after                0.42 [0.09, 0.77]   rows 901, conversations 709, baseline rows 24398, coverage 0.40
+      3+ after               -0.02 [-0.25, 0.21]   rows 5013, conversations 884, baseline rows 24398, coverage 0.44
+      before any switch      0.09 [-0.09, 0.27]   rows 4425, conversations 926, baseline rows 24398, coverage 0.56
+      switched into eng      4.16 [3.90, 4.43]   rows 1364, conversations 923, baseline rows 24398, coverage 0.52
+      switched into hin      1.32 [0.74, 1.92]   rows 671, conversations 488, baseline rows 24398, coverage 0.25
+  SWITCH COST B (full coverage, including rare nouns): regression of raw surprisal on word language, position bin,
+    length in characters and subwords, log frequency in FIT text (plus a never-seen flag), fold, and whether the item is code-switched. The
+    reference level is a word of a code-switched utterance before any switch; rows = held-out monolingual plus
+    code-switched words (65580 rows). Baseline for every coefficient: 0.
+    by distance from the switch:
+      switched-into word                 +3.39 [+3.15, +3.63] bits   rows 5366
+      1 after                            +1.02 [+0.78, +1.26] bits   rows 3135
+      2 after                            +0.45 [+0.20, +0.73] bits   rows 2252
+      3+ after                           -0.22 [-0.46, +0.04] bits   rows 11516
+      (code-switched utterance before any switch, against monolingual: +0.59 [+0.41, +0.80])
+    switched-into word by the length of the stretch it opens (insertion against alternation):
+      into a 1-word insertion            +4.06 [+3.77, +4.38] bits   rows 2231
+      into a run of 2 to 3 words         +3.17 [+2.79, +3.52] bits   rows 1408
+      into a run of 4+ words             +2.68 [+2.38, +2.97] bits   rows 1727
+    direction, into eng:
+      switched into eng                  +4.62 [+4.28, +4.91] bits   rows 2635
+    direction, into hin:
+      switched into hin                  +2.09 [+1.81, +2.37] bits   rows 2731
+  WITHIN-ITEM CONTROLS. A shuffle makes every word harder, so each condition is compared with its own non-switch
+    words (before any switch, or 3+ after one). All three controls still contain language changes: they test
+    whether cost depends on WHERE the switch falls, not whether a switch costs anything (for that, see the
+    monolingual baseline above and the random-init model).
+      natural                    switched-into 14.34   non-switch  9.71   difference 4.63 [4.26, 5.04] bits   switched-into rows 5366, items 1447 of 1447
+      token_shuffle              switched-into 15.96   non-switch 12.86   difference 3.10 [2.84, 3.36] bits   switched-into rows 8541, items 1447 of 1447
+      within_block_shuffle       switched-into 16.06   non-switch 12.84   difference 3.22 [2.92, 3.51] bits   switched-into rows 5366, items 1447 of 1447
+      constrained_block_permute  switched-into 16.90   non-switch  9.93   difference 6.97 [6.55, 7.36] bits   switched-into rows 3710, items 1092 of 1447
+  NEXT-TOKEN LANGUAGE (logit lens): share of pair-mask probability on the OTHER language, ratio of sums over rows
+    with at least 0.01 mask mass, restricted to rows whose next token is the next word. [share of rows kept]
+    Rows are split by whether the utterance has ALREADY switched, because once both languages have appeared the
+    other language is likely for reasons that have nothing to do with anticipating a particular switch.
+      before the FIRST switch      25%: undefined   50%: undefined   75%: undefined   89%: 0.036 [0.025, 0.049] [0.80]   100%: 0.071 [0.063, 0.080] [0.96]   (n=813)
+      no switch next, none so far  25%: undefined   50%: undefined   75%: undefined   89%: 0.015 [0.011, 0.019] [0.72]   100%: 0.031 [0.027, 0.036] [0.95]   (n=5997)
+      before a LATER switch        25%: undefined   50%: undefined   75%: undefined   89%: 0.589 [0.567, 0.610] [0.87]   100%: 0.599 [0.585, 0.611] [0.98]   (n=3113)
+      no switch next, after one    25%: undefined   50%: undefined   75%: undefined   89%: 0.055 [0.050, 0.061] [0.82]   100%: 0.085 [0.078, 0.092] [0.96]   (n=15293)
+      monolingual text (baseline)  25%: undefined   50%: undefined   75%: undefined   89%: 0.002 [0.001, 0.002] [0.62]   100%: 0.008 [0.007, 0.008] [0.95]   (n=28827)
+      first switch out of eng, final layer: 0.032 [0.022, 0.044] against 0.009 [0.007, 0.010] when no switch follows   (n=351 / 3779)
+      first switch out of hin, final layer: 0.105 [0.094, 0.119] against 0.086 [0.077, 0.095] when no switch follows   (n=430 / 1945)
+  WORD VS ITS MONOLINGUAL SELF: each word against the mean residual of the same word in monolingual FIT text.
+    carry-over along the language direction, toward the other language (1.0 = the full gap between the two language means; baseline 0), at 50% depth (layer 14):
+      switched-into word     0.229 [0.219, 0.241]   rows 2035, conversations 1073, baseline rows 24398
+      1 after                0.127 [0.114, 0.141]   rows 1194, conversations 844, baseline rows 24398
+      2 after                0.084 [0.071, 0.098]   rows 901, conversations 709, baseline rows 24398
+      3+ after               0.037 [0.027, 0.050]   rows 5013, conversations 884, baseline rows 24398
+      before any switch      0.014 [0.005, 0.024]   rows 4425, conversations 926, baseline rows 24398
+      switched-into word by depth: 25%: 0.198 [0.186, 0.210]   50%: 0.229 [0.219, 0.241]   75%: 0.260 [0.249, 0.273]   100%: 0.386 [0.369, 0.402]
+      switched-into word minus the non-switch words of the SAME condition (a shuffle moves every word, so each
+      condition is its own baseline):
+        natural                    0.204 [0.193, 0.215]   switched-into rows 2035
+        token_shuffle              0.106 [0.093, 0.119]   switched-into rows 3528
+        within_block_shuffle       0.094 [0.079, 0.107]   switched-into rows 1984
+        constrained_block_permute  0.214 [0.202, 0.225]   switched-into rows 1396
+    same, along a direction fitted on arbitrary labels (null: expect about 0), at 50% depth (layer 14):
+      switched-into word     -0.008 [-0.012, -0.004]   rows 2035, conversations 1073, baseline rows 24398
+      1 after                -0.006 [-0.010, -0.002]   rows 1194, conversations 844, baseline rows 24398
+      2 after                -0.002 [-0.007, 0.003]   rows 901, conversations 709, baseline rows 24398
+      3+ after               -0.000 [-0.004, 0.003]   rows 5013, conversations 884, baseline rows 24398
+      before any switch      -0.001 [-0.005, 0.002]   rows 4425, conversations 926, baseline rows 24398
+      switched-into word by depth: 25%: -0.010 [-0.013, -0.007]   50%: -0.008 [-0.012, -0.004]   75%: -0.023 [-0.028, -0.018]   100%: -0.005 [-0.008, -0.001]
+      switched-into word minus the non-switch words of the SAME condition (a shuffle moves every word, so each
+      condition is its own baseline):
+        natural                    -0.006 [-0.010, -0.002]   switched-into rows 2035
+        token_shuffle              0.005 [0.002, 0.010]   switched-into rows 3528
+        within_block_shuffle       0.000 [-0.003, 0.004]   switched-into rows 1984
+        constrained_block_permute  0.000 [-0.004, 0.004]   switched-into rows 1396
+    cosine distance from the word's monolingual centroid (baseline: held-out monolingual words), at 50% depth (layer 14):
+      switched-into word     0.0193 [0.0129, 0.0259]   rows 2035, conversations 1073, baseline rows 24398
+      1 after                0.0194 [0.0107, 0.0286]   rows 1194, conversations 844, baseline rows 24398
+      2 after                0.0094 [0.0005, 0.0181]   rows 901, conversations 709, baseline rows 24398
+      3+ after               0.0019 [-0.0048, 0.0094]   rows 5013, conversations 884, baseline rows 24398
+      before any switch      -0.0099 [-0.0146, -0.0051]   rows 4425, conversations 926, baseline rows 24398
+      switched-into word by depth: 25%: 0.0206 [0.0142, 0.0276]   50%: 0.0193 [0.0129, 0.0259]   75%: 0.0185 [0.0107, 0.0261]   100%: 0.3139 [0.2968, 0.3301]
+      switched-into word minus the non-switch words of the SAME condition (a shuffle moves every word, so each
+      condition is its own baseline):
+        natural                    0.0125 [0.0058, 0.0194]   switched-into rows 2035
+        token_shuffle              0.0117 [0.0035, 0.0210]   switched-into rows 3528
+        within_block_shuffle       0.0079 [0.0008, 0.0163]   switched-into rows 1984
+        constrained_block_permute  0.0250 [0.0171, 0.0334]   switched-into rows 1396
+    position along the language direction, toward the other language, against monolingual words of the same language
+    and position (full coverage, no word-type baseline needed), at 50% depth (layer 14):
+      switched-into word     0.246 [0.238, 0.255]   rows 5366, conversations 1447, baseline rows 35346
+      1 after                0.119 [0.108, 0.133]   rows 3135, conversations 1413, baseline rows 35346
+      2 after                0.067 [0.054, 0.080]   rows 2252, conversations 1270, baseline rows 35346
+      3+ after               0.037 [0.025, 0.051]   rows 11516, conversations 1104, baseline rows 35346
+      before any switch      0.023 [0.012, 0.033]   rows 7965, conversations 1222, baseline rows 35346
+  EQUAL-SIZE LANGUAGE MASKS (decoy check): mean next-token probability on each mask by the language of the current
+    word. Levels are not comparable across masks; read each row as code-switched against monolingual (baseline x1.00).
+    Shown at 50% and 75% depth as well as at the output, because the latent-English question (Wendler et al. 2024)
+    is about the middle layers: does a mask for a language that is NOT in the input (English in Welsh-Spanish,
+    or the French and German decoys anywhere) gain probability there? Depths outside the lens-valid range are tagged.
+    depths: 50% = layer 14 (outside the lens-valid range), 75% = layer 21 (outside the lens-valid range), final = layer 28
+      after a eng word, eng (in pair): 50% CS 0.02997 vs mono 0.04210 (x0.71)   75% CS 0.11025 vs mono 0.14107 (x0.78)   final CS 0.12174 vs mono 0.15214 (x0.80)
+      after a eng word, spa (absent ): 50% CS 0.00034 vs mono 0.00036 (x0.97)   75% CS 0.00020 vs mono 0.00015 (x1.37)   final CS 0.00055 vs mono 0.00023 (x2.36)
+      after a eng word, cym (absent ): 50% CS 0.00081 vs mono 0.00078 (x1.04)   75% CS 0.00026 vs mono 0.00017 (x1.50)   final CS 0.00167 vs mono 0.00057 (x2.93)
+      after a eng word, fra (absent ): 50% CS 0.00030 vs mono 0.00035 (x0.88)   75% CS 0.00012 vs mono 0.00009 (x1.34)   final CS 0.00028 vs mono 0.00009 (x3.27)
+      after a eng word, deu (absent ): 50% CS 0.00019 vs mono 0.00019 (x1.01)   75% CS 0.00014 vs mono 0.00006 (x2.21)   final CS 0.00022 vs mono 0.00008 (x2.72)
+      after a hin word, eng (in pair): 50% CS 0.00274 vs mono 0.00137 (x2.01)   75% CS 0.02025 vs mono 0.00908 (x2.23)   final CS 0.01384 vs mono 0.00844 (x1.64)
+      after a hin word, spa (absent ): 50% CS 0.00041 vs mono 0.00032 (x1.30)   75% CS 0.00077 vs mono 0.00073 (x1.06)   final CS 0.00160 vs mono 0.00187 (x0.86)
+      after a hin word, cym (absent ): 50% CS 0.00074 vs mono 0.00086 (x0.85)   75% CS 0.00114 vs mono 0.00161 (x0.70)   final CS 0.00633 vs mono 0.00617 (x1.03)
+      after a hin word, fra (absent ): 50% CS 0.00025 vs mono 0.00021 (x1.19)   75% CS 0.00023 vs mono 0.00020 (x1.15)   final CS 0.00097 vs mono 0.00108 (x0.90)
+      after a hin word, deu (absent ): 50% CS 0.00038 vs mono 0.00033 (x1.16)   75% CS 0.00081 vs mono 0.00085 (x0.95)   final CS 0.00069 vs mono 0.00090 (x0.77)
+  WHOLE-SEQUENCE SIMILARITY (the unit of analysis in the closest prior work): mean-pooled, centred cosine between
+    each natural item and its own control, with a mismatched item's control as the baseline, by depth:
+      constrained_block_permute  25%: 0.904 (baseline 0.054)   50%: 0.871 (baseline 0.065)   75%: 0.856 (baseline 0.075)   100%: 0.846 (baseline 0.075)   n=1092
+      token_shuffle              25%: 0.809 (baseline 0.056)   50%: 0.715 (baseline 0.072)   75%: 0.701 (baseline 0.082)   100%: 0.722 (baseline 0.077)   n=1447
+      within_block_shuffle       25%: 0.863 (baseline 0.055)   50%: 0.786 (baseline 0.068)   75%: 0.776 (baseline 0.079)   100%: 0.809 (baseline 0.074)   n=1447
+  PARALLEL SIMILARITY: code-switched Hinglish against its human-written English version (n=3909 pairs), by depth:
+      matched pair / mismatched pair (baseline): 25%: -0.007 / -0.160   50%: 0.147 / -0.091   75%: 0.115 / -0.100   100%: -0.182 / -0.279
+      matched minus mismatched peaks at layer 16 of 28 (57% depth), gap 0.252
+
+total seconds for this model: 2551   output folder: 642 files, 571.0 MB
+RUNNER_STATUS: done 
+
+Ending Cell 12-----------------------------------------

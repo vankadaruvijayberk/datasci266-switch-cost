@@ -1,0 +1,122 @@
+
+===== attempt 1 2026-11-23T22:39:52Z runner f14554878397-20261123T190715Z =====
+Input Notebook:  /content/v1_E3n_qwen15b_it.injected.ipynb
+Output Notebook: /content/drive/MyDrive/cs-mech/queue/executed/v1_E3n_qwen15b_it.ipynb
+Working directory: /content
+Executing notebook with kernel: python3
+Executing Cell 1---------------------------------------
+Ending Cell 1------------------------------------------
+Executing Cell 2---------------------------------------
+Ending Cell 2------------------------------------------
+Executing Cell 3---------------------------------------
+runner overrides: {'TAGS': ['qwen15b_it'], 'OUT_TAG': 'v1', 'HEADLESS': True}
+
+Ending Cell 3------------------------------------------
+Executing Cell 4---------------------------------------
+Ending Cell 4------------------------------------------
+Executing Cell 5---------------------------------------
+Ending Cell 5------------------------------------------
+Executing Cell 6---------------------------------------
+Ending Cell 6------------------------------------------
+Executing Cell 7---------------------------------------
+Ending Cell 7------------------------------------------
+Executing Cell 8---------------------------------------
+Ending Cell 8------------------------------------------
+Executing Cell 9---------------------------------------
+Ending Cell 9------------------------------------------
+Executing Cell 10--------------------------------------
+Ending Cell 10-----------------------------------------
+Executing Cell 11--------------------------------------
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]
+[   114.6s] miami f0 targets 577 cs, 1071 mono 110s
+
+[   215.6s] miami f1 targets 593 cs, 1086 mono 211s
+
+[   359.8s] siarad f0 targets 1148 cs, 957 mono 355s
+
+[   546.1s] siarad f1 targets 1950 cs, 711 mono 541s
+
+[   629.3s] patagonia f0 targets 161 cs, 1097 mono 625s
+
+[   725.4s] patagonia f1 targets 324 cs, 1039 mono 721s
+
+[   879.8s] lince f0 targets 578 cs, 560 mono 875s
+
+[  1044.9s] lince f1 targets 567 cs, 571 mono 1040s
+
+E3n null-direction report for qwen15b_it (Qwen/Qwen2.5-1.5B-Instruct, instruct), analysis owner: luan
+stub=False  layers=[7, 14, 21] of 28  n_cs=4000  n_mono=1200  n_rand=20  seed=0  directions from E1 tag v1  gpu=NVIDIA A100-SXM4-80GB  tf32=True  code=e3n-v1
+Metric: change in surprisal (bits) of the target word when every context token is moved at one layer. "real" is the
+E3 flip along the language direction. Baselines in the same row: random unit directions orthogonal to it that move
+every token by exactly the same distance; and two reflections along non-language directions (the top principal
+component of the context residuals once the language direction is removed, and the arbitrary-label direction).
+Intervals are 95% conversation-clustered bootstraps. Targets and items are the same as in E3.
+
+=== miami (eng-spa) ===
+  SWITCH targets (E3 prediction for the real flip: negative); 1170 targets in 54 conversations
+    L7  ( 25%)  real -8.08 [-8.54, -7.62]   20 random directions, same distance: mean -0.03, range -0.14 to +0.07, 0 of 20 as extreme as real   arbitrary-label direction, same distance -0.14
+                 reflection along the top non-language component -0.01 [-0.05, +0.04]   along the arbitrary-label direction -0.03 [-0.04, -0.01]   distance moved per token, share of the residual norm: real 0.033, top component 0.017, arbitrary-label 0.012
+    L14 ( 50%)  real -8.09 [-8.53, -7.61]   20 random directions, same distance: mean +0.04, range -0.13 to +0.15, 0 of 20 as extreme as real   arbitrary-label direction, same distance -0.12
+                 reflection along the top non-language component +0.09 [+0.04, +0.15]   along the arbitrary-label direction -0.02 [-0.03, +0.00]   distance moved per token, share of the residual norm: real 0.037, top component 0.021, arbitrary-label 0.015
+    L21 ( 75%)  real -7.88 [-8.28, -7.43]   20 random directions, same distance: mean +0.03, range -0.28 to +0.20, 0 of 20 as extreme as real   arbitrary-label direction, same distance +0.03
+                 reflection along the top non-language component -0.06 [-0.11, -0.02]   along the arbitrary-label direction -0.00 [-0.02, +0.01]   distance moved per token, share of the residual norm: real 0.061, top component 0.035, arbitrary-label 0.020
+  NO SWITCH, monolingual targets (prediction for the real flip: positive); 2157 targets in 55 conversations
+    L7  ( 25%)  real +7.76 [+7.49, +7.99]   20 random directions, same distance: mean +0.02, range -0.01 to +0.04, 0 of 20 as extreme as real   arbitrary-label direction, same distance +0.06
+                 reflection along the top non-language component +0.13 [+0.09, +0.17]   along the arbitrary-label direction +0.02 [+0.00, +0.03]   distance moved per token, share of the residual norm: real 0.024, top component 0.014, arbitrary-label 0.008
+    L14 ( 50%)  real +8.10 [+7.82, +8.36]   20 random directions, same distance: mean +0.05, range +0.01 to +0.08, 0 of 20 as extreme as real   arbitrary-label direction, same distance +0.06
+                 reflection along the top non-language component +0.09 [+0.05, +0.13]   along the arbitrary-label direction +0.02 [+0.01, +0.03]   distance moved per token, share of the residual norm: real 0.028, top component 0.017, arbitrary-label 0.010
+    L21 ( 75%)  real +7.66 [+7.38, +7.94]   20 random directions, same distance: mean +0.08, range +0.06 to +0.11, 0 of 20 as extreme as real   arbitrary-label direction, same distance +0.14
+                 reflection along the top non-language component +0.27 [+0.20, +0.33]   along the arbitrary-label direction +0.02 [+0.01, +0.03]   distance moved per token, share of the residual norm: real 0.044, top component 0.030, arbitrary-label 0.014
+
+=== siarad (cym-eng) ===
+  SWITCH targets (E3 prediction for the real flip: negative); 3098 targets in 68 conversations
+    L7  ( 25%)  real -5.44 [-5.71, -5.16]   20 random directions, same distance: mean -0.11, range -1.16 to +1.60, 0 of 20 as extreme as real   arbitrary-label direction, same distance -0.23
+                 reflection along the top non-language component -0.09 [-0.17, -0.02]   along the arbitrary-label direction +0.01 [-0.02, +0.05]   distance moved per token, share of the residual norm: real 0.054, top component 0.032, arbitrary-label 0.020
+    L14 ( 50%)  real -5.96 [-6.22, -5.72]   20 random directions, same distance: mean -0.09, range -0.93 to +0.97, 0 of 20 as extreme as real   arbitrary-label direction, same distance -0.55
+                 reflection along the top non-language component -0.45 [-0.52, -0.39]   along the arbitrary-label direction +0.04 [+0.02, +0.06]   distance moved per token, share of the residual norm: real 0.060, top component 0.045, arbitrary-label 0.021
+    L21 ( 75%)  real -5.66 [-5.90, -5.41]   20 random directions, same distance: mean -0.34, range -1.56 to +0.83, 0 of 20 as extreme as real   arbitrary-label direction, same distance -1.36
+                 reflection along the top non-language component -0.51 [-0.58, -0.45]   along the arbitrary-label direction +0.00 [-0.02, +0.02]   distance moved per token, share of the residual norm: real 0.095, top component 0.054, arbitrary-label 0.027
+  NO SWITCH, monolingual targets (prediction for the real flip: positive); 1668 targets in 68 conversations
+    L7  ( 25%)  real +4.24 [+3.99, +4.57]   20 random directions, same distance: mean +0.33, range +0.01 to +0.59, 0 of 20 as extreme as real   arbitrary-label direction, same distance +0.33
+                 reflection along the top non-language component -0.01 [-0.07, +0.04]   along the arbitrary-label direction -0.01 [-0.04, +0.02]   distance moved per token, share of the residual norm: real 0.045, top component 0.018, arbitrary-label 0.014
+    L14 ( 50%)  real +5.14 [+4.86, +5.49]   20 random directions, same distance: mean +0.31, range +0.01 to +0.76, 0 of 20 as extreme as real   arbitrary-label direction, same distance +0.28
+                 reflection along the top non-language component -0.03 [-0.07, +0.00]   along the arbitrary-label direction -0.02 [-0.04, +0.00]   distance moved per token, share of the residual norm: real 0.053, top component 0.030, arbitrary-label 0.016
+    L21 ( 75%)  real +4.96 [+4.68, +5.32]   20 random directions, same distance: mean +0.36, range +0.18 to +0.60, 0 of 20 as extreme as real   arbitrary-label direction, same distance +0.33
+                 reflection along the top non-language component +0.03 [-0.02, +0.09]   along the arbitrary-label direction -0.01 [-0.03, +0.01]   distance moved per token, share of the residual norm: real 0.081, top component 0.026, arbitrary-label 0.021
+
+=== patagonia (cym-spa) ===
+  SWITCH targets (E3 prediction for the real flip: negative); 485 targets in 43 conversations
+    L7  ( 25%)  real -9.58 [-10.61, -8.57]   20 random directions, same distance: mean -0.10, range -1.79 to +1.88, 0 of 20 as extreme as real   arbitrary-label direction, same distance -1.41
+                 reflection along the top non-language component -0.44 [-0.66, -0.09]   along the arbitrary-label direction -0.02 [-0.11, +0.07]   distance moved per token, share of the residual norm: real 0.083, top component 0.053, arbitrary-label 0.027
+    L14 ( 50%)  real -10.12 [-11.17, -9.12]   20 random directions, same distance: mean -0.07, range -1.45 to +1.37, 0 of 20 as extreme as real   arbitrary-label direction, same distance -1.27
+                 reflection along the top non-language component -0.98 [-1.24, -0.70]   along the arbitrary-label direction -0.00 [-0.07, +0.06]   distance moved per token, share of the residual norm: real 0.087, top component 0.073, arbitrary-label 0.031
+    L21 ( 75%)  real -8.84 [-9.79, -8.03]   20 random directions, same distance: mean -0.67, range -1.56 to +0.52, 0 of 20 as extreme as real   arbitrary-label direction, same distance -2.27
+                 reflection along the top non-language component -0.90 [-1.12, -0.67]   along the arbitrary-label direction -0.09 [-0.15, -0.01]   distance moved per token, share of the residual norm: real 0.132, top component 0.087, arbitrary-label 0.036
+  NO SWITCH, monolingual targets (prediction for the real flip: positive); 2136 targets in 43 conversations
+    L7  ( 25%)  real +5.15 [+4.90, +5.40]   20 random directions, same distance: mean +0.31, range +0.09 to +0.51, 0 of 20 as extreme as real   arbitrary-label direction, same distance +0.45
+                 reflection along the top non-language component +0.06 [-0.03, +0.14]   along the arbitrary-label direction -0.01 [-0.04, +0.02]   distance moved per token, share of the residual norm: real 0.041, top component 0.015, arbitrary-label 0.012
+    L14 ( 50%)  real +6.09 [+5.83, +6.44]   20 random directions, same distance: mean +0.25, range +0.06 to +0.56, 0 of 20 as extreme as real   arbitrary-label direction, same distance +0.40
+                 reflection along the top non-language component +0.01 [-0.08, +0.13]   along the arbitrary-label direction -0.01 [-0.02, +0.01]   distance moved per token, share of the residual norm: real 0.045, top component 0.027, arbitrary-label 0.014
+    L21 ( 75%)  real +5.21 [+5.00, +5.44]   20 random directions, same distance: mean +0.30, range +0.17 to +0.49, 0 of 20 as extreme as real   arbitrary-label direction, same distance +0.48
+                 reflection along the top non-language component +0.04 [-0.03, +0.14]   along the arbitrary-label direction -0.01 [-0.03, +0.01]   distance moved per token, share of the residual norm: real 0.067, top component 0.030, arbitrary-label 0.018
+
+=== lince (eng-hin) ===
+  SWITCH targets (E3 prediction for the real flip: negative); 1145 targets in 1145 conversations
+    L7  ( 25%)  real -2.76 [-3.00, -2.52]   20 random directions, same distance: mean +0.15, range -0.17 to +0.31, 0 of 20 as extreme as real   arbitrary-label direction, same distance -0.01
+                 reflection along the top non-language component -0.11 [-0.19, -0.03]   along the arbitrary-label direction -0.01 [-0.02, +0.01]   distance moved per token, share of the residual norm: real 0.087, top component 0.042, arbitrary-label 0.017
+    L14 ( 50%)  real -2.82 [-3.05, -2.61]   20 random directions, same distance: mean +0.18, range -0.07 to +0.43, 0 of 20 as extreme as real   arbitrary-label direction, same distance -0.08
+                 reflection along the top non-language component +0.11 [+0.04, +0.21]   along the arbitrary-label direction +0.02 [+0.00, +0.03]   distance moved per token, share of the residual norm: real 0.083, top component 0.051, arbitrary-label 0.020
+    L21 ( 75%)  real -2.75 [-2.96, -2.53]   20 random directions, same distance: mean +0.09, range -0.23 to +0.44, 0 of 20 as extreme as real   arbitrary-label direction, same distance -0.20
+                 reflection along the top non-language component +0.28 [+0.20, +0.37]   along the arbitrary-label direction +0.02 [+0.00, +0.03]   distance moved per token, share of the residual norm: real 0.116, top component 0.081, arbitrary-label 0.027
+  NO SWITCH, monolingual targets (prediction for the real flip: positive); 1131 targets in 1131 conversations
+    L7  ( 25%)  real +1.96 [+1.81, +2.12]   20 random directions, same distance: mean +0.13, range +0.00 to +0.24, 0 of 20 as extreme as real   arbitrary-label direction, same distance +0.14
+                 reflection along the top non-language component +0.14 [+0.08, +0.22]   along the arbitrary-label direction +0.01 [+0.00, +0.02]   distance moved per token, share of the residual norm: real 0.071, top component 0.031, arbitrary-label 0.014
+    L14 ( 50%)  real +2.40 [+2.22, +2.57]   20 random directions, same distance: mean +0.16, range +0.07 to +0.29, 0 of 20 as extreme as real   arbitrary-label direction, same distance +0.10
+                 reflection along the top non-language component +0.19 [+0.13, +0.25]   along the arbitrary-label direction +0.01 [-0.00, +0.02]   distance moved per token, share of the residual norm: real 0.066, top component 0.039, arbitrary-label 0.018
+    L21 ( 75%)  real +2.42 [+2.27, +2.58]   20 random directions, same distance: mean +0.18, range +0.10 to +0.26, 0 of 20 as extreme as real   arbitrary-label direction, same distance +0.19
+                 reflection along the top non-language component +0.17 [+0.11, +0.23]   along the arbitrary-label direction +0.01 [-0.01, +0.02]   distance moved per token, share of the residual norm: real 0.093, top component 0.060, arbitrary-label 0.025
+
+total seconds: 1044
+RUNNER_STATUS: done 
+
+Ending Cell 11-----------------------------------------

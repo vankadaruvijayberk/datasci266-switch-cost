@@ -1,0 +1,496 @@
+REPORT E9 cross-model analysis | code e9-v4 | E1 v1 | E3 v2 | E2 ['v2', 'v2x'] | 2026-11-24T00:37:30.081833+00:00
+Intervals are 95% bootstrap intervals over conversations (dialogues for E2). bits = bits of surprisal per word.
+
+A. SWITCH COST (E1). Extra surprisal in bits against held-out monolingual speech of the same language and position,
+   with word length and frequency controlled. Baseline: 0 = a switched-into word costs what any word costs.
+   The random-init row of each family is the second baseline: what an untrained network gives on the same words.
+  miami (eng-spa)
+    Gemma base         owner vijay  switched-into +11.93 [+11.26, +12.66]   1 after +2.94   2 after +0.74   3+ after +0.06   rows 2521, conversations 56
+    Gemma instruct     owner vijay  switched-into +10.43 [+9.91, +10.96]   1 after +2.52   2 after +0.48   3+ after -0.03   rows 2521, conversations 56
+    Gemma random init  owner vijay  switched-into  +0.15 [+0.06, +0.25]   1 after -0.21   2 after +0.03   3+ after +0.05   rows 2521, conversations 56
+    Qwen base          owner luan   switched-into  +8.47 [+8.04, +8.87]   1 after +2.94   2 after +0.80   3+ after -0.00   rows 2521, conversations 56
+    Qwen instruct      owner luan   switched-into  +8.58 [+8.16, +9.02]   1 after +2.95   2 after +0.77   3+ after -0.00   rows 2521, conversations 56
+    Qwen random init   owner luan   switched-into  -0.02 [-0.09, +0.05]   1 after +0.02   2 after -0.01   3+ after -0.01   rows 2521, conversations 56
+  siarad (cym-eng)
+    Gemma base         owner vijay  switched-into  +6.99 [+6.62, +7.33]   1 after +1.76   2 after +1.16   3+ after +0.13   rows 7667, conversations 68
+    Gemma instruct     owner vijay  switched-into  +6.36 [+6.02, +6.69]   1 after +1.53   2 after +1.14   3+ after +0.14   rows 7667, conversations 68
+    Gemma random init  owner vijay  switched-into  +0.06 [-0.01, +0.12]   1 after +0.04   2 after +0.02   3+ after +0.02   rows 7667, conversations 68
+    Qwen base          owner luan   switched-into  +5.39 [+5.04, +5.72]   1 after +1.86   2 after +1.13   3+ after +0.17   rows 7667, conversations 68
+    Qwen instruct      owner luan   switched-into  +5.56 [+5.20, +5.91]   1 after +1.65   2 after +1.03   3+ after +0.10   rows 7667, conversations 68
+    Qwen random init   owner luan   switched-into  -0.04 [-0.08, -0.00]   1 after -0.03   2 after -0.01   3+ after -0.06   rows 7667, conversations 68
+  patagonia (cym-spa)
+    Gemma base         owner vijay  switched-into  +9.22 [+8.51, +9.90]   1 after +3.48   2 after +1.83   3+ after -0.33   rows 1133, conversations 43
+    Gemma instruct     owner vijay  switched-into  +8.32 [+7.73, +8.92]   1 after +3.12   2 after +1.85   3+ after -0.09   rows 1133, conversations 43
+    Gemma random init  owner vijay  switched-into  +0.35 [+0.22, +0.52]   1 after -0.04   2 after -0.05   3+ after +0.09   rows 1133, conversations 43
+    Qwen base          owner luan   switched-into  +7.57 [+6.88, +8.21]   1 after +3.52   2 after +1.90   3+ after +0.14   rows 1133, conversations 43
+    Qwen instruct      owner luan   switched-into  +7.98 [+7.30, +8.60]   1 after +3.50   2 after +2.02   3+ after +0.11   rows 1133, conversations 43
+    Qwen random init   owner luan   switched-into  -0.02 [-0.13, +0.10]   1 after +0.13   2 after -0.02   3+ after +0.09   rows 1133, conversations 43
+  lince (eng-hin)
+    Gemma base         owner vijay  switched-into  +3.74 [+3.44, +4.06]   1 after +0.41   2 after -0.02   3+ after -0.47   rows 5366, conversations 3712
+    Gemma instruct     owner vijay  switched-into  +3.87 [+3.59, +4.18]   1 after +0.40   2 after -0.02   3+ after -0.49   rows 5366, conversations 3712
+    Gemma random init  owner vijay  switched-into  +0.04 [-0.02, +0.10]   1 after -0.02   2 after -0.01   3+ after +0.00   rows 5366, conversations 3712
+    Qwen base          owner luan   switched-into  +3.39 [+3.15, +3.63]   1 after +1.02   2 after +0.45   3+ after -0.22   rows 5366, conversations 3712
+    Qwen instruct      owner luan   switched-into  +3.50 [+3.26, +3.75]   1 after +1.08   2 after +0.48   3+ after -0.20   rows 5366, conversations 3712
+    Qwen random init   owner luan   switched-into  +0.00 [-0.04, +0.05]   1 after -0.03   2 after -0.02   3+ after -0.04   rows 5366, conversations 3712
+   Robustness (separate regressions, so the table above stays as in the E1 reports). "before any switch" = words of a
+   code-switched utterance before its first switch, against monolingual; "1 before" = the extra cost of the word right
+   before the first switch on top of that; "with part of speech" = the switched-into cost once noun and function-word
+   dummies are in the regression. Baseline: 0.
+    miami      Gemma base           before any switch +0.13 [-0.06, +0.31]   1 before -0.28 [-0.62, +0.02]   switched-into, with part of speech +11.91 [+11.27, +12.62]
+    miami      Gemma instruct       before any switch +0.21 [+0.05, +0.40]   1 before -0.47 [-0.76, -0.15]   switched-into, with part of speech +10.43 [+9.92, +10.98]
+    miami      Gemma random init    before any switch -0.01 [-0.07, +0.06]   1 before -0.27 [-0.38, -0.18]   switched-into, with part of speech +0.15 [+0.06, +0.25]
+    miami      Qwen base            before any switch +0.15 [+0.05, +0.26]   1 before -0.35 [-0.62, -0.10]   switched-into, with part of speech +8.45 [+8.08, +8.86]
+    miami      Qwen instruct        before any switch +0.16 [+0.04, +0.27]   1 before -0.36 [-0.61, -0.10]   switched-into, with part of speech +8.57 [+8.16, +9.00]
+    miami      Qwen random init     before any switch +0.00 [-0.04, +0.04]   1 before +0.01 [-0.08, +0.12]   switched-into, with part of speech -0.01 [-0.08, +0.06]
+    siarad     Gemma base           before any switch +0.76 [+0.56, +0.95]   1 before -1.04 [-1.23, -0.84]   switched-into, with part of speech +6.92 [+6.54, +7.29]
+    siarad     Gemma instruct       before any switch +0.57 [+0.38, +0.73]   1 before -0.74 [-0.91, -0.56]   switched-into, with part of speech +6.31 [+5.94, +6.69]
+    siarad     Gemma random init    before any switch -0.00 [-0.03, +0.03]   1 before -0.12 [-0.17, -0.06]   switched-into, with part of speech +0.08 [+0.01, +0.14]
+    siarad     Qwen base            before any switch +0.34 [+0.18, +0.50]   1 before -0.54 [-0.68, -0.36]   switched-into, with part of speech +5.36 [+4.99, +5.70]
+    siarad     Qwen instruct        before any switch +0.39 [+0.20, +0.55]   1 before -0.66 [-0.84, -0.50]   switched-into, with part of speech +5.52 [+5.13, +5.87]
+    siarad     Qwen random init     before any switch +0.04 [+0.01, +0.07]   1 before +0.14 [+0.09, +0.19]   switched-into, with part of speech -0.05 [-0.09, -0.01]
+    patagonia  Gemma base           before any switch +0.60 [+0.18, +0.96]   1 before -1.12 [-1.68, -0.47]   switched-into, with part of speech +9.33 [+8.69, +10.00]
+    patagonia  Gemma instruct       before any switch +0.45 [+0.05, +0.77]   1 before -1.07 [-1.71, -0.54]   switched-into, with part of speech +8.44 [+7.85, +9.07]
+    patagonia  Gemma random init    before any switch -0.14 [-0.24, -0.05]   1 before -0.15 [-0.35, +0.09]   switched-into, with part of speech +0.34 [+0.22, +0.49]
+    patagonia  Qwen base            before any switch +0.20 [-0.11, +0.51]   1 before -0.47 [-0.97, +0.03]   switched-into, with part of speech +7.57 [+6.85, +8.22]
+    patagonia  Qwen instruct        before any switch +0.14 [-0.18, +0.45]   1 before -0.52 [-1.05, +0.03]   switched-into, with part of speech +7.99 [+7.29, +8.64]
+    patagonia  Qwen random init     before any switch +0.03 [-0.07, +0.09]   1 before -0.18 [-0.30, -0.05]   switched-into, with part of speech -0.02 [-0.13, +0.09]
+    lince      Gemma base           before any switch +0.59 [+0.36, +0.87]   1 before +0.42 [-0.00, +0.91]
+    lince      Gemma instruct       before any switch +0.63 [+0.39, +0.89]   1 before +0.29 [-0.09, +0.74]
+    lince      Gemma random init    before any switch -0.02 [-0.06, +0.04]   1 before -0.09 [-0.18, +0.01]
+    lince      Qwen base            before any switch +0.54 [+0.35, +0.77]   1 before +0.33 [+0.02, +0.68]
+    lince      Qwen instruct        before any switch +0.54 [+0.35, +0.78]   1 before +0.37 [+0.04, +0.73]
+    lince      Qwen random init     before any switch +0.03 [-0.00, +0.07]   1 before -0.09 [-0.17, -0.02]
+   DATA (code-switched evaluation items; subwords per word depend on the tokenizer):
+    miami      gemma  utterances 1493, conversations 54, switched-into words 2521 (into eng 1356, into spa 1165), one-word insertions 0.26, subwords per word 1.09 (switched-into 1.14, monolingual 1.10), monolingual utterances 6000
+    miami      qwen   utterances 1493, conversations 54, switched-into words 2521 (into eng 1356, into spa 1165), one-word insertions 0.26, subwords per word 1.17 (switched-into 1.17, monolingual 1.17), monolingual utterances 6000
+    siarad     gemma  utterances 3559, conversations 68, switched-into words 7667 (into cym 3719, into eng 3948), one-word insertions 0.50, subwords per word 1.55 (switched-into 1.42, monolingual 1.59), monolingual utterances 3650
+    siarad     qwen   utterances 3559, conversations 68, switched-into words 7667 (into cym 3719, into eng 3948), one-word insertions 0.50, subwords per word 1.65 (switched-into 1.48, monolingual 1.69), monolingual utterances 3650
+    patagonia  gemma  utterances 585, conversations 43, switched-into words 1133 (into cym 536, into spa 597), one-word insertions 0.48, subwords per word 1.48 (switched-into 1.47, monolingual 1.40), monolingual utterances 5379
+    patagonia  qwen   utterances 585, conversations 43, switched-into words 1133 (into cym 536, into spa 597), one-word insertions 0.48, subwords per word 1.65 (switched-into 1.79, monolingual 1.56), monolingual utterances 5379
+    lince      gemma  utterances 1447, conversations 1447, switched-into words 5366 (into eng 2635, into hin 2731), one-word insertions 0.42, subwords per word 1.30 (switched-into 1.32, monolingual 1.11), monolingual utterances 2265
+    lince      qwen   utterances 1447, conversations 1447, switched-into words 5366 (into eng 2635, into hin 2731), one-word insertions 0.42, subwords per word 1.42 (switched-into 1.46, monolingual 1.13), monolingual utterances 2265
+
+B. SAME ITEMS, NATURAL AGAINST CONTROLS (E1). Per item: surprisal of its switched-into words minus surprisal of its
+   non-switch words (before any switch, or 3+ after one). Only items that exist in both conditions; the row is the
+   paired difference control minus natural. Baseline: 0 = the switch costs the same wherever it falls.
+    miami      Gemma base         constrained_block_permute  natural +10.85   control +12.57   control minus natural +1.73 [+1.10, +2.34]   items 739
+    miami      Gemma base         within_block_shuffle       natural +13.25   control +11.95   control minus natural -1.30 [-1.93, -0.67]   items 1480
+    miami      Gemma base         token_shuffle              natural +12.99   control  +7.99   control minus natural -5.01 [-5.77, -4.18]   items 1250
+    miami      Gemma instruct     constrained_block_permute  natural  +9.11   control +10.54   control minus natural +1.43 [+0.88, +1.95]   items 739
+    miami      Gemma instruct     within_block_shuffle       natural +10.69   control  +8.90   control minus natural -1.79 [-2.27, -1.29]   items 1480
+    miami      Gemma instruct     token_shuffle              natural +10.63   control  +6.11   control minus natural -4.52 [-5.10, -3.88]   items 1250
+    miami      Gemma random init  constrained_block_permute  natural  +1.24   control  +1.03   control minus natural -0.21 [-0.67, +0.21]   items 739
+    miami      Gemma random init  within_block_shuffle       natural  +1.07   control  +1.02   control minus natural -0.06 [-0.65, +0.61]   items 1480
+    miami      Gemma random init  token_shuffle              natural  +1.18   control  +1.15   control minus natural -0.02 [-0.57, +0.61]   items 1250
+    miami      Qwen base          constrained_block_permute  natural  +7.62   control  +8.88   control minus natural +1.26 [+0.93, +1.63]   items 739
+    miami      Qwen base          within_block_shuffle       natural  +8.82   control  +7.56   control minus natural -1.25 [-1.66, -0.81]   items 1480
+    miami      Qwen base          token_shuffle              natural  +8.74   control  +5.22   control minus natural -3.52 [-3.99, -2.97]   items 1250
+    miami      Qwen instruct      constrained_block_permute  natural  +7.75   control  +9.08   control minus natural +1.33 [+0.98, +1.70]   items 739
+    miami      Qwen instruct      within_block_shuffle       natural  +8.94   control  +7.57   control minus natural -1.37 [-1.81, -0.92]   items 1480
+    miami      Qwen instruct      token_shuffle              natural  +8.86   control  +5.27   control minus natural -3.60 [-4.07, -3.07]   items 1250
+    miami      Qwen random init   constrained_block_permute  natural  +0.42   control  -0.28   control minus natural -0.70 [-1.19, -0.22]   items 739
+    miami      Qwen random init   within_block_shuffle       natural  -0.19   control  +1.25   control minus natural +1.44 [+0.93, +2.03]   items 1480
+    miami      Qwen random init   token_shuffle              natural  -0.17   control  +1.15   control minus natural +1.33 [+0.76, +2.02]   items 1250
+    siarad     Gemma base         constrained_block_permute  natural  +4.63   control  +5.98   control minus natural +1.34 [+0.89, +1.87]   items 3091
+    siarad     Gemma base         within_block_shuffle       natural  +5.11   control  +5.10   control minus natural -0.01 [-0.32, +0.32]   items 3517
+    siarad     Gemma base         token_shuffle              natural  +5.10   control  +5.59   control minus natural +0.49 [-0.01, +0.96]   items 3362
+    siarad     Gemma instruct     constrained_block_permute  natural  +3.72   control  +4.09   control minus natural +0.36 [-0.06, +0.82]   items 3091
+    siarad     Gemma instruct     within_block_shuffle       natural  +3.99   control  +3.90   control minus natural -0.09 [-0.42, +0.24]   items 3517
+    siarad     Gemma instruct     token_shuffle              natural  +4.04   control  +4.14   control minus natural +0.11 [-0.40, +0.57]   items 3362
+    siarad     Gemma random init  constrained_block_permute  natural  -2.56   control  -5.45   control minus natural -2.89 [-3.34, -2.42]   items 3091
+    siarad     Gemma random init  within_block_shuffle       natural  -2.63   control  -1.10   control minus natural +1.53 [+1.11, +1.95]   items 3517
+    siarad     Gemma random init  token_shuffle              natural  -2.69   control  -3.06   control minus natural -0.37 [-1.02, +0.17]   items 3362
+    siarad     Qwen base          constrained_block_permute  natural  +3.88   control  +3.62   control minus natural -0.26 [-0.64, +0.14]   items 3091
+    siarad     Qwen base          within_block_shuffle       natural  +4.21   control  +4.08   control minus natural -0.13 [-0.38, +0.11]   items 3517
+    siarad     Qwen base          token_shuffle              natural  +4.22   control  +4.02   control minus natural -0.20 [-0.63, +0.23]   items 3362
+    siarad     Qwen instruct      constrained_block_permute  natural  +4.30   control  +3.96   control minus natural -0.34 [-0.70, +0.05]   items 3091
+    siarad     Qwen instruct      within_block_shuffle       natural  +4.64   control  +4.41   control minus natural -0.23 [-0.47, +0.01]   items 3517
+    siarad     Qwen instruct      token_shuffle              natural  +4.64   control  +4.33   control minus natural -0.31 [-0.75, +0.13]   items 3362
+    siarad     Qwen random init   constrained_block_permute  natural  -3.82   control  -5.54   control minus natural -1.72 [-2.15, -1.27]   items 3091
+    siarad     Qwen random init   within_block_shuffle       natural  -3.84   control  -2.73   control minus natural +1.11 [+0.71, +1.48]   items 3517
+    siarad     Qwen random init   token_shuffle              natural  -3.86   control  -4.17   control minus natural -0.32 [-0.89, +0.17]   items 3362
+    patagonia  Gemma base         constrained_block_permute  natural  +7.55   control  +8.49   control minus natural +0.94 [+0.12, +1.71]   items 452
+    patagonia  Gemma base         within_block_shuffle       natural  +8.55   control  +8.56   control minus natural +0.00 [-1.13, +1.16]   items 579
+    patagonia  Gemma base         token_shuffle              natural  +8.14   control  +7.56   control minus natural -0.58 [-2.00, +0.88]   items 539
+    patagonia  Gemma instruct     constrained_block_permute  natural  +6.81   control  +7.13   control minus natural +0.32 [-0.55, +1.18]   items 452
+    patagonia  Gemma instruct     within_block_shuffle       natural  +7.63   control  +7.24   control minus natural -0.39 [-1.48, +0.62]   items 579
+    patagonia  Gemma instruct     token_shuffle              natural  +7.27   control  +6.62   control minus natural -0.66 [-1.85, +0.74]   items 539
+    patagonia  Gemma random init  constrained_block_permute  natural  +0.47   control  -1.55   control minus natural -2.01 [-3.05, -1.25]   items 452
+    patagonia  Gemma random init  within_block_shuffle       natural  +0.05   control  +2.14   control minus natural +2.09 [+0.80, +3.18]   items 579
+    patagonia  Gemma random init  token_shuffle              natural  +0.00   control  -0.18   control minus natural -0.18 [-1.41, +0.95]   items 539
+    patagonia  Qwen base          constrained_block_permute  natural  +6.79   control  +6.52   control minus natural -0.27 [-1.06, +0.41]   items 452
+    patagonia  Qwen base          within_block_shuffle       natural  +7.34   control  +7.65   control minus natural +0.31 [-0.71, +1.27]   items 579
+    patagonia  Qwen base          token_shuffle              natural  +7.01   control  +6.42   control minus natural -0.59 [-1.71, +0.59]   items 539
+    patagonia  Qwen instruct      constrained_block_permute  natural  +7.31   control  +6.95   control minus natural -0.36 [-1.21, +0.35]   items 452
+    patagonia  Qwen instruct      within_block_shuffle       natural  +7.93   control  +7.99   control minus natural +0.06 [-1.00, +1.01]   items 579
+    patagonia  Qwen instruct      token_shuffle              natural  +7.58   control  +6.66   control minus natural -0.92 [-1.95, +0.26]   items 539
+    patagonia  Qwen random init   constrained_block_permute  natural  +3.50   control  +1.74   control minus natural -1.76 [-2.86, -0.84]   items 452
+    patagonia  Qwen random init   within_block_shuffle       natural  +3.18   control  +5.05   control minus natural +1.87 [+0.58, +3.18]   items 579
+    patagonia  Qwen random init   token_shuffle              natural  +3.19   control  +2.56   control minus natural -0.62 [-1.97, +0.82]   items 539
+    lince      Gemma base         constrained_block_permute  natural  +4.41   control  +8.27   control minus natural +3.86 [+3.40, +4.34]   items 1053
+    lince      Gemma base         within_block_shuffle       natural  +4.78   control  +3.45   control minus natural -1.33 [-1.76, -0.93]   items 1419
+    lince      Gemma base         token_shuffle              natural  +4.81   control  +3.07   control minus natural -1.74 [-2.26, -1.20]   items 1344
+    lince      Gemma instruct     constrained_block_permute  natural  +4.39   control  +7.55   control minus natural +3.17 [+2.77, +3.59]   items 1053
+    lince      Gemma instruct     within_block_shuffle       natural  +4.78   control  +3.28   control minus natural -1.49 [-1.89, -1.13]   items 1419
+    lince      Gemma instruct     token_shuffle              natural  +4.82   control  +2.81   control minus natural -2.01 [-2.48, -1.54]   items 1344
+    lince      Gemma random init  constrained_block_permute  natural  +0.24   control  -0.08   control minus natural -0.32 [-0.77, +0.12]   items 1053
+    lince      Gemma random init  within_block_shuffle       natural  +0.47   control  +0.49   control minus natural +0.02 [-0.50, +0.51]   items 1419
+    lince      Gemma random init  token_shuffle              natural  +0.42   control  -0.22   control minus natural -0.65 [-1.26, -0.07]   items 1344
+    lince      Qwen base          constrained_block_permute  natural  +3.71   control  +5.61   control minus natural +1.90 [+1.57, +2.26]   items 1053
+    lince      Qwen base          within_block_shuffle       natural  +3.99   control  +2.84   control minus natural -1.15 [-1.48, -0.82]   items 1419
+    lince      Qwen base          token_shuffle              natural  +3.99   control  +2.39   control minus natural -1.60 [-2.01, -1.20]   items 1344
+    lince      Qwen instruct      constrained_block_permute  natural  +3.79   control  +5.81   control minus natural +2.02 [+1.68, +2.39]   items 1053
+    lince      Qwen instruct      within_block_shuffle       natural  +4.08   control  +2.94   control minus natural -1.14 [-1.48, -0.80]   items 1419
+    lince      Qwen instruct      token_shuffle              natural  +4.09   control  +2.51   control minus natural -1.58 [-2.00, -1.17]   items 1344
+    lince      Qwen random init   constrained_block_permute  natural  +0.57   control  +0.84   control minus natural +0.27 [-0.19, +0.77]   items 1053
+    lince      Qwen random init   within_block_shuffle       natural  +0.95   control  +0.67   control minus natural -0.28 [-0.81, +0.23]   items 1419
+    lince      Qwen random init   token_shuffle              natural  +0.90   control  -0.06   control minus natural -0.96 [-1.61, -0.26]   items 1344
+   The gap above is not controlled for word length, and the random-init rows are not 0: in a control the words that
+   end up at the switch are a different mix of short and long words. So the same paired difference is taken again
+   MINUS the random-init model of the same family on the same items (an untrained network only sees length and
+   tokenisation). Baseline: 0 = a relocated switch costs the trained model no more than word length explains.
+    miami      Gemma base         constrained_block_permute  trained  +1.73   random init  -0.21   trained minus random init +1.94 [+1.23, +2.57]   items 739
+    miami      Gemma base         within_block_shuffle       trained  -1.30   random init  -0.06   trained minus random init -1.25 [-1.98, -0.63]   items 1480
+    miami      Gemma base         token_shuffle              trained  -5.01   random init  -0.02   trained minus random init -4.98 [-5.89, -4.14]   items 1250
+    miami      Gemma instruct     constrained_block_permute  trained  +1.43   random init  -0.21   trained minus random init +1.64 [+1.01, +2.25]   items 739
+    miami      Gemma instruct     within_block_shuffle       trained  -1.79   random init  -0.06   trained minus random init -1.74 [-2.28, -1.26]   items 1480
+    miami      Gemma instruct     token_shuffle              trained  -4.52   random init  -0.02   trained minus random init -4.50 [-5.22, -3.85]   items 1250
+    miami      Qwen base          constrained_block_permute  trained  +1.26   random init  -0.70   trained minus random init +1.96 [+1.49, +2.46]   items 739
+    miami      Qwen base          within_block_shuffle       trained  -1.25   random init  +1.44   trained minus random init -2.70 [-3.09, -2.31]   items 1480
+    miami      Qwen base          token_shuffle              trained  -3.52   random init  +1.33   trained minus random init -4.85 [-5.38, -4.26]   items 1250
+    miami      Qwen instruct      constrained_block_permute  trained  +1.33   random init  -0.70   trained minus random init +2.03 [+1.57, +2.51]   items 739
+    miami      Qwen instruct      within_block_shuffle       trained  -1.37   random init  +1.44   trained minus random init -2.81 [-3.20, -2.41]   items 1480
+    miami      Qwen instruct      token_shuffle              trained  -3.60   random init  +1.33   trained minus random init -4.93 [-5.46, -4.34]   items 1250
+    siarad     Gemma base         constrained_block_permute  trained  +1.34   random init  -2.89   trained minus random init +4.24 [+3.72, +4.72]   items 3091
+    siarad     Gemma base         within_block_shuffle       trained  -0.01   random init  +1.53   trained minus random init -1.54 [-1.91, -1.15]   items 3517
+    siarad     Gemma base         token_shuffle              trained  +0.49   random init  -0.37   trained minus random init +0.85 [+0.31, +1.40]   items 3362
+    siarad     Gemma instruct     constrained_block_permute  trained  +0.36   random init  -2.89   trained minus random init +3.25 [+2.80, +3.69]   items 3091
+    siarad     Gemma instruct     within_block_shuffle       trained  -0.09   random init  +1.53   trained minus random init -1.62 [-1.95, -1.30]   items 3517
+    siarad     Gemma instruct     token_shuffle              trained  +0.11   random init  -0.37   trained minus random init +0.47 [+0.00, +0.91]   items 3362
+    siarad     Qwen base          constrained_block_permute  trained  -0.26   random init  -1.72   trained minus random init +1.45 [+1.13, +1.76]   items 3091
+    siarad     Qwen base          within_block_shuffle       trained  -0.13   random init  +1.11   trained minus random init -1.24 [-1.55, -0.94]   items 3517
+    siarad     Qwen base          token_shuffle              trained  -0.20   random init  -0.32   trained minus random init +0.12 [-0.25, +0.46]   items 3362
+    siarad     Qwen instruct      constrained_block_permute  trained  -0.34   random init  -1.72   trained minus random init +1.38 [+1.06, +1.68]   items 3091
+    siarad     Qwen instruct      within_block_shuffle       trained  -0.23   random init  +1.11   trained minus random init -1.34 [-1.66, -1.00]   items 3517
+    siarad     Qwen instruct      token_shuffle              trained  -0.31   random init  -0.32   trained minus random init +0.00 [-0.37, +0.36]   items 3362
+    patagonia  Gemma base         constrained_block_permute  trained  +0.94   random init  -2.01   trained minus random init +2.95 [+2.07, +3.95]   items 452
+    patagonia  Gemma base         within_block_shuffle       trained  +0.00   random init  +2.09   trained minus random init -2.09 [-2.92, -1.24]   items 579
+    patagonia  Gemma base         token_shuffle              trained  -0.58   random init  -0.18   trained minus random init -0.40 [-1.56, +1.01]   items 539
+    patagonia  Gemma instruct     constrained_block_permute  trained  +0.32   random init  -2.01   trained minus random init +2.33 [+1.42, +3.33]   items 452
+    patagonia  Gemma instruct     within_block_shuffle       trained  -0.39   random init  +2.09   trained minus random init -2.48 [-3.35, -1.63]   items 579
+    patagonia  Gemma instruct     token_shuffle              trained  -0.66   random init  -0.18   trained minus random init -0.48 [-1.56, +0.80]   items 539
+    patagonia  Qwen base          constrained_block_permute  trained  -0.27   random init  -1.76   trained minus random init +1.49 [+0.55, +2.49]   items 452
+    patagonia  Qwen base          within_block_shuffle       trained  +0.31   random init  +1.87   trained minus random init -1.56 [-2.40, -0.78]   items 579
+    patagonia  Qwen base          token_shuffle              trained  -0.59   random init  -0.62   trained minus random init +0.03 [-1.11, +1.18]   items 539
+    patagonia  Qwen instruct      constrained_block_permute  trained  -0.36   random init  -1.76   trained minus random init +1.40 [+0.44, +2.41]   items 452
+    patagonia  Qwen instruct      within_block_shuffle       trained  +0.06   random init  +1.87   trained minus random init -1.81 [-2.66, -1.02]   items 579
+    patagonia  Qwen instruct      token_shuffle              trained  -0.92   random init  -0.62   trained minus random init -0.30 [-1.44, +0.84]   items 539
+    lince      Gemma base         constrained_block_permute  trained  +3.86   random init  -0.32   trained minus random init +4.18 [+3.67, +4.70]   items 1053
+    lince      Gemma base         within_block_shuffle       trained  -1.33   random init  +0.02   trained minus random init -1.35 [-1.83, -0.85]   items 1419
+    lince      Gemma base         token_shuffle              trained  -1.74   random init  -0.65   trained minus random init -1.09 [-1.66, -0.47]   items 1344
+    lince      Gemma instruct     constrained_block_permute  trained  +3.17   random init  -0.32   trained minus random init +3.49 [+3.02, +3.96]   items 1053
+    lince      Gemma instruct     within_block_shuffle       trained  -1.49   random init  +0.02   trained minus random init -1.51 [-1.97, -1.07]   items 1419
+    lince      Gemma instruct     token_shuffle              trained  -2.01   random init  -0.65   trained minus random init -1.36 [-1.92, -0.80]   items 1344
+    lince      Qwen base          constrained_block_permute  trained  +1.90   random init  +0.27   trained minus random init +1.63 [+1.21, +2.04]   items 1053
+    lince      Qwen base          within_block_shuffle       trained  -1.15   random init  -0.28   trained minus random init -0.87 [-1.30, -0.45]   items 1419
+    lince      Qwen base          token_shuffle              trained  -1.60   random init  -0.96   trained minus random init -0.64 [-1.15, -0.12]   items 1344
+    lince      Qwen instruct      constrained_block_permute  trained  +2.02   random init  +0.27   trained minus random init +1.75 [+1.33, +2.17]   items 1053
+    lince      Qwen instruct      within_block_shuffle       trained  -1.14   random init  -0.28   trained minus random init -0.86 [-1.30, -0.44]   items 1419
+    lince      Qwen instruct      token_shuffle              trained  -1.58   random init  -0.96   trained minus random init -0.62 [-1.14, -0.09]   items 1344
+   Subtracting the random-init model over-corrects when a trained model pays less per extra subword than an untrained
+   one, so the two tables above bracket the answer. The direct version: one regression per corpus, model and control
+   over the words of both conditions (items present in both; switched-into words and non-switch words only), surprisal
+   on condition, length in subwords and characters, position bin, word language, "is a switched-into word", and the
+   interaction. The row is the interaction: extra cost of a switched-into word in the control. Baseline: 0.
+    miami      Gemma base         constrained_block_permute  switched-into word, natural +10.24   extra in the control +2.19 [+1.73, +2.66]   bits per subword +3.58   items 764
+    miami      Gemma base         within_block_shuffle       switched-into word, natural +12.03   extra in the control -2.12 [-2.44, -1.77]   bits per subword +2.76   items 1493
+    miami      Gemma base         token_shuffle              switched-into word, natural +12.07   extra in the control -5.37 [-5.90, -4.76]   bits per subword +2.74   items 1493
+    miami      Gemma instruct     constrained_block_permute  switched-into word, natural  +9.00   extra in the control +1.90 [+1.55, +2.31]   bits per subword +3.99   items 764
+    miami      Gemma instruct     within_block_shuffle       switched-into word, natural +10.39   extra in the control -2.60 [-2.84, -2.35]   bits per subword +3.03   items 1493
+    miami      Gemma instruct     token_shuffle              switched-into word, natural +10.33   extra in the control -4.96 [-5.38, -4.53]   bits per subword +3.10   items 1493
+    miami      Gemma random init  constrained_block_permute  switched-into word, natural  +0.20   extra in the control -0.05 [-0.14, +0.05]   bits per subword +18.45   items 764
+    miami      Gemma random init  within_block_shuffle       switched-into word, natural  +0.14   extra in the control +0.02 [-0.06, +0.11]   bits per subword +18.42   items 1493
+    miami      Gemma random init  token_shuffle              switched-into word, natural  +0.15   extra in the control -0.02 [-0.10, +0.08]   bits per subword +18.44   items 1493
+    miami      Qwen base          constrained_block_permute  switched-into word, natural  +7.51   extra in the control +1.63 [+1.40, +1.82]   bits per subword +3.65   items 764
+    miami      Qwen base          within_block_shuffle       switched-into word, natural  +8.50   extra in the control -2.14 [-2.34, -1.89]   bits per subword +3.52   items 1493
+    miami      Qwen base          token_shuffle              switched-into word, natural  +8.50   extra in the control -4.11 [-4.45, -3.71]   bits per subword +3.62   items 1493
+    miami      Qwen instruct      constrained_block_permute  switched-into word, natural  +7.62   extra in the control +1.72 [+1.50, +1.94]   bits per subword +3.72   items 764
+    miami      Qwen instruct      within_block_shuffle       switched-into word, natural  +8.60   extra in the control -2.24 [-2.47, -1.97]   bits per subword +3.60   items 1493
+    miami      Qwen instruct      token_shuffle              switched-into word, natural  +8.61   extra in the control -4.14 [-4.50, -3.72]   bits per subword +3.69   items 1493
+    miami      Qwen random init   constrained_block_permute  switched-into word, natural  -0.03   extra in the control -0.00 [-0.11, +0.08]   bits per subword +17.63   items 764
+    miami      Qwen random init   within_block_shuffle       switched-into word, natural  -0.01   extra in the control +0.04 [-0.03, +0.11]   bits per subword +17.61   items 1493
+    miami      Qwen random init   token_shuffle              switched-into word, natural  -0.01   extra in the control +0.03 [-0.02, +0.08]   bits per subword +17.62   items 1493
+    siarad     Gemma base         constrained_block_permute  switched-into word, natural  +4.85   extra in the control +0.17 [-0.07, +0.40]   bits per subword +2.49   items 3172
+    siarad     Gemma base         within_block_shuffle       switched-into word, natural  +5.12   extra in the control -0.49 [-0.67, -0.26]   bits per subword +2.24   items 3559
+    siarad     Gemma base         token_shuffle              switched-into word, natural  +5.16   extra in the control -1.02 [-1.23, -0.78]   bits per subword +2.29   items 3559
+    siarad     Gemma instruct     constrained_block_permute  switched-into word, natural  +4.68   extra in the control -0.40 [-0.69, -0.17]   bits per subword +3.18   items 3172
+    siarad     Gemma instruct     within_block_shuffle       switched-into word, natural  +4.82   extra in the control -0.61 [-0.82, -0.40]   bits per subword +3.00   items 3559
+    siarad     Gemma instruct     token_shuffle              switched-into word, natural  +4.89   extra in the control -1.21 [-1.43, -1.02]   bits per subword +3.06   items 3559
+    siarad     Gemma random init  constrained_block_permute  switched-into word, natural  +0.11   extra in the control +0.06 [+0.00, +0.11]   bits per subword +18.43   items 3172
+    siarad     Gemma random init  within_block_shuffle       switched-into word, natural  +0.07   extra in the control +0.03 [-0.02, +0.08]   bits per subword +18.45   items 3559
+    siarad     Gemma random init  token_shuffle              switched-into word, natural  +0.07   extra in the control +0.10 [+0.05, +0.16]   bits per subword +18.45   items 3559
+    siarad     Qwen base          constrained_block_permute  switched-into word, natural  +3.78   extra in the control -0.88 [-1.07, -0.69]   bits per subword +2.66   items 3172
+    siarad     Qwen base          within_block_shuffle       switched-into word, natural  +3.96   extra in the control -0.52 [-0.66, -0.38]   bits per subword +2.59   items 3559
+    siarad     Qwen base          token_shuffle              switched-into word, natural  +4.00   extra in the control -1.21 [-1.39, -1.04]   bits per subword +2.66   items 3559
+    siarad     Qwen instruct      constrained_block_permute  switched-into word, natural  +3.84   extra in the control -0.85 [-1.08, -0.64]   bits per subword +2.43   items 3172
+    siarad     Qwen instruct      within_block_shuffle       switched-into word, natural  +4.03   extra in the control -0.62 [-0.78, -0.47]   bits per subword +2.38   items 3559
+    siarad     Qwen instruct      token_shuffle              switched-into word, natural  +4.08   extra in the control -1.27 [-1.48, -1.10]   bits per subword +2.46   items 3559
+    siarad     Qwen random init   constrained_block_permute  switched-into word, natural  -0.09   extra in the control -0.11 [-0.16, -0.05]   bits per subword +17.71   items 3172
+    siarad     Qwen random init   within_block_shuffle       switched-into word, natural  -0.07   extra in the control +0.09 [+0.04, +0.13]   bits per subword +17.70   items 3559
+    siarad     Qwen random init   token_shuffle              switched-into word, natural  -0.08   extra in the control +0.03 [-0.02, +0.08]   bits per subword +17.71   items 3559
+    patagonia  Gemma base         constrained_block_permute  switched-into word, natural  +7.13   extra in the control +0.30 [-0.28, +0.80]   bits per subword +1.50   items 461
+    patagonia  Gemma base         within_block_shuffle       switched-into word, natural  +7.23   extra in the control -0.93 [-1.46, -0.43]   bits per subword +1.00   items 585
+    patagonia  Gemma base         token_shuffle              switched-into word, natural  +7.30   extra in the control -2.13 [-2.74, -1.44]   bits per subword +1.12   items 585
+    patagonia  Gemma instruct     constrained_block_permute  switched-into word, natural  +6.49   extra in the control -0.13 [-0.76, +0.47]   bits per subword +2.03   items 461
+    patagonia  Gemma instruct     within_block_shuffle       switched-into word, natural  +6.63   extra in the control -1.24 [-1.75, -0.77]   bits per subword +1.83   items 585
+    patagonia  Gemma instruct     token_shuffle              switched-into word, natural  +6.70   extra in the control -1.98 [-2.60, -1.35]   bits per subword +1.90   items 585
+    patagonia  Gemma random init  constrained_block_permute  switched-into word, natural  +0.29   extra in the control +0.03 [-0.11, +0.16]   bits per subword +18.70   items 461
+    patagonia  Gemma random init  within_block_shuffle       switched-into word, natural  +0.35   extra in the control -0.05 [-0.22, +0.10]   bits per subword +18.69   items 585
+    patagonia  Gemma random init  token_shuffle              switched-into word, natural  +0.32   extra in the control -0.11 [-0.29, +0.07]   bits per subword +18.67   items 585
+    patagonia  Qwen base          constrained_block_permute  switched-into word, natural  +5.58   extra in the control -0.50 [-1.12, -0.02]   bits per subword +2.42   items 461
+    patagonia  Qwen base          within_block_shuffle       switched-into word, natural  +5.54   extra in the control -0.56 [-1.06, -0.10]   bits per subword +2.28   items 585
+    patagonia  Qwen base          token_shuffle              switched-into word, natural  +5.68   extra in the control -1.70 [-2.24, -1.06]   bits per subword +2.36   items 585
+    patagonia  Qwen instruct      constrained_block_permute  switched-into word, natural  +5.89   extra in the control -0.49 [-1.14, +0.03]   bits per subword +2.26   items 461
+    patagonia  Qwen instruct      within_block_shuffle       switched-into word, natural  +5.88   extra in the control -0.76 [-1.27, -0.26]   bits per subword +2.12   items 585
+    patagonia  Qwen instruct      token_shuffle              switched-into word, natural  +6.05   extra in the control -1.96 [-2.51, -1.34]   bits per subword +2.19   items 585
+    patagonia  Qwen random init   constrained_block_permute  switched-into word, natural  -0.13   extra in the control +0.04 [-0.09, +0.17]   bits per subword +17.66   items 461
+    patagonia  Qwen random init   within_block_shuffle       switched-into word, natural  -0.06   extra in the control +0.10 [-0.02, +0.23]   bits per subword +17.66   items 585
+    patagonia  Qwen random init   token_shuffle              switched-into word, natural  -0.06   extra in the control +0.13 [-0.02, +0.26]   bits per subword +17.69   items 585
+    lince      Gemma base         constrained_block_permute  switched-into word, natural  +4.81   extra in the control +3.75 [+3.45, +4.04]   bits per subword +4.19   items 1092
+    lince      Gemma base         within_block_shuffle       switched-into word, natural  +4.50   extra in the control -1.66 [-1.91, -1.42]   bits per subword +3.57   items 1447
+    lince      Gemma base         token_shuffle              switched-into word, natural  +4.47   extra in the control -1.12 [-1.42, -0.86]   bits per subword +3.62   items 1447
+    lince      Gemma instruct     constrained_block_permute  switched-into word, natural  +4.89   extra in the control +3.12 [+2.86, +3.34]   bits per subword +4.70   items 1092
+    lince      Gemma instruct     within_block_shuffle       switched-into word, natural  +4.63   extra in the control -1.64 [-1.86, -1.43]   bits per subword +4.19   items 1447
+    lince      Gemma instruct     token_shuffle              switched-into word, natural  +4.60   extra in the control -1.30 [-1.57, -1.03]   bits per subword +4.25   items 1447
+    lince      Gemma random init  constrained_block_permute  switched-into word, natural  +0.02   extra in the control -0.01 [-0.08, +0.04]   bits per subword +18.53   items 1092
+    lince      Gemma random init  within_block_shuffle       switched-into word, natural  +0.03   extra in the control -0.02 [-0.07, +0.04]   bits per subword +18.55   items 1447
+    lince      Gemma random init  token_shuffle              switched-into word, natural  +0.03   extra in the control +0.01 [-0.06, +0.06]   bits per subword +18.54   items 1447
+    lince      Qwen base          constrained_block_permute  switched-into word, natural  +4.08   extra in the control +1.80 [+1.62, +1.99]   bits per subword +4.63   items 1092
+    lince      Qwen base          within_block_shuffle       switched-into word, natural  +3.97   extra in the control -1.53 [-1.75, -1.33]   bits per subword +4.33   items 1447
+    lince      Qwen base          token_shuffle              switched-into word, natural  +3.95   extra in the control -1.32 [-1.57, -1.05]   bits per subword +4.40   items 1447
+    lince      Qwen instruct      constrained_block_permute  switched-into word, natural  +4.18   extra in the control +1.90 [+1.71, +2.09]   bits per subword +4.83   items 1092
+    lince      Qwen instruct      within_block_shuffle       switched-into word, natural  +4.08   extra in the control -1.53 [-1.75, -1.33]   bits per subword +4.52   items 1447
+    lince      Qwen instruct      token_shuffle              switched-into word, natural  +4.05   extra in the control -1.30 [-1.56, -1.05]   bits per subword +4.57   items 1447
+    lince      Qwen random init   constrained_block_permute  switched-into word, natural  +0.03   extra in the control -0.02 [-0.08, +0.03]   bits per subword +17.69   items 1092
+    lince      Qwen random init   within_block_shuffle       switched-into word, natural  +0.02   extra in the control -0.03 [-0.07, +0.02]   bits per subword +17.65   items 1447
+    lince      Qwen random init   token_shuffle              switched-into word, natural  +0.02   extra in the control -0.01 [-0.07, +0.04]   bits per subword +17.68   items 1447
+
+C. BASE AGAINST INSTRUCT ON IDENTICAL WORDS (E1). Same utterances, same words; instruct minus base surprisal in bits.
+   "extra at switch" = the change at switched-into words minus the change at all other words. Baseline: 0.
+    miami      gemma  owner vijay  at switched-into words -0.69 [-1.04, -0.35]   other words +1.04 [+0.98, +1.10]   extra at switch -1.73 [-2.03, -1.42]   words 16627
+    siarad     gemma  owner vijay  at switched-into words -0.16 [-0.25, -0.07]   other words +0.94 [+0.90, +0.99]   extra at switch -1.11 [-1.21, -1.01]   words 39266
+    patagonia  gemma  owner vijay  at switched-into words +0.24 [+0.05, +0.47]   other words +1.05 [+0.95, +1.15]   extra at switch -0.82 [-1.00, -0.58]   words 6137
+    lince      gemma  owner vijay  at switched-into words +0.95 [+0.88, +1.04]   other words +0.86 [+0.82, +0.90]   extra at switch +0.09 [+0.00, +0.18]   words 30234
+    miami      qwen   owner luan   at switched-into words +0.24 [+0.21, +0.27]   other words +0.13 [+0.11, +0.14]   extra at switch +0.11 [+0.07, +0.15]   words 16627
+    siarad     qwen   owner luan   at switched-into words +0.57 [+0.53, +0.61]   other words +0.23 [+0.21, +0.25]   extra at switch +0.34 [+0.30, +0.39]   words 39266
+    patagonia  qwen   owner luan   at switched-into words +0.66 [+0.54, +0.78]   other words +0.21 [+0.17, +0.25]   extra at switch +0.45 [+0.33, +0.55]   words 6137
+    lince      qwen   owner luan   at switched-into words +0.33 [+0.30, +0.35]   other words +0.22 [+0.20, +0.23]   extra at switch +0.11 [+0.08, +0.14]   words 30234
+
+D. CONVERSATION CONTEXT (E1). The same word with k earlier turns of its own conversation in front, against k = 0.
+   benefit = surprisal at k = 0 minus surprisal at k, bits. "extra at switch" = benefit at switched-into words minus
+   benefit at other words of the same utterances. Baseline: 0 = context helps a switched-into word like any other word.
+    miami      Gemma base         k= 2  switched-into word 19.53 -> 16.22 bits   benefit +3.31 (other words +0.99)   extra at switch +2.32 [+1.98, +2.64]   items 1484
+    miami      Gemma base         k= 8  switched-into word 19.54 -> 13.97 bits   benefit +5.57 (other words +1.59)   extra at switch +3.98 [+3.50, +4.42]   items 1476
+    miami      Gemma base         k=20  switched-into word 19.53 -> 12.95 bits   benefit +6.58 (other words +1.89)   extra at switch +4.69 [+4.23, +5.15]   items 1450
+    miami      Gemma instruct     k= 2  switched-into word 18.85 -> 16.57 bits   benefit +2.27 (other words +1.45)   extra at switch +0.82 [+0.61, +1.07]   items 1484
+    miami      Gemma instruct     k= 8  switched-into word 18.85 -> 14.91 bits   benefit +3.95 (other words +2.07)   extra at switch +1.87 [+1.61, +2.18]   items 1476
+    miami      Gemma instruct     k=20  switched-into word 18.86 -> 14.08 bits   benefit +4.78 (other words +2.41)   extra at switch +2.37 [+2.10, +2.71]   items 1450
+    miami      Gemma random init  k= 2  switched-into word 21.16 -> 21.13 bits   benefit +0.02 (other words +0.01)   extra at switch +0.01 [-0.07, +0.07]   items 1484
+    miami      Gemma random init  k= 8  switched-into word 21.15 -> 21.15 bits   benefit -0.00 (other words -0.01)   extra at switch +0.00 [-0.09, +0.09]   items 1476
+    miami      Gemma random init  k=20  switched-into word 21.16 -> 21.16 bits   benefit +0.00 (other words +0.01)   extra at switch -0.01 [-0.12, +0.08]   items 1450
+    miami      Qwen base          k= 2  switched-into word 15.95 -> 14.25 bits   benefit +1.70 (other words +1.01)   extra at switch +0.69 [+0.49, +0.94]   items 1484
+    miami      Qwen base          k= 8  switched-into word 15.96 -> 13.25 bits   benefit +2.71 (other words +1.55)   extra at switch +1.16 [+0.90, +1.48]   items 1476
+    miami      Qwen base          k=20  switched-into word 15.95 -> 12.72 bits   benefit +3.23 (other words +1.81)   extra at switch +1.42 [+1.13, +1.76]   items 1450
+    miami      Qwen instruct      k= 2  switched-into word 16.19 -> 14.63 bits   benefit +1.56 (other words +0.99)   extra at switch +0.57 [+0.38, +0.82]   items 1484
+    miami      Qwen instruct      k= 8  switched-into word 16.20 -> 13.51 bits   benefit +2.69 (other words +1.53)   extra at switch +1.16 [+0.89, +1.48]   items 1476
+    miami      Qwen instruct      k=20  switched-into word 16.19 -> 12.85 bits   benefit +3.34 (other words +1.81)   extra at switch +1.53 [+1.25, +1.88]   items 1450
+    miami      Qwen random init   k= 2  switched-into word 20.69 -> 20.70 bits   benefit -0.02 (other words -0.03)   extra at switch +0.01 [-0.06, +0.09]   items 1484
+    miami      Qwen random init   k= 8  switched-into word 20.67 -> 20.69 bits   benefit -0.02 (other words -0.02)   extra at switch +0.00 [-0.08, +0.08]   items 1476
+    miami      Qwen random init   k=20  switched-into word 20.68 -> 20.71 bits   benefit -0.03 (other words -0.03)   extra at switch +0.00 [-0.07, +0.08]   items 1450
+    siarad     Gemma base         k= 2  switched-into word 20.65 -> 18.14 bits   benefit +2.51 (other words +3.47)   extra at switch -0.96 [-1.12, -0.79]   items 3556
+    siarad     Gemma base         k= 8  switched-into word 20.65 -> 16.44 bits   benefit +4.21 (other words +4.66)   extra at switch -0.45 [-0.69, -0.24]   items 3540
+    siarad     Gemma base         k=20  switched-into word 20.65 -> 15.53 bits   benefit +5.12 (other words +5.16)   extra at switch -0.03 [-0.28, +0.21]   items 3511
+    siarad     Gemma instruct     k= 2  switched-into word 20.49 -> 18.55 bits   benefit +1.93 (other words +3.30)   extra at switch -1.36 [-1.51, -1.20]   items 3556
+    siarad     Gemma instruct     k= 8  switched-into word 20.48 -> 17.07 bits   benefit +3.42 (other words +4.59)   extra at switch -1.18 [-1.39, -0.98]   items 3540
+    siarad     Gemma instruct     k=20  switched-into word 20.49 -> 16.32 bits   benefit +4.16 (other words +5.12)   extra at switch -0.96 [-1.19, -0.74]   items 3511
+    siarad     Gemma random init  k= 2  switched-into word 26.29 -> 26.32 bits   benefit -0.02 (other words -0.04)   extra at switch +0.02 [-0.03, +0.07]   items 3556
+    siarad     Gemma random init  k= 8  switched-into word 26.30 -> 26.31 bits   benefit -0.02 (other words -0.10)   extra at switch +0.08 [+0.03, +0.14]   items 3540
+    siarad     Gemma random init  k=20  switched-into word 26.29 -> 26.32 bits   benefit -0.03 (other words -0.11)   extra at switch +0.08 [+0.03, +0.14]   items 3511
+    siarad     Qwen base          k= 2  switched-into word 18.82 -> 17.41 bits   benefit +1.41 (other words +2.66)   extra at switch -1.25 [-1.41, -1.08]   items 3556
+    siarad     Qwen base          k= 8  switched-into word 18.82 -> 16.38 bits   benefit +2.44 (other words +3.75)   extra at switch -1.31 [-1.51, -1.14]   items 3540
+    siarad     Qwen base          k=20  switched-into word 18.82 -> 15.72 bits   benefit +3.10 (other words +4.19)   extra at switch -1.09 [-1.29, -0.89]   items 3511
+    siarad     Qwen instruct      k= 2  switched-into word 19.39 -> 18.13 bits   benefit +1.27 (other words +2.49)   extra at switch -1.23 [-1.38, -1.06]   items 3556
+    siarad     Qwen instruct      k= 8  switched-into word 19.39 -> 17.01 bits   benefit +2.37 (other words +3.56)   extra at switch -1.19 [-1.38, -1.00]   items 3540
+    siarad     Qwen instruct      k=20  switched-into word 19.39 -> 16.23 bits   benefit +3.15 (other words +4.06)   extra at switch -0.91 [-1.11, -0.71]   items 3511
+    siarad     Qwen random init   k= 2  switched-into word 26.18 -> 26.14 bits   benefit +0.04 (other words +0.11)   extra at switch -0.07 [-0.11, -0.03]   items 3556
+    siarad     Qwen random init   k= 8  switched-into word 26.18 -> 26.11 bits   benefit +0.07 (other words +0.16)   extra at switch -0.09 [-0.14, -0.05]   items 3540
+    siarad     Qwen random init   k=20  switched-into word 26.18 -> 26.11 bits   benefit +0.07 (other words +0.19)   extra at switch -0.12 [-0.17, -0.08]   items 3511
+    patagonia  Gemma base         k= 2  switched-into word 21.98 -> 20.30 bits   benefit +1.67 (other words +2.47)   extra at switch -0.80 [-1.39, -0.37]   items 584
+    patagonia  Gemma base         k= 8  switched-into word 21.98 -> 18.79 bits   benefit +3.19 (other words +3.71)   extra at switch -0.52 [-1.39, +0.16]   items 582
+    patagonia  Gemma base         k=20  switched-into word 21.98 -> 17.92 bits   benefit +4.06 (other words +4.15)   extra at switch -0.09 [-1.09, +0.66]   items 576
+    patagonia  Gemma instruct     k= 2  switched-into word 22.21 -> 20.66 bits   benefit +1.55 (other words +2.51)   extra at switch -0.96 [-1.42, -0.62]   items 584
+    patagonia  Gemma instruct     k= 8  switched-into word 22.21 -> 19.25 bits   benefit +2.96 (other words +3.74)   extra at switch -0.78 [-1.49, -0.25]   items 582
+    patagonia  Gemma instruct     k=20  switched-into word 22.23 -> 18.45 bits   benefit +3.78 (other words +4.21)   extra at switch -0.43 [-1.25, +0.19]   items 576
+    patagonia  Gemma random init  k= 2  switched-into word 27.28 -> 27.20 bits   benefit +0.08 (other words +0.02)   extra at switch +0.06 [-0.06, +0.19]   items 584
+    patagonia  Gemma random init  k= 8  switched-into word 27.29 -> 27.17 bits   benefit +0.13 (other words -0.03)   extra at switch +0.16 [+0.02, +0.33]   items 582
+    patagonia  Gemma random init  k=20  switched-into word 27.36 -> 27.31 bits   benefit +0.05 (other words -0.04)   extra at switch +0.09 [-0.05, +0.26]   items 576
+    patagonia  Qwen base          k= 2  switched-into word 20.39 -> 19.19 bits   benefit +1.20 (other words +2.02)   extra at switch -0.82 [-1.29, -0.45]   items 584
+    patagonia  Qwen base          k= 8  switched-into word 20.39 -> 18.11 bits   benefit +2.28 (other words +3.04)   extra at switch -0.76 [-1.38, -0.30]   items 582
+    patagonia  Qwen base          k=20  switched-into word 20.36 -> 17.42 bits   benefit +2.95 (other words +3.45)   extra at switch -0.50 [-1.23, +0.06]   items 576
+    patagonia  Qwen instruct      k= 2  switched-into word 21.05 -> 20.06 bits   benefit +0.99 (other words +1.83)   extra at switch -0.84 [-1.31, -0.46]   items 584
+    patagonia  Qwen instruct      k= 8  switched-into word 21.04 -> 18.85 bits   benefit +2.19 (other words +2.83)   extra at switch -0.64 [-1.28, -0.17]   items 582
+    patagonia  Qwen instruct      k=20  switched-into word 21.01 -> 17.97 bits   benefit +3.05 (other words +3.31)   extra at switch -0.26 [-1.01, +0.31]   items 576
+    patagonia  Qwen random init   k= 2  switched-into word 31.64 -> 31.66 bits   benefit -0.02 (other words +0.07)   extra at switch -0.09 [-0.21, +0.07]   items 584
+    patagonia  Qwen random init   k= 8  switched-into word 31.63 -> 31.64 bits   benefit -0.01 (other words +0.12)   extra at switch -0.13 [-0.26, -0.01]   items 582
+    patagonia  Qwen random init   k=20  switched-into word 31.66 -> 31.62 bits   benefit +0.04 (other words +0.16)   extra at switch -0.13 [-0.24, -0.01]   items 576
+
+E. INTERVENTION (E3). The context's coordinate along the language direction is flipped at one layer before the switch;
+   the number is the change in surprisal of the switched-into word, bits (negative = the switch got cheaper). The layer
+   is chosen on the other fold. Baselines in the same row: the arbitrary-label (null) direction, and the random-init model.
+   "share" = minus the change divided by the E1 switch cost of table A (a ratio of two effects on overlapping items,
+   not a mediation estimate). "earlier tokens" moves every context token except the one right before the target, so
+   its effect can only reach the target through attention.
+    miami      Gemma base         owner vijay  flip all -12.24 [-13.02, -11.38]   null direction +0.09   earlier tokens only -9.00 [-9.79, -8.26]   E1 cost +11.93   share all 1.03   share earlier 0.75   layers [20]   targets 1151
+    miami      Gemma instruct     owner vijay  flip all -10.23 [-10.64, -9.81]   null direction -0.10   earlier tokens only -7.48 [-7.94, -7.03]   E1 cost +10.43   share all 0.98   share earlier 0.72   layers [20]   targets 1151
+    miami      Gemma random init  owner vijay  flip all  -0.06 [-0.08, -0.04]   null direction -0.02   earlier tokens only -0.01 [-0.02, -0.00]   E1 cost +0.15   share all nan   share earlier nan   layers [6, 16]   targets 1151
+    miami      Qwen base          owner luan   flip all  -8.08 [-8.52, -7.63]   null direction -0.13   earlier tokens only -5.45 [-5.88, -5.04]   E1 cost +8.47   share all 0.95   share earlier 0.64   layers [11]   targets 1170
+    miami      Qwen instruct      owner luan   flip all  -8.14 [-8.57, -7.69]   null direction -0.14   earlier tokens only -5.54 [-5.93, -5.17]   E1 cost +8.58   share all 0.95   share earlier 0.65   layers [11]   targets 1170
+    miami      Qwen random init   owner luan   flip all  -0.02 [-0.03, +0.00]   null direction +0.01   earlier tokens only -0.01 [-0.02, +0.00]   E1 cost -0.02   share all nan   share earlier nan   layers [3, 17]   targets 1170
+    siarad     Gemma base         owner vijay  flip all  -4.56 [-4.95, -4.18]   null direction -0.90   earlier tokens only -3.06 [-3.27, -2.86]   E1 cost +6.99   share all 0.65   share earlier 0.44   layers [10]   targets 3090
+    siarad     Gemma instruct     owner vijay  flip all  -4.72 [-5.01, -4.44]   null direction -0.68   earlier tokens only -3.01 [-3.22, -2.81]   E1 cost +6.36   share all 0.74   share earlier 0.47   layers [6, 10]   targets 3090
+    siarad     Gemma random init  owner vijay  flip all  -0.02 [-0.04, -0.01]   null direction -0.01   earlier tokens only -0.01 [-0.01, -0.00]   E1 cost +0.06   share all nan   share earlier nan   layers [6, 10]   targets 3090
+    siarad     Qwen base          owner luan   flip all  -5.25 [-5.47, -5.03]   null direction -0.77   earlier tokens only -3.16 [-3.35, -3.00]   E1 cost +5.39   share all 0.97   share earlier 0.59   layers [17]   targets 3098
+    siarad     Qwen instruct      owner luan   flip all  -5.96 [-6.21, -5.72]   null direction -0.55   earlier tokens only -3.68 [-3.89, -3.48]   E1 cost +5.56   share all 1.07   share earlier 0.66   layers [14]   targets 3098
+    siarad     Qwen random init   owner luan   flip all  -0.01 [-0.03, -0.00]   null direction -0.00   earlier tokens only +0.00 [-0.01, +0.01]   E1 cost -0.04   share all nan   share earlier nan   layers [17, 21]   targets 3098
+    patagonia  Gemma base         owner vijay  flip all -10.05 [-10.78, -9.25]   null direction -0.78   earlier tokens only -7.26 [-7.83, -6.63]   E1 cost +9.22   share all 1.09   share earlier 0.79   layers [13]   targets 478
+    patagonia  Gemma instruct     owner vijay  flip all  -8.68 [-9.47, -7.84]   null direction -1.09   earlier tokens only -6.02 [-6.61, -5.42]   E1 cost +8.32   share all 1.04   share earlier 0.72   layers [6, 10]   targets 478
+    patagonia  Gemma random init  owner vijay  flip all  -0.03 [-0.06, +0.01]   null direction +0.01   earlier tokens only +0.00 [-0.02, +0.02]   E1 cost +0.35   share all nan   share earlier nan   layers [3, 23]   targets 478
+    patagonia  Qwen base          owner luan   flip all  -9.00 [-9.93, -8.07]   null direction -0.90   earlier tokens only -5.84 [-6.53, -5.07]   E1 cost +7.57   share all 1.19   share earlier 0.77   layers [14]   targets 485
+    patagonia  Qwen instruct      owner luan   flip all -10.06 [-11.04, -9.08]   null direction -1.38   earlier tokens only -6.57 [-7.27, -5.74]   E1 cost +7.98   share all 1.26   share earlier 0.82   layers [11, 14]   targets 485
+    patagonia  Qwen random init   owner luan   flip all  +0.01 [-0.01, +0.05]   null direction +0.02   earlier tokens only +0.02 [+0.00, +0.04]   E1 cost -0.02   share all nan   share earlier nan   layers [3, 21]   targets 485
+    lince      Gemma base         owner vijay  flip all  -3.32 [-3.65, -3.01]   null direction +0.00   earlier tokens only -2.49 [-2.73, -2.28]   E1 cost +3.74   share all 0.89   share earlier 0.66   layers [10]   targets 1117
+    lince      Gemma instruct     owner vijay  flip all  -3.26 [-3.54, -3.01]   null direction -0.14   earlier tokens only -2.22 [-2.40, -2.05]   E1 cost +3.87   share all 0.84   share earlier 0.57   layers [10]   targets 1117
+    lince      Gemma random init  owner vijay  flip all  -0.01 [-0.02, -0.00]   null direction +0.00   earlier tokens only +0.00 [-0.01, +0.01]   E1 cost +0.04   share all nan   share earlier nan   layers [20, 23]   targets 1117
+    lince      Qwen base          owner luan   flip all  -2.88 [-3.08, -2.67]   null direction -0.04   earlier tokens only -1.82 [-1.97, -1.67]   E1 cost +3.39   share all 0.85   share earlier 0.54   layers [11]   targets 1145
+    lince      Qwen instruct      owner luan   flip all  -3.00 [-3.22, -2.78]   null direction -0.08   earlier tokens only -1.93 [-2.08, -1.78]   E1 cost +3.50   share all 0.86   share earlier 0.55   layers [11]   targets 1145
+    lince      Qwen random init   owner luan   flip all  +0.00 [-0.01, +0.02]   null direction +0.00   earlier tokens only +0.00 [-0.01, +0.01]   E1 cost +0.00   share all nan   share earlier nan   layers [3, 14]   targets 1145
+   BY LAYER (flip, real direction; no layer selected). all = every context token; earlier = all but the final position; last = final position only.
+    miami      Gemma base         all      12%: -11.12  23%: -12.16  38%: -12.17  50%: -11.90  62%: -11.81  77%: -12.24  88%: -12.01  100%: -10.20
+    miami      Gemma base         earlier  12%: -7.57  23%: -9.00  38%: -8.47  50%: -7.71  62%: -5.65  77%: -3.54  88%: -2.64  100%: +0.00
+    miami      Gemma base         last     12%: -3.08  23%: -4.84  38%: -6.53  50%: -7.42  62%: -9.17  77%: -11.61  88%: -11.71  100%: -10.20
+    miami      Gemma instruct     all      12%: -9.18  23%: -10.08  38%: -9.50  50%: -9.71  62%: -9.41  77%: -10.23  88%: -10.11  100%: -8.25
+    miami      Gemma instruct     earlier  12%: -6.25  23%: -7.48  38%: -6.36  50%: -6.18  62%: -4.17  77%: -2.72  88%: -1.92  100%: +0.00
+    miami      Gemma instruct     last     12%: -3.10  23%: -4.39  38%: -5.36  50%: -5.92  62%: -7.23  77%: -9.50  88%: -9.76  100%: -8.25
+    miami      Gemma random init  all      12%: -0.07  23%: -0.07  38%: -0.07  50%: -0.07  62%: -0.07  77%: -0.07  88%: -0.07  100%: -0.07
+    miami      Gemma random init  earlier  12%: +0.00  23%: -0.01  38%: -0.01  50%: -0.01  62%: -0.01  77%: -0.00  88%: +0.00  100%: +0.00
+    miami      Gemma random init  last     12%: -0.06  23%: -0.05  38%: -0.06  50%: -0.06  62%: -0.06  77%: -0.07  88%: -0.07  100%: -0.07
+    miami      Qwen base          all      11%: -7.89  25%: -7.97  39%: -8.08  50%: -8.02  61%: -7.94  75%: -7.74  89%: -7.43  100%: -6.45
+    miami      Qwen base          earlier  11%: -5.45  25%: -5.04  39%: -4.84  50%: -4.69  61%: -3.71  75%: -2.45  89%: -0.29  100%: +0.00
+    miami      Qwen base          last     11%: -2.35  25%: -3.18  39%: -3.97  50%: -4.11  61%: -5.29  75%: -6.65  89%: -7.39  100%: -6.45
+    miami      Qwen instruct      all      11%: -7.99  25%: -8.08  39%: -8.14  50%: -8.09  61%: -8.03  75%: -7.88  89%: -7.50  100%: -6.47
+    miami      Qwen instruct      earlier  11%: -5.54  25%: -5.22  39%: -5.01  50%: -4.87  61%: -3.86  75%: -2.69  89%: -0.30  100%: +0.00
+    miami      Qwen instruct      last     11%: -2.65  25%: -3.41  39%: -4.23  50%: -4.35  61%: -5.48  75%: -6.69  89%: -7.45  100%: -6.47
+    miami      Qwen random init   all      11%: -0.02  25%: -0.02  39%: -0.02  50%: -0.01  61%: -0.02  75%: -0.02  89%: -0.01  100%: -0.02
+    miami      Qwen random init   earlier  11%: -0.01  25%: -0.01  39%: -0.00  50%: -0.00  61%: +0.00  75%: +0.00  89%: -0.00  100%: +0.00
+    miami      Qwen random init   last     11%: -0.02  25%: -0.01  39%: -0.02  50%: -0.01  61%: -0.02  75%: -0.02  89%: -0.01  100%: -0.02
+    siarad     Gemma base         all      12%: -3.72  23%: -4.46  38%: -4.56  50%: -4.39  62%: -4.08  77%: -3.21  88%: -2.30  100%: -2.68
+    siarad     Gemma base         earlier  12%: -2.20  23%: -3.06  38%: -3.05  50%: -2.95  62%: -2.25  77%: -1.33  88%: -0.77  100%: +0.00
+    siarad     Gemma base         last     12%: -2.22  23%: -2.79  38%: -3.38  50%: -3.65  62%: -4.17  77%: -3.34  88%: -2.35  100%: -2.68
+    siarad     Gemma instruct     all      12%: -4.28  23%: -4.74  38%: -4.78  50%: -4.57  62%: -4.29  77%: -4.20  88%: -4.18  100%: -4.96
+    siarad     Gemma instruct     earlier  12%: -2.64  23%: -3.01  38%: -2.92  50%: -2.66  62%: -2.12  77%: -1.40  88%: -0.74  100%: +0.00
+    siarad     Gemma instruct     last     12%: -2.27  23%: -2.66  38%: -3.30  50%: -3.64  62%: -4.13  77%: -4.16  88%: -4.14  100%: -4.96
+    siarad     Gemma random init  all      12%: -0.02  23%: -0.03  38%: -0.02  50%: -0.03  62%: -0.03  77%: -0.03  88%: -0.02  100%: -0.01
+    siarad     Gemma random init  earlier  12%: +0.00  23%: -0.01  38%: -0.00  50%: -0.01  62%: -0.01  77%: -0.01  88%: -0.00  100%: +0.00
+    siarad     Gemma random init  last     12%: -0.02  23%: -0.02  38%: -0.02  50%: -0.02  62%: -0.01  77%: -0.01  88%: -0.01  100%: -0.01
+    siarad     Qwen base          all      11%: -4.38  25%: -4.61  39%: -5.11  50%: -5.23  61%: -5.25  75%: -4.98  89%: -3.13  100%: -3.53
+    siarad     Qwen base          earlier  11%: -3.16  25%: -2.55  39%: -2.81  50%: -2.87  61%: -2.60  75%: -1.55  89%: -0.06  100%: +0.00
+    siarad     Qwen base          last     11%: -1.30  25%: -2.44  39%: -3.05  50%: -3.26  61%: -3.86  75%: -4.24  89%: -3.17  100%: -3.53
+    siarad     Qwen instruct      all      11%: -5.19  25%: -5.44  39%: -5.94  50%: -5.96  61%: -5.91  75%: -5.66  89%: -3.79  100%: -3.98
+    siarad     Qwen instruct      earlier  11%: -3.68  25%: -2.95  39%: -3.30  50%: -3.30  61%: -2.92  75%: -1.68  89%: -0.08  100%: +0.00
+    siarad     Qwen instruct      last     11%: -1.70  25%: -2.89  39%: -3.70  50%: -3.94  61%: -4.49  75%: -4.86  89%: -3.83  100%: -3.98
+    siarad     Qwen random init   all      11%: -0.00  25%: -0.01  39%: -0.01  50%: -0.01  61%: -0.02  75%: -0.01  89%: -0.02  100%: -0.02
+    siarad     Qwen random init   earlier  11%: -0.00  25%: +0.00  39%: +0.01  50%: +0.00  61%: +0.00  75%: +0.00  89%: +0.00  100%: +0.00
+    siarad     Qwen random init   last     11%: +0.01  25%: -0.01  39%: -0.02  50%: -0.02  61%: -0.02  75%: -0.02  89%: -0.02  100%: -0.02
+    patagonia  Gemma base         all      12%: -8.19  23%: -9.73  38%: -9.92  50%: -10.05  62%: -9.05  77%: -7.64  88%: -6.66  100%: -4.97
+    patagonia  Gemma base         earlier  12%: -5.91  23%: -7.32  38%: -7.31  50%: -7.39  62%: -5.10  77%: -2.50  88%: -1.71  100%: +0.00
+    patagonia  Gemma base         last     12%: -2.64  23%: -2.78  38%: -4.09  50%: -4.44  62%: -5.98  77%: -7.15  88%: -6.23  100%: -4.97
+    patagonia  Gemma instruct     all      12%: -7.66  23%: -8.69  38%: -8.73  50%: -8.64  62%: -7.98  77%: -7.00  88%: -6.46  100%: -4.88
+    patagonia  Gemma instruct     earlier  12%: -5.16  23%: -6.10  38%: -6.05  50%: -5.95  62%: -4.51  77%: -2.24  88%: -1.52  100%: +0.00
+    patagonia  Gemma instruct     last     12%: -2.78  23%: -3.15  38%: -4.19  50%: -4.35  62%: -5.57  77%: -6.47  88%: -6.02  100%: -4.88
+    patagonia  Gemma random init  all      12%: -0.04  23%: -0.01  38%: -0.03  50%: -0.03  62%: -0.03  77%: -0.04  88%: -0.04  100%: -0.03
+    patagonia  Gemma random init  earlier  12%: -0.01  23%: +0.02  38%: +0.01  50%: +0.00  62%: -0.00  77%: -0.00  88%: -0.01  100%: +0.00
+    patagonia  Gemma random init  last     12%: -0.03  23%: -0.03  38%: -0.04  50%: -0.03  62%: -0.03  77%: -0.03  88%: -0.03  100%: -0.03
+    patagonia  Qwen base          all      11%: -7.98  25%: -8.36  39%: -8.89  50%: -9.00  61%: -8.60  75%: -7.79  89%: -3.41  100%: -3.01
+    patagonia  Qwen base          earlier  11%: -5.84  25%: -4.85  39%: -5.30  50%: -5.47  61%: -4.59  75%: -3.22  89%: -0.23  100%: +0.00
+    patagonia  Qwen base          last     11%: -1.57  25%: -2.56  39%: -2.89  50%: -2.88  61%: -3.50  75%: -3.90  89%: -3.28  100%: -3.01
+    patagonia  Qwen instruct      all      11%: -9.12  25%: -9.58  39%: -10.09  50%: -10.12  61%: -9.65  75%: -8.84  89%: -3.93  100%: -3.37
+    patagonia  Qwen instruct      earlier  11%: -6.57  25%: -5.63  39%: -6.08  50%: -6.18  61%: -5.08  75%: -3.62  89%: -0.26  100%: +0.00
+    patagonia  Qwen instruct      last     11%: -1.91  25%: -3.02  39%: -3.40  50%: -3.38  61%: -4.15  75%: -4.52  89%: -3.79  100%: -3.37
+    patagonia  Qwen random init   all      11%: -0.01  25%: -0.01  39%: -0.01  50%: -0.00  61%: -0.01  75%: -0.01  89%: -0.00  100%: -0.01
+    patagonia  Qwen random init   earlier  11%: +0.01  25%: +0.01  39%: +0.01  50%: +0.00  61%: +0.01  75%: +0.01  89%: +0.01  100%: +0.00
+    patagonia  Qwen random init   last     11%: -0.01  25%: -0.02  39%: -0.02  50%: -0.01  61%: -0.02  75%: -0.02  89%: -0.01  100%: -0.01
+    lince      Gemma base         all      12%: -2.31  23%: -3.11  38%: -3.32  50%: -3.12  62%: -2.82  77%: -3.14  88%: -2.86  100%: -2.04
+    lince      Gemma base         earlier  12%: -1.63  23%: -2.38  38%: -2.49  50%: -2.24  62%: -1.54  77%: -1.12  88%: -0.82  100%: +0.00
+    lince      Gemma base         last     12%: -0.76  23%: -1.38  38%: -1.74  50%: -1.81  62%: -2.03  77%: -2.72  88%: -2.63  100%: -2.04
+    lince      Gemma instruct     all      12%: -1.94  23%: -2.96  38%: -3.26  50%: -3.09  62%: -2.84  77%: -2.95  88%: -2.87  100%: -1.59
+    lince      Gemma instruct     earlier  12%: -1.20  23%: -2.05  38%: -2.22  50%: -2.03  62%: -1.38  77%: -1.03  88%: -0.74  100%: +0.00
+    lince      Gemma instruct     last     12%: -0.71  23%: -1.22  38%: -1.71  50%: -1.71  62%: -2.00  77%: -2.42  88%: -2.57  100%: -1.59
+    lince      Gemma random init  all      12%: -0.00  23%: +0.00  38%: -0.00  50%: -0.01  62%: -0.01  77%: -0.01  88%: -0.02  100%: -0.01
+    lince      Gemma random init  earlier  12%: -0.00  23%: -0.00  38%: +0.00  50%: -0.00  62%: -0.00  77%: +0.00  88%: +0.00  100%: +0.00
+    lince      Gemma random init  last     12%: -0.00  23%: +0.00  38%: -0.00  50%: -0.00  62%: -0.01  77%: -0.02  88%: -0.02  100%: -0.01
+    lince      Qwen base          all      11%: -2.23  25%: -2.68  39%: -2.88  50%: -2.72  61%: -2.58  75%: -2.54  89%: -2.16  100%: -1.77
+    lince      Qwen base          earlier  11%: -1.71  25%: -1.82  39%: -1.83  50%: -1.70  61%: -1.51  75%: -1.05  89%: -0.17  100%: +0.00
+    lince      Qwen base          last     11%: -0.59  25%: -1.08  39%: -1.43  50%: -1.39  61%: -1.51  75%: -1.94  89%: -2.11  100%: -1.77
+    lince      Qwen instruct      all      11%: -2.27  25%: -2.76  39%: -3.00  50%: -2.82  61%: -2.69  75%: -2.75  89%: -2.26  100%: -1.86
+    lince      Qwen instruct      earlier  11%: -1.74  25%: -1.87  39%: -1.93  50%: -1.77  61%: -1.60  75%: -1.24  89%: -0.19  100%: +0.00
+    lince      Qwen instruct      last     11%: -0.59  25%: -1.07  39%: -1.53  50%: -1.48  61%: -1.60  75%: -2.10  89%: -2.21  100%: -1.86
+    lince      Qwen random init   all      11%: +0.00  25%: +0.00  39%: +0.01  50%: -0.00  61%: +0.00  75%: +0.00  89%: -0.00  100%: -0.00
+    lince      Qwen random init   earlier  11%: -0.00  25%: +0.00  39%: +0.00  50%: +0.00  61%: +0.00  75%: +0.00  89%: +0.00  100%: +0.00
+    lince      Qwen random init   last     11%: +0.00  25%: -0.00  39%: +0.00  50%: -0.00  61%: +0.00  75%: -0.00  89%: -0.00  100%: -0.00
+
+F. QUESTION ANSWERING OVER CODE-SWITCHED DIALOGUE (E2, PingPong). Accuracy over all five option orders. Baselines in the
+   same row: NO CONTEXT (question and options only; absorbs answer leaks such as option length) and WRONG DIALOGUE.
+   "gain" = full dialogue minus no context, paired by question. Chance is 0.20.
+    hi-en     Gemma base         owner vijay  no context 0.308   8 turns 0.417   32 turns 0.523   full 0.582   wrong dialogue 0.362   gain +0.274 [+0.245, +0.306]   questions 492
+    id-en     Gemma base         owner vijay  no context 0.268   8 turns 0.239   32 turns 0.241   full 0.255   wrong dialogue 0.236   gain -0.013 [-0.030, +0.003]   questions 494
+    hi-en     Gemma instruct     owner vijay  no context 0.561   8 turns 0.593   32 turns 0.784   full 0.894   wrong dialogue 0.444   gain +0.334 [+0.290, +0.374]   questions 492
+    id-en     Gemma instruct     owner vijay  no context 0.277   8 turns 0.166   32 turns 0.184   full 0.195   wrong dialogue 0.125   gain -0.082 [-0.110, -0.053]   questions 494
+    hi-en     Gemma random init  owner vijay  no context 0.199   8 turns 0.194   32 turns 0.200   full 0.196   wrong dialogue 0.200   gain -0.003 [-0.012, +0.006]   questions 492
+    id-en     Gemma random init  owner vijay  no context 0.198   8 turns 0.201   32 turns 0.198   full 0.198   wrong dialogue 0.199   gain +0.000 [-0.009, +0.009]   questions 494
+    hi-en     Qwen base          owner luan   no context 0.672   8 turns 0.676   32 turns 0.746   full 0.769   wrong dialogue 0.647   gain +0.097 [+0.072, +0.121]   questions 492
+    id-en     Qwen base          owner luan   no context 0.287   8 turns 0.281   32 turns 0.292   full 0.298   wrong dialogue 0.285   gain +0.012 [-0.009, +0.031]   questions 494
+    hi-en     Qwen instruct      owner luan   no context 0.590   8 turns 0.622   32 turns 0.736   full 0.783   wrong dialogue 0.552   gain +0.193 [+0.158, +0.228]   questions 492
+    id-en     Qwen instruct      owner luan   no context 0.251   8 turns 0.249   32 turns 0.285   full 0.289   wrong dialogue 0.264   gain +0.038 [+0.016, +0.057]   questions 494
+    hi-en     Qwen random init   owner luan   no context 0.202   8 turns 0.197   32 turns 0.196   full 0.197   wrong dialogue 0.200   gain -0.005 [-0.017, +0.005]   questions 492
+    id-en     Qwen random init   owner luan   no context 0.204   8 turns 0.201   32 turns 0.198   full 0.199   wrong dialogue 0.197   gain -0.005 [-0.016, +0.004]   questions 494
+    ar-dz-fr  Gemma base         owner vijay  no context 0.216   8 turns 0.192   32 turns 0.206   full 0.232   wrong dialogue 0.210   gain +0.016 [-0.020, +0.057]   questions 99
+    ha-en     Gemma base         owner vijay  no context 0.218   8 turns 0.241   32 turns 0.259   full 0.296   wrong dialogue 0.225   gain +0.078 [+0.044, +0.111]   questions 198
+    jv-id-en  Gemma base         owner vijay  no context 0.260   8 turns 0.263   32 turns 0.259   full 0.287   wrong dialogue 0.236   gain +0.027 [+0.006, +0.048]   questions 493
+    su-id-en  Gemma base         owner vijay  no context 0.411   8 turns 0.516   32 turns 0.587   full 0.659   wrong dialogue 0.488   gain +0.248 [+0.218, +0.281]   questions 495
+    ar-dz-fr  Gemma instruct     owner vijay  no context 0.083   8 turns 0.149   32 turns 0.190   full 0.331   wrong dialogue 0.103   gain +0.248 [+0.172, +0.320]   questions 99
+    ha-en     Gemma instruct     owner vijay  no context 0.255   8 turns 0.276   32 turns 0.416   full 0.578   wrong dialogue 0.187   gain +0.323 [+0.263, +0.381]   questions 198
+    jv-id-en  Gemma instruct     owner vijay  no context 0.237   8 turns 0.209   32 turns 0.268   full 0.362   wrong dialogue 0.140   gain +0.125 [+0.090, +0.161]   questions 493
+    su-id-en  Gemma instruct     owner vijay  no context 0.796   8 turns 0.777   32 turns 0.834   full 0.901   wrong dialogue 0.657   gain +0.105 [+0.071, +0.143]   questions 495
+    ar-dz-fr  Gemma random init  owner vijay  no context 0.208   8 turns 0.202   32 turns 0.196   full 0.200   wrong dialogue 0.198   gain -0.008 [-0.028, +0.014]   questions 99
+    ha-en     Gemma random init  owner vijay  no context 0.197   8 turns 0.205   32 turns 0.204   full 0.198   wrong dialogue 0.195   gain +0.001 [-0.012, +0.014]   questions 198
+    jv-id-en  Gemma random init  owner vijay  no context 0.202   8 turns 0.204   32 turns 0.199   full 0.200   wrong dialogue 0.200   gain -0.002 [-0.010, +0.006]   questions 493
+    su-id-en  Gemma random init  owner vijay  no context 0.203   8 turns 0.206   32 turns 0.202   full 0.198   wrong dialogue 0.199   gain -0.005 [-0.014, +0.004]   questions 495
+    ar-dz-fr  Qwen base          owner luan   no context 0.269   8 turns 0.216   32 turns 0.307   full 0.370   wrong dialogue 0.267   gain +0.101 [+0.036, +0.166]   questions 99
+    ha-en     Qwen base          owner luan   no context 0.289   8 turns 0.322   32 turns 0.381   full 0.441   wrong dialogue 0.305   gain +0.153 [+0.109, +0.195]   questions 198
+    jv-id-en  Qwen base          owner luan   no context 0.287   8 turns 0.305   32 turns 0.309   full 0.327   wrong dialogue 0.286   gain +0.040 [+0.016, +0.067]   questions 493
+    su-id-en  Qwen base          owner luan   no context 0.863   8 turns 0.872   32 turns 0.883   full 0.901   wrong dialogue 0.857   gain +0.038 [+0.018, +0.064]   questions 495
+    ar-dz-fr  Qwen instruct      owner luan   no context 0.214   8 turns 0.242   32 turns 0.234   full 0.321   wrong dialogue 0.232   gain +0.107 [+0.043, +0.172]   questions 99
+    ha-en     Qwen instruct      owner luan   no context 0.295   8 turns 0.326   32 turns 0.375   full 0.416   wrong dialogue 0.272   gain +0.121 [+0.064, +0.176]   questions 198
+    jv-id-en  Qwen instruct      owner luan   no context 0.262   8 turns 0.298   32 turns 0.305   full 0.333   wrong dialogue 0.254   gain +0.071 [+0.041, +0.106]   questions 493
+    su-id-en  Qwen instruct      owner luan   no context 0.823   8 turns 0.841   32 turns 0.869   full 0.902   wrong dialogue 0.815   gain +0.078 [+0.053, +0.106]   questions 495
+    ar-dz-fr  Qwen random init   owner luan   no context 0.218   8 turns 0.204   32 turns 0.198   full 0.198   wrong dialogue 0.202   gain -0.020 [-0.048, +0.006]   questions 99
+    ha-en     Qwen random init   owner luan   no context 0.204   8 turns 0.211   32 turns 0.200   full 0.199   wrong dialogue 0.199   gain -0.005 [-0.026, +0.013]   questions 198
+    jv-id-en  Qwen random init   owner luan   no context 0.190   8 turns 0.202   32 turns 0.200   full 0.200   wrong dialogue 0.200   gain +0.011 [-0.000, +0.020]   questions 493
+    su-id-en  Qwen random init   owner luan   no context 0.206   8 turns 0.199   32 turns 0.203   full 0.202   wrong dialogue 0.198   gain -0.004 [-0.017, +0.011]   questions 495
+   Published accuracy on the same benchmark (PingPong paper, Table 5; larger instruct models, no baseline reported):
+    Qwen2.5-3B-Instruct    id-en 0.059   jv-id-en 0.190   su-id-en 0.871   ha-en 0.439   ar-dz-fr 0.222
+    Qwen2.5-7B-Instruct    id-en 0.046   jv-id-en 0.246   su-id-en 0.909   ha-en 0.328   ar-dz-fr 0.404
+    Gemma2-9B-Instruct     id-en 0.119   jv-id-en 0.436   su-id-en 0.913   ha-en 0.828   ar-dz-fr 0.525
+    Gemma3-4B-Instruct     id-en 0.234   jv-id-en 0.368   su-id-en 0.895   ha-en 0.712   ar-dz-fr 0.364
+
+NOT AVAILABLE YET (skipped): nothing

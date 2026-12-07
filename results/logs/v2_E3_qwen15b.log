@@ -1,0 +1,320 @@
+
+===== attempt 1 2026-11-21T06:16:18Z runner 64587a4f0349-20261120T174031Z =====
+Input Notebook:  /content/v2_E3_qwen15b.injected.ipynb
+Output Notebook: /content/drive/MyDrive/cs-mech/queue/executed/v2_E3_qwen15b.ipynb
+Working directory: /content
+Executing notebook with kernel: python3
+Executing Cell 1---------------------------------------
+Ending Cell 1------------------------------------------
+Executing Cell 2---------------------------------------
+Ending Cell 2------------------------------------------
+Executing Cell 3---------------------------------------
+runner overrides: {'TAGS': ['qwen15b'], 'OUT_TAG': 'v2', 'E1_TAG': 'v1', 'HEADLESS': True}
+
+Ending Cell 3------------------------------------------
+Executing Cell 4---------------------------------------
+Ending Cell 4------------------------------------------
+Executing Cell 5---------------------------------------
+Ending Cell 5------------------------------------------
+Executing Cell 6---------------------------------------
+Ending Cell 6------------------------------------------
+Executing Cell 7---------------------------------------
+Ending Cell 7------------------------------------------
+Executing Cell 8---------------------------------------
+Ending Cell 8------------------------------------------
+Executing Cell 9---------------------------------------
+Ending Cell 9------------------------------------------
+Executing Cell 10--------------------------------------
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]
+CHECK precision: TF32 is on; surprisal of the probe words 10.7704 bits against 10.7708 in plain float32
+CHECK intervention plumbing [PASS]: surprisal 10.770 vs model 10.769; hook that changes nothing 10.770; hook that flips 10.673 (must differ)
+
+[   171.6s] miami f0 targets 577 cs, 1071 mono 167s
+
+[   330.3s] miami f1 targets 593 cs, 1086 mono 326s
+
+[   561.2s] siarad f0 targets 1148 cs, 957 mono 557s
+
+[   851.0s] siarad f1 targets 1950 cs, 711 mono 846s
+
+[   986.7s] patagonia f0 targets 161 cs, 1097 mono 982s
+
+[  1137.5s] patagonia f1 targets 324 cs, 1039 mono 1133s
+
+[  1384.6s] lince f0 targets 578 cs, 560 mono 1380s
+
+[  1643.8s] lince f1 targets 567 cs, 571 mono 1639s
+
+E3 intervention report for qwen15b (Qwen/Qwen2.5-1.5B, base), analysis owner: luan
+stub=False  layers=[3, 7, 11, 14, 17, 21, 25, 28] of 28  n_cs=4000  n_mono=1200  seed=0  directions from E1 tag v1  gpu=NVIDIA A100-SXM4-40GB  dtype=torch.float32  tf32=True  code=e3-v5
+Metric: change in surprisal (bits) of the switched-into word when the context's coordinate along the language
+direction is moved at one layer. Baseline in the same row: the same move written along a direction fitted on
+arbitrary labels and made orthogonal to the language direction ("null"), and their difference. Further baselines:
+the same move on monolingual utterances (where a flip should CREATE a cost), and the random-init model (own job).
+Directions were fitted on the other fold's conversations. Intervals are 95% conversation-clustered bootstraps.
+What the first attempt taught: the first null direction overlapped the language direction (cosine about 0.2), so it
+was a weak real intervention; and masks built from unambiguous words missed the token that actually predicts the
+target whenever punctuation or an ambiguous word came in between. The null is now orthogonal and scopes are by position.
+What this does and does not show: a move along one direction that separates the two languages changes how the next
+word is predicted. The direction is a difference of means, so it also carries whatever else differs between the
+languages at that layer (word identity, word length); the sign-changing dose-response and the null are the
+evidence that the effect is about the language coordinate and not about moving the residual far.
+
+=== miami (eng-spa) ===
+targets: 1170 first switches in 54 conversations; 2157 position-matched monolingual words in 55 conversations
+  switch targets by context language -> target language: eng->spa 423, spa->eng 747   monolingual targets: eng 1077, spa 1080
+untouched model: surprisal of the switched-into word 19.21 bits; switch cost against monolingual words of the same language and position 11.87 [11.42, 12.38] bits
+Change in surprisal of the target word, bits (baseline 0 = no effect; negative = the word got easier).
+  SWITCH, context flipped, all tokens before the target (prediction: negative):
+      L3  ( 11%)  real -7.89 [-8.39, -7.38]   null -0.06 [-0.11, -0.03]   real minus null -7.83 [-8.36, -7.30]
+      L7  ( 25%)  real -7.97 [-8.46, -7.48]   null -0.14 [-0.17, -0.10]   real minus null -7.83 [-8.31, -7.36]
+      L11 ( 39%)  real -8.08 [-8.53, -7.59]   null -0.13 [-0.17, -0.10]   real minus null -7.95 [-8.40, -7.46]
+      L14 ( 50%)  real -8.02 [-8.47, -7.54]   null -0.11 [-0.14, -0.07]   real minus null -7.92 [-8.35, -7.44]
+      L17 ( 61%)  real -7.94 [-8.37, -7.48]   null -0.05 [-0.10, -0.02]   real minus null -7.89 [-8.31, -7.43]
+      L21 ( 75%)  real -7.74 [-8.15, -7.31]   null +0.06 [+0.01, +0.11]   real minus null -7.80 [-8.20, -7.35]
+      L25 ( 89%)  real -7.43 [-7.87, -6.92]   null -0.28 [-0.42, -0.12]   real minus null -7.15 [-7.61, -6.67]
+      L28 (100%)  real -6.45 [-6.82, -6.07]   null +0.40 [+0.14, +0.66]   real minus null -6.85 [-7.19, -6.46]
+  SWITCH, context flipped, only the EARLIER tokens (attention path; exactly 0 at the last layer):
+      L3  ( 11%)  real -5.45 [-5.90, -5.04]   null -0.04 [-0.07, -0.01]   real minus null -5.41 [-5.85, -5.00]
+      L7  ( 25%)  real -5.04 [-5.45, -4.66]   null -0.10 [-0.13, -0.07]   real minus null -4.94 [-5.35, -4.56]
+      L11 ( 39%)  real -4.84 [-5.19, -4.50]   null -0.10 [-0.12, -0.07]   real minus null -4.75 [-5.08, -4.42]
+      L14 ( 50%)  real -4.69 [-5.04, -4.34]   null -0.07 [-0.09, -0.05]   real minus null -4.62 [-4.96, -4.27]
+      L17 ( 61%)  real -3.71 [-4.01, -3.39]   null -0.04 [-0.07, -0.01]   real minus null -3.67 [-3.99, -3.36]
+      L21 ( 75%)  real -2.45 [-2.70, -2.21]   null -0.00 [-0.03, +0.02]   real minus null -2.45 [-2.69, -2.21]
+      L25 ( 89%)  real -0.29 [-0.34, -0.25]   null -0.04 [-0.05, -0.02]   real minus null -0.26 [-0.30, -0.21]
+      L28 (100%)  real +0.00 [+0.00, +0.00]   null +0.00 [+0.00, +0.00]   real minus null +0.00 [+0.00, +0.00]
+  SWITCH, context flipped, only the token right before the target (direct path):
+      L3  ( 11%)  real -2.35 [-2.56, -2.12]
+      L7  ( 25%)  real -3.18 [-3.44, -2.91]
+      L11 ( 39%)  real -3.97 [-4.24, -3.66]
+      L14 ( 50%)  real -4.11 [-4.41, -3.78]
+      L17 ( 61%)  real -5.29 [-5.63, -4.93]
+      L21 ( 75%)  real -6.65 [-7.01, -6.23]
+      L25 ( 89%)  real -7.39 [-7.83, -6.87]
+      L28 (100%)  real -6.45 [-6.82, -6.07]
+  NO SWITCH (monolingual, reweighted to the switch contexts' language mix), context flipped, all tokens (prediction: positive):
+      L3  ( 11%)  real +7.74 [+7.49, +7.97]   null +0.09 [+0.07, +0.11]   real minus null +7.62 [+7.37, +7.84]
+      L7  ( 25%)  real +7.68 [+7.37, +7.97]   null +0.07 [+0.05, +0.10]   real minus null +7.64 [+7.36, +7.90]
+      L11 ( 39%)  real +8.23 [+7.98, +8.47]   null +0.07 [+0.05, +0.10]   real minus null +8.04 [+7.79, +8.28]
+      L14 ( 50%)  real +8.24 [+7.98, +8.49]   null +0.07 [+0.04, +0.09]   real minus null +8.01 [+7.75, +8.28]
+      L17 ( 61%)  real +8.21 [+7.95, +8.44]   null +0.09 [+0.06, +0.13]   real minus null +7.90 [+7.63, +8.18]
+      L21 ( 75%)  real +7.88 [+7.60, +8.13]   null +0.15 [+0.11, +0.18]   real minus null +7.43 [+7.12, +7.73]
+      L25 ( 89%)  real +7.90 [+7.64, +8.13]   null +0.92 [+0.82, +1.02]   real minus null +6.82 [+6.55, +7.06]
+      L28 (100%)  real +6.18 [+5.96, +6.37]   null +2.19 [+2.06, +2.33]   real minus null +3.87 [+3.64, +4.11]
+  NO SWITCH, context flipped, only the earlier tokens:
+      L3  ( 11%)  real +1.21 [+1.09, +1.33]   null +0.03 [+0.02, +0.05]   real minus null +1.15 [+1.02, +1.26]
+      L7  ( 25%)  real +0.76 [+0.68, +0.86]   null +0.02 [+0.00, +0.03]   real minus null +0.77 [+0.68, +0.86]
+      L11 ( 39%)  real +0.64 [+0.56, +0.71]   null +0.01 [-0.00, +0.03]   real minus null +0.60 [+0.53, +0.67]
+      L14 ( 50%)  real +0.60 [+0.52, +0.67]   null +0.01 [+0.00, +0.02]   real minus null +0.57 [+0.50, +0.63]
+      L17 ( 61%)  real +0.21 [+0.17, +0.25]   null +0.02 [+0.01, +0.03]   real minus null +0.20 [+0.16, +0.24]
+      L21 ( 75%)  real +0.08 [+0.06, +0.10]   null +0.01 [+0.00, +0.02]   real minus null +0.07 [+0.05, +0.09]
+      L25 ( 89%)  real +0.01 [+0.00, +0.01]   null +0.02 [+0.01, +0.03]   real minus null -0.01 [-0.02, -0.00]
+      L28 (100%)  real +0.00 [+0.00, +0.00]   null +0.00 [+0.00, +0.00]   real minus null +0.00 [+0.00, +0.00]
+DOSE-RESPONSE at the layer with the largest attention-path reduction, chosen on the OTHER fold (fold -> layer: {0: 3, 1: 3}).
+  m = the multiplier on the context's language coordinate: 2 pushes it further into its own language, 0.5 moves it half
+  way to the midpoint, 0 sets it to the midpoint, -1 flips it. A language variable predicts a monotone, sign-changing row.
+    SWITCH, all tokens             m=2: +0.20 [+0.18, +0.23]   m=0.5: -0.29 [-0.32, -0.27]   m=0: -2.14 [-2.32, -1.97]   m=-1: -7.89 [-8.39, -7.38]
+      same doses, null direction   m=2: -0.01 [-0.03, +0.01]   m=0.5: -0.00 [-0.01, +0.01]   m=0: -0.01 [-0.03, +0.01]   m=-1: -0.06 [-0.11, -0.03]
+    SWITCH, earlier tokens only    m=2: +0.13 [+0.11, +0.16]   m=0.5: -0.18 [-0.20, -0.16]   m=0: -0.94 [-1.02, -0.87]   m=-1: -5.45 [-5.90, -5.04]
+    NO SWITCH, all tokens          m=2: +0.01 [-0.02, +0.04]   m=0.5: +0.09 [+0.06, +0.12]   m=0: +0.77 [+0.67, +0.88]   m=-1: +7.74 [+7.49, +7.97]
+      same doses, null direction   m=2: -0.01 [-0.02, +0.00]   m=0.5: +0.01 [+0.01, +0.02]   m=0: +0.03 [+0.02, +0.04]   m=-1: +0.09 [+0.07, +0.11]
+    NO SWITCH, earlier tokens only m=2: -0.01 [-0.03, +0.01]   m=0.5: +0.04 [+0.02, +0.05]   m=0: +0.10 [+0.06, +0.14]   m=-1: +1.21 [+1.09, +1.33]
+  share of the switch cost removed by flipping the earlier tokens at the held-out layer: 0.46 [0.42, 0.50] (a ratio of two effects, not a mediation estimate)
+    switched into eng: -4.28 [-4.59, -3.96] bits (n=747)
+    switched into spa: -7.52 [-7.99, -7.03] bits (n=423)
+
+=== siarad (cym-eng) ===
+targets: 3098 first switches in 68 conversations; 1668 position-matched monolingual words in 68 conversations
+  switch targets by context language -> target language: cym->eng 2992, eng->cym 106   monolingual targets: cym 1109, eng 559
+  layers where E1's language-direction gate failed (shown, but the direction is not trustworthy there): [25]
+untouched model: surprisal of the switched-into word 22.22 bits; switch cost against monolingual words of the same language and position 15.42 [14.80, 16.08] bits
+Change in surprisal of the target word, bits (baseline 0 = no effect; negative = the word got easier).
+  SWITCH, context flipped, all tokens before the target (prediction: negative):
+      L3  ( 11%)  real -4.38 [-4.63, -4.16]   null -0.30 [-0.45, -0.17]   real minus null -4.08 [-4.31, -3.83]
+      L7  ( 25%)  real -4.61 [-4.85, -4.37]   null -0.10 [-0.20, +0.00]   real minus null -4.51 [-4.77, -4.27]
+      L11 ( 39%)  real -5.11 [-5.35, -4.88]   null -0.81 [-0.95, -0.68]   real minus null -4.30 [-4.56, -4.04]
+      L14 ( 50%)  real -5.23 [-5.46, -5.01]   null -0.51 [-0.59, -0.41]   real minus null -4.72 [-4.96, -4.48]
+      L17 ( 61%)  real -5.25 [-5.47, -5.03]   null -0.77 [-0.88, -0.66]   real minus null -4.48 [-4.72, -4.23]
+      L21 ( 75%)  real -4.98 [-5.20, -4.74]   null -1.10 [-1.36, -0.85]   real minus null -3.88 [-4.20, -3.56]
+      L25 ( 89%)  real -3.13 [-3.41, -2.84]   null +1.16 [+0.88, +1.46]   real minus null -4.29 [-4.74, -3.86]   (direction gate failed)
+      L28 (100%)  real -3.53 [-3.81, -3.23]   null +2.65 [+2.09, +3.17]   real minus null -6.17 [-6.87, -5.51]
+  SWITCH, context flipped, only the EARLIER tokens (attention path; exactly 0 at the last layer):
+      L3  ( 11%)  real -3.16 [-3.35, -2.99]   null -0.43 [-0.50, -0.37]   real minus null -2.73 [-2.90, -2.57]
+      L7  ( 25%)  real -2.55 [-2.71, -2.39]   null -0.16 [-0.20, -0.10]   real minus null -2.39 [-2.55, -2.23]
+      L11 ( 39%)  real -2.81 [-2.98, -2.67]   null -0.45 [-0.49, -0.41]   real minus null -2.37 [-2.50, -2.23]
+      L14 ( 50%)  real -2.87 [-3.04, -2.72]   null -0.30 [-0.33, -0.26]   real minus null -2.58 [-2.73, -2.43]
+      L17 ( 61%)  real -2.60 [-2.75, -2.45]   null -0.46 [-0.50, -0.41]   real minus null -2.14 [-2.26, -2.01]
+      L21 ( 75%)  real -1.55 [-1.65, -1.46]   null -0.39 [-0.44, -0.35]   real minus null -1.16 [-1.24, -1.09]
+      L25 ( 89%)  real -0.06 [-0.07, -0.05]   null -0.08 [-0.13, -0.04]   real minus null +0.02 [-0.02, +0.07]   (direction gate failed)
+      L28 (100%)  real +0.00 [+0.00, +0.00]   null +0.00 [+0.00, +0.00]   real minus null +0.00 [+0.00, +0.00]
+  SWITCH, context flipped, only the token right before the target (direct path):
+      L3  ( 11%)  real -1.30 [-1.44, -1.17]
+      L7  ( 25%)  real -2.44 [-2.58, -2.29]
+      L11 ( 39%)  real -3.05 [-3.20, -2.90]
+      L14 ( 50%)  real -3.26 [-3.41, -3.12]
+      L17 ( 61%)  real -3.86 [-4.03, -3.69]
+      L21 ( 75%)  real -4.24 [-4.46, -4.04]
+      L25 ( 89%)  real -3.17 [-3.45, -2.88]   (direction gate failed)
+      L28 (100%)  real -3.53 [-3.81, -3.23]
+  NO SWITCH (monolingual, reweighted to the switch contexts' language mix), context flipped, all tokens (prediction: positive):
+      L3  ( 11%)  real +5.62 [+5.32, +5.95]   null +1.33 [+1.16, +1.51]   real minus null +3.73 [+3.43, +4.11]
+      L7  ( 25%)  real +4.46 [+4.21, +4.75]   null +0.51 [+0.42, +0.61]   real minus null +3.68 [+3.48, +3.95]
+      L11 ( 39%)  real +4.94 [+4.70, +5.22]   null +0.50 [+0.41, +0.59]   real minus null +4.11 [+3.90, +4.37]
+      L14 ( 50%)  real +5.38 [+5.14, +5.67]   null +0.37 [+0.28, +0.46]   real minus null +4.58 [+4.35, +4.88]
+      L17 ( 61%)  real +5.43 [+5.19, +5.72]   null +0.41 [+0.32, +0.52]   real minus null +4.54 [+4.30, +4.86]
+      L21 ( 75%)  real +5.32 [+5.04, +5.60]   null +0.44 [+0.34, +0.53]   real minus null +4.36 [+4.12, +4.66]
+      L25 ( 89%)  real +5.27 [+4.94, +5.64]   null +1.43 [+1.26, +1.59]   real minus null +3.54 [+3.32, +3.82]   (direction gate failed)
+      L28 (100%)  real +5.13 [+4.90, +5.37]   null +2.91 [+2.57, +3.33]   real minus null +1.40 [+0.87, +1.91]
+  NO SWITCH, context flipped, only the earlier tokens:
+      L3  ( 11%)  real +2.72 [+2.49, +2.97]   null +0.53 [+0.37, +0.69]   real minus null +1.62 [+1.31, +1.98]
+      L7  ( 25%)  real +1.05 [+0.89, +1.24]   null +0.14 [+0.08, +0.19]   real minus null +0.72 [+0.57, +0.90]
+      L11 ( 39%)  real +1.19 [+1.03, +1.38]   null +0.21 [+0.16, +0.26]   real minus null +0.73 [+0.58, +0.91]
+      L14 ( 50%)  real +1.38 [+1.22, +1.57]   null +0.20 [+0.15, +0.26]   real minus null +0.84 [+0.66, +1.04]
+      L17 ( 61%)  real +1.21 [+1.06, +1.38]   null +0.18 [+0.13, +0.24]   real minus null +0.73 [+0.57, +0.90]
+      L21 ( 75%)  real +0.66 [+0.54, +0.79]   null +0.17 [+0.12, +0.23]   real minus null +0.34 [+0.26, +0.44]
+      L25 ( 89%)  real -0.02 [-0.03, -0.00]   null +0.16 [+0.12, +0.21]   real minus null -0.13 [-0.17, -0.10]   (direction gate failed)
+      L28 (100%)  real +0.00 [+0.00, +0.00]   null +0.00 [+0.00, +0.00]   real minus null +0.00 [+0.00, +0.00]
+DOSE-RESPONSE at the layer with the largest attention-path reduction, chosen on the OTHER fold (fold -> layer: {0: 3, 1: 3}).
+  m = the multiplier on the context's language coordinate: 2 pushes it further into its own language, 0.5 moves it half
+  way to the midpoint, 0 sets it to the midpoint, -1 flips it. A language variable predicts a monotone, sign-changing row.
+    SWITCH, all tokens             m=2: +0.66 [+0.61, +0.71]   m=0.5: -0.72 [-0.77, -0.67]   m=0: -2.38 [-2.55, -2.23]   m=-1: -4.38 [-4.63, -4.16]
+      same doses, null direction   m=2: -0.05 [-0.10, -0.01]   m=0.5: -0.02 [-0.04, +0.00]   m=0: -0.04 [-0.10, +0.01]   m=-1: -0.30 [-0.45, -0.17]
+    SWITCH, earlier tokens only    m=2: +0.39 [+0.36, +0.42]   m=0.5: -0.54 [-0.58, -0.49]   m=0: -1.77 [-1.89, -1.65]   m=-1: -3.16 [-3.35, -2.99]
+    NO SWITCH, all tokens          m=2: -0.74 [-0.86, -0.61]   m=0.5: +1.13 [+1.00, +1.26]   m=0: +3.35 [+3.13, +3.57]   m=-1: +5.62 [+5.32, +5.95]
+      same doses, null direction   m=2: +0.22 [+0.16, +0.29]   m=0.5: +0.05 [+0.02, +0.08]   m=0: +0.25 [+0.18, +0.32]   m=-1: +1.33 [+1.16, +1.51]
+    NO SWITCH, earlier tokens only m=2: -0.43 [-0.50, -0.36]   m=0.5: +0.47 [+0.38, +0.55]   m=0: +1.39 [+1.22, +1.56]   m=-1: +2.72 [+2.49, +2.97]
+  share of the switch cost removed by flipping the earlier tokens at the held-out layer: 0.21 [0.20, 0.22] (a ratio of two effects, not a mediation estimate)
+    switched into cym: -2.09 [-2.79, -1.20] bits (n=106)
+    switched into eng: -3.20 [-3.39, -3.02] bits (n=2992)
+
+=== patagonia (cym-spa) ===
+targets: 485 first switches in 43 conversations; 2136 position-matched monolingual words in 43 conversations
+  switch targets by context language -> target language: cym->spa 411, spa->cym 74   monolingual targets: cym 1093, spa 1043
+  layers where E1's language-direction gate failed (shown, but the direction is not trustworthy there): [25]
+untouched model: surprisal of the switched-into word 27.18 bits; switch cost against monolingual words of the same language and position 17.97 [16.57, 19.61] bits
+Change in surprisal of the target word, bits (baseline 0 = no effect; negative = the word got easier).
+  SWITCH, context flipped, all tokens before the target (prediction: negative):
+      L3  ( 11%)  real -7.98 [-8.84, -7.10]   null -0.98 [-1.33, -0.66]   real minus null -7.00 [-7.88, -6.22]
+      L7  ( 25%)  real -8.36 [-9.32, -7.41]   null -1.05 [-1.37, -0.80]   real minus null -7.31 [-8.20, -6.42]
+      L11 ( 39%)  real -8.89 [-9.83, -7.93]   null -0.92 [-1.16, -0.67]   real minus null -7.97 [-8.84, -7.11]
+      L14 ( 50%)  real -9.00 [-9.93, -8.06]   null -0.90 [-1.12, -0.65]   real minus null -8.10 [-8.91, -7.29]
+      L17 ( 61%)  real -8.60 [-9.48, -7.71]   null -1.08 [-1.29, -0.86]   real minus null -7.52 [-8.35, -6.76]
+      L21 ( 75%)  real -7.79 [-8.60, -7.02]   null -1.78 [-2.02, -1.51]   real minus null -6.01 [-6.66, -5.41]
+      L25 ( 89%)  real -3.41 [-3.81, -2.94]   null +0.81 [+0.52, +1.06]   real minus null -4.21 [-4.76, -3.63]   (direction gate failed)
+      L28 (100%)  real -3.01 [-3.32, -2.60]   null +2.10 [+1.75, +2.43]   real minus null -5.11 [-5.58, -4.57]
+  SWITCH, context flipped, only the EARLIER tokens (attention path; exactly 0 at the last layer):
+      L3  ( 11%)  real -5.84 [-6.51, -5.07]   null -0.75 [-1.04, -0.47]   real minus null -5.08 [-5.73, -4.47]
+      L7  ( 25%)  real -4.85 [-5.49, -4.23]   null -0.78 [-0.94, -0.63]   real minus null -4.07 [-4.73, -3.48]
+      L11 ( 39%)  real -5.30 [-5.95, -4.53]   null -0.47 [-0.62, -0.33]   real minus null -4.83 [-5.51, -4.11]
+      L14 ( 50%)  real -5.47 [-6.10, -4.76]   null -0.46 [-0.60, -0.31]   real minus null -5.01 [-5.65, -4.33]
+      L17 ( 61%)  real -4.59 [-5.14, -3.94]   null -0.52 [-0.64, -0.40]   real minus null -4.07 [-4.60, -3.50]
+      L21 ( 75%)  real -3.22 [-3.58, -2.71]   null -0.82 [-0.94, -0.68]   real minus null -2.40 [-2.71, -1.98]
+      L25 ( 89%)  real -0.23 [-0.27, -0.18]   null +0.24 [+0.09, +0.38]   real minus null -0.47 [-0.62, -0.29]   (direction gate failed)
+      L28 (100%)  real +0.00 [+0.00, +0.00]   null +0.00 [+0.00, +0.00]   real minus null +0.00 [+0.00, +0.00]
+  SWITCH, context flipped, only the token right before the target (direct path):
+      L3  ( 11%)  real -1.57 [-1.90, -1.25]
+      L7  ( 25%)  real -2.56 [-2.90, -2.19]
+      L11 ( 39%)  real -2.89 [-3.30, -2.51]
+      L14 ( 50%)  real -2.88 [-3.27, -2.53]
+      L17 ( 61%)  real -3.50 [-3.88, -3.12]
+      L21 ( 75%)  real -3.90 [-4.33, -3.42]
+      L25 ( 89%)  real -3.28 [-3.67, -2.82]   (direction gate failed)
+      L28 (100%)  real -3.01 [-3.32, -2.60]
+  NO SWITCH (monolingual, reweighted to the switch contexts' language mix), context flipped, all tokens (prediction: positive):
+      L3  ( 11%)  real +5.18 [+4.85, +5.53]   null +0.73 [+0.39, +1.03]   real minus null +4.08 [+3.77, +4.49]
+      L7  ( 25%)  real +5.25 [+4.91, +5.59]   null +0.61 [+0.48, +0.74]   real minus null +4.46 [+4.23, +4.74]
+      L11 ( 39%)  real +5.95 [+5.60, +6.31]   null +0.61 [+0.53, +0.68]   real minus null +5.03 [+4.80, +5.35]
+      L14 ( 50%)  real +6.39 [+6.03, +6.75]   null +0.68 [+0.60, +0.77]   real minus null +5.33 [+5.07, +5.67]
+      L17 ( 61%)  real +5.82 [+5.52, +6.13]   null +0.67 [+0.59, +0.75]   real minus null +4.79 [+4.56, +5.09]
+      L21 ( 75%)  real +5.35 [+5.08, +5.60]   null +0.67 [+0.59, +0.74]   real minus null +4.41 [+4.23, +4.65]
+      L25 ( 89%)  real +4.65 [+4.40, +4.95]   null +1.86 [+1.70, +2.02]   real minus null +3.21 [+2.84, +3.48]   (direction gate failed)
+      L28 (100%)  real +4.49 [+4.26, +4.78]   null +3.66 [+3.47, +3.84]   real minus null +1.30 [+0.83, +1.68]
+  NO SWITCH, context flipped, only the earlier tokens:
+      L3  ( 11%)  real +2.43 [+2.18, +2.66]   null +0.19 [+0.01, +0.35]   real minus null +1.75 [+1.49, +2.08]
+      L7  ( 25%)  real +1.43 [+1.28, +1.58]   null +0.18 [+0.11, +0.24]   real minus null +1.30 [+1.18, +1.40]
+      L11 ( 39%)  real +1.72 [+1.52, +1.89]   null +0.18 [+0.13, +0.22]   real minus null +1.46 [+1.34, +1.58]
+      L14 ( 50%)  real +2.02 [+1.81, +2.20]   null +0.25 [+0.20, +0.29]   real minus null +1.53 [+1.39, +1.71]
+      L17 ( 61%)  real +1.46 [+1.27, +1.64]   null +0.20 [+0.15, +0.24]   real minus null +0.92 [+0.75, +1.13]
+      L21 ( 75%)  real +0.70 [+0.59, +0.82]   null +0.16 [+0.12, +0.19]   real minus null +0.35 [+0.26, +0.47]
+      L25 ( 89%)  real -0.01 [-0.02, +0.00]   null +0.19 [+0.14, +0.23]   real minus null -0.13 [-0.17, -0.09]   (direction gate failed)
+      L28 (100%)  real +0.00 [+0.00, +0.00]   null +0.00 [+0.00, +0.00]   real minus null +0.00 [+0.00, +0.00]
+DOSE-RESPONSE at the layer with the largest attention-path reduction, chosen on the OTHER fold (fold -> layer: {0: 3, 1: 3}).
+  m = the multiplier on the context's language coordinate: 2 pushes it further into its own language, 0.5 moves it half
+  way to the midpoint, 0 sets it to the midpoint, -1 flips it. A language variable predicts a monotone, sign-changing row.
+    SWITCH, all tokens             m=2: +0.83 [+0.63, +0.97]   m=0.5: -1.04 [-1.21, -0.87]   m=0: -3.46 [-3.95, -3.01]   m=-1: -7.98 [-8.84, -7.10]
+      same doses, null direction   m=2: -0.20 [-0.42, +0.00]   m=0.5: -0.14 [-0.22, -0.06]   m=0: -0.36 [-0.51, -0.21]   m=-1: -0.98 [-1.33, -0.66]
+    SWITCH, earlier tokens only    m=2: +0.56 [+0.42, +0.67]   m=0.5: -0.72 [-0.81, -0.63]   m=0: -2.38 [-2.73, -2.02]   m=-1: -5.84 [-6.51, -5.07]
+    NO SWITCH, all tokens          m=2: -0.58 [-0.69, -0.46]   m=0.5: +0.68 [+0.58, +0.80]   m=0: +2.33 [+2.09, +2.55]   m=-1: +5.18 [+4.85, +5.53]
+      same doses, null direction   m=2: +0.37 [+0.22, +0.52]   m=0.5: +0.01 [-0.06, +0.08]   m=0: +0.15 [-0.00, +0.28]   m=-1: +0.73 [+0.39, +1.03]
+    NO SWITCH, earlier tokens only m=2: -0.29 [-0.37, -0.21]   m=0.5: +0.28 [+0.22, +0.34]   m=0: +0.92 [+0.78, +1.05]   m=-1: +2.43 [+2.18, +2.66]
+  share of the switch cost removed by flipping the earlier tokens at the held-out layer: 0.32 [0.30, 0.35] (a ratio of two effects, not a mediation estimate)
+    switched into cym: -4.33 [-6.17, -2.01] bits (n=74)
+    switched into spa: -6.11 [-6.91, -5.40] bits (n=411)
+
+=== lince (eng-hin) ===
+targets: 1145 first switches in 1145 conversations; 1131 position-matched monolingual words in 1131 conversations
+  switch targets by context language -> target language: eng->hin 586, hin->eng 559   monolingual targets: eng 1007, hin 124
+untouched model: surprisal of the switched-into word 17.55 bits; switch cost against monolingual words of the same language and position 7.24 [6.59, 7.92] bits
+Change in surprisal of the target word, bits (baseline 0 = no effect; negative = the word got easier).
+  SWITCH, context flipped, all tokens before the target (prediction: negative):
+      L3  ( 11%)  real -2.23 [-2.45, -2.00]   null +0.12 [+0.06, +0.18]   real minus null -2.35 [-2.57, -2.11]
+      L7  ( 25%)  real -2.68 [-2.90, -2.44]   null +0.02 [-0.05, +0.08]   real minus null -2.70 [-2.91, -2.48]
+      L11 ( 39%)  real -2.88 [-3.09, -2.67]   null -0.04 [-0.10, +0.01]   real minus null -2.84 [-3.06, -2.62]
+      L14 ( 50%)  real -2.72 [-2.92, -2.50]   null -0.08 [-0.13, -0.04]   real minus null -2.64 [-2.84, -2.43]
+      L17 ( 61%)  real -2.58 [-2.78, -2.37]   null -0.05 [-0.09, -0.00]   real minus null -2.53 [-2.75, -2.31]
+      L21 ( 75%)  real -2.54 [-2.73, -2.35]   null -0.15 [-0.19, -0.10]   real minus null -2.40 [-2.58, -2.22]
+      L25 ( 89%)  real -2.16 [-2.31, -1.99]   null +0.18 [+0.09, +0.26]   real minus null -2.34 [-2.50, -2.14]
+      L28 (100%)  real -1.77 [-1.93, -1.58]   null +1.13 [+1.00, +1.25]   real minus null -2.90 [-3.10, -2.66]
+  SWITCH, context flipped, only the EARLIER tokens (attention path; exactly 0 at the last layer):
+      L3  ( 11%)  real -1.71 [-1.88, -1.53]   null +0.04 [-0.01, +0.08]   real minus null -1.75 [-1.92, -1.56]
+      L7  ( 25%)  real -1.82 [-1.98, -1.67]   null -0.03 [-0.08, +0.01]   real minus null -1.79 [-1.94, -1.62]
+      L11 ( 39%)  real -1.83 [-1.97, -1.69]   null -0.04 [-0.08, -0.01]   real minus null -1.78 [-1.94, -1.63]
+      L14 ( 50%)  real -1.70 [-1.83, -1.58]   null -0.08 [-0.11, -0.05]   real minus null -1.62 [-1.75, -1.50]
+      L17 ( 61%)  real -1.51 [-1.63, -1.39]   null -0.04 [-0.06, -0.01]   real minus null -1.47 [-1.59, -1.35]
+      L21 ( 75%)  real -1.05 [-1.13, -0.97]   null -0.09 [-0.11, -0.06]   real minus null -0.96 [-1.05, -0.89]
+      L25 ( 89%)  real -0.17 [-0.19, -0.15]   null -0.07 [-0.11, -0.04]   real minus null -0.09 [-0.13, -0.06]
+      L28 (100%)  real +0.00 [+0.00, +0.00]   null +0.00 [+0.00, +0.00]   real minus null +0.00 [+0.00, +0.00]
+  SWITCH, context flipped, only the token right before the target (direct path):
+      L3  ( 11%)  real -0.59 [-0.69, -0.49]
+      L7  ( 25%)  real -1.08 [-1.20, -0.98]
+      L11 ( 39%)  real -1.43 [-1.54, -1.31]
+      L14 ( 50%)  real -1.39 [-1.50, -1.27]
+      L17 ( 61%)  real -1.51 [-1.64, -1.38]
+      L21 ( 75%)  real -1.94 [-2.09, -1.79]
+      L25 ( 89%)  real -2.11 [-2.26, -1.96]
+      L28 (100%)  real -1.77 [-1.93, -1.58]
+  NO SWITCH (monolingual, reweighted to the switch contexts' language mix), context flipped, all tokens (prediction: positive):
+      L3  ( 11%)  real +1.99 [+1.65, +2.31]   null +0.15 [+0.05, +0.24]   real minus null +1.67 [+1.51, +1.85]
+      L7  ( 25%)  real +2.12 [+1.84, +2.37]   null +0.22 [+0.13, +0.30]   real minus null +2.05 [+1.90, +2.19]
+      L11 ( 39%)  real +2.94 [+2.64, +3.20]   null +0.10 [+0.03, +0.17]   real minus null +2.39 [+2.22, +2.56]
+      L14 ( 50%)  real +3.16 [+2.81, +3.42]   null +0.08 [+0.01, +0.14]   real minus null +2.37 [+2.21, +2.54]
+      L17 ( 61%)  real +3.24 [+2.89, +3.52]   null +0.05 [-0.02, +0.12]   real minus null +2.33 [+2.16, +2.49]
+      L21 ( 75%)  real +3.18 [+2.82, +3.50]   null +0.12 [+0.03, +0.21]   real minus null +2.16 [+2.01, +2.30]
+      L25 ( 89%)  real +2.94 [+2.50, +3.35]   null +0.59 [+0.46, +0.73]   real minus null +1.51 [+1.36, +1.66]
+      L28 (100%)  real +3.45 [+3.07, +3.79]   null +2.26 [+2.07, +2.50]   real minus null -0.03 [-0.26, +0.19]
+  NO SWITCH, context flipped, only the earlier tokens:
+      L3  ( 11%)  real +0.55 [+0.35, +0.75]   null +0.06 [-0.01, +0.12]   real minus null +0.28 [+0.20, +0.37]
+      L7  ( 25%)  real +0.30 [+0.18, +0.39]   null +0.11 [+0.06, +0.17]   real minus null +0.20 [+0.14, +0.27]
+      L11 ( 39%)  real +0.35 [+0.24, +0.47]   null +0.08 [+0.04, +0.12]   real minus null +0.15 [+0.10, +0.22]
+      L14 ( 50%)  real +0.34 [+0.23, +0.45]   null +0.05 [+0.02, +0.08]   real minus null +0.13 [+0.08, +0.18]
+      L17 ( 61%)  real +0.27 [+0.18, +0.37]   null +0.02 [-0.01, +0.05]   real minus null +0.11 [+0.08, +0.15]
+      L21 ( 75%)  real +0.12 [+0.06, +0.18]   null +0.02 [-0.01, +0.05]   real minus null +0.02 [-0.00, +0.05]
+      L25 ( 89%)  real -0.01 [-0.02, +0.01]   null +0.01 [-0.02, +0.04]   real minus null -0.01 [-0.04, +0.01]
+      L28 (100%)  real +0.00 [+0.00, +0.00]   null +0.00 [+0.00, +0.00]   real minus null +0.00 [+0.00, +0.00]
+DOSE-RESPONSE at the layer with the largest attention-path reduction, chosen on the OTHER fold (fold -> layer: {0: 11, 1: 7}).
+  m = the multiplier on the context's language coordinate: 2 pushes it further into its own language, 0.5 moves it half
+  way to the midpoint, 0 sets it to the midpoint, -1 flips it. A language variable predicts a monotone, sign-changing row.
+    SWITCH, all tokens             m=2: +0.53 [+0.49, +0.58]   m=0.5: -0.41 [-0.45, -0.38]   m=0: -1.21 [-1.31, -1.12]   m=-1: -2.78 [-2.99, -2.53]
+      same doses, null direction   m=2: +0.06 [+0.04, +0.09]   m=0.5: -0.03 [-0.04, -0.01]   m=0: -0.04 [-0.07, -0.02]   m=-1: -0.05 [-0.11, +0.00]
+    SWITCH, earlier tokens only    m=2: +0.32 [+0.29, +0.35]   m=0.5: -0.24 [-0.26, -0.22]   m=0: -0.66 [-0.71, -0.60]   m=-1: -1.82 [-1.97, -1.66]
+    NO SWITCH, all tokens          m=2: -0.02 [-0.09, +0.05]   m=0.5: +0.09 [+0.04, +0.14]   m=0: +0.34 [+0.21, +0.44]   m=-1: +2.60 [+2.24, +2.87]
+      same doses, null direction   m=2: +0.03 [-0.01, +0.07]   m=0.5: +0.01 [-0.01, +0.03]   m=0: +0.04 [-0.00, +0.08]   m=-1: +0.15 [+0.07, +0.24]
+    NO SWITCH, earlier tokens only m=2: -0.02 [-0.05, +0.01]   m=0.5: +0.03 [+0.01, +0.05]   m=0: +0.09 [+0.02, +0.14]   m=-1: +0.36 [+0.23, +0.48]
+  share of the switch cost removed by flipping the earlier tokens at the held-out layer: 0.25 [0.22, 0.28] (a ratio of two effects, not a mediation estimate)
+    switched into eng: -0.78 [-0.92, -0.67] bits (n=559)
+    switched into hin: -2.82 [-3.06, -2.56] bits (n=586)
+
+total seconds: 1658
+RUNNER_STATUS: done 
+
+Ending Cell 10-----------------------------------------

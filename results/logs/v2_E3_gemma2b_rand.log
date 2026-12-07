@@ -1,0 +1,318 @@
+
+===== attempt 1 2026-11-21T05:36:03Z runner 64587a4f0349-20261120T174031Z =====
+Input Notebook:  /content/v2_E3_gemma2b_rand.injected.ipynb
+Output Notebook: /content/drive/MyDrive/cs-mech/queue/executed/v2_E3_gemma2b_rand.ipynb
+Working directory: /content
+Executing notebook with kernel: python3
+Executing Cell 1---------------------------------------
+Ending Cell 1------------------------------------------
+Executing Cell 2---------------------------------------
+Ending Cell 2------------------------------------------
+Executing Cell 3---------------------------------------
+runner overrides: {'TAGS': ['gemma2b_rand'], 'OUT_TAG': 'v2', 'E1_TAG': 'v1', 'HEADLESS': True}
+
+Ending Cell 3------------------------------------------
+Executing Cell 4---------------------------------------
+Ending Cell 4------------------------------------------
+Executing Cell 5---------------------------------------
+Ending Cell 5------------------------------------------
+Executing Cell 6---------------------------------------
+Ending Cell 6------------------------------------------
+Executing Cell 7---------------------------------------
+Ending Cell 7------------------------------------------
+Executing Cell 8---------------------------------------
+Ending Cell 8------------------------------------------
+Executing Cell 9---------------------------------------
+Ending Cell 9------------------------------------------
+Executing Cell 10--------------------------------------
+CHECK precision: TF32 is on; surprisal of the probe words 33.5553 bits against 33.5553 in plain float32
+CHECK intervention plumbing [PASS]: surprisal 33.555 vs model 33.555; hook that changes nothing 33.555; hook that flips 33.478 (must differ)
+
+[   228.8s] miami f0 targets 565 cs, 1110 mono 224s
+
+[   467.0s] miami f1 targets 586 cs, 1079 mono 462s
+
+[   800.9s] siarad f0 targets 1145 cs, 964 mono 796s
+
+[  1215.5s] siarad f1 targets 1945 cs, 695 mono 1211s
+
+[  1403.8s] patagonia f0 targets 160 cs, 1087 mono 1399s
+
+[  1629.7s] patagonia f1 targets 318 cs, 1061 mono 1625s
+
+[  1997.0s] lince f0 targets 563 cs, 570 mono 1992s
+
+[  2379.6s] lince f1 targets 554 cs, 573 mono 2375s
+
+E3 intervention report for gemma2b_rand (google/gemma-2-2b, random_init), analysis owner: vijay
+stub=False  layers=[3, 6, 10, 13, 16, 20, 23, 26] of 26  n_cs=4000  n_mono=1200  seed=0  directions from E1 tag v1  gpu=NVIDIA A100-SXM4-40GB  dtype=torch.float32  tf32=True  code=e3-v5
+Metric: change in surprisal (bits) of the switched-into word when the context's coordinate along the language
+direction is moved at one layer. Baseline in the same row: the same move written along a direction fitted on
+arbitrary labels and made orthogonal to the language direction ("null"), and their difference. Further baselines:
+the same move on monolingual utterances (where a flip should CREATE a cost), and the random-init model (own job).
+Directions were fitted on the other fold's conversations. Intervals are 95% conversation-clustered bootstraps.
+What the first attempt taught: the first null direction overlapped the language direction (cosine about 0.2), so it
+was a weak real intervention; and masks built from unambiguous words missed the token that actually predicts the
+target whenever punctuation or an ambiguous word came in between. The null is now orthogonal and scopes are by position.
+What this does and does not show: a move along one direction that separates the two languages changes how the next
+word is predicted. The direction is a difference of means, so it also carries whatever else differs between the
+languages at that layer (word identity, word length); the sign-changing dose-response and the null are the
+evidence that the effect is about the language coordinate and not about moving the residual far.
+
+=== miami (eng-spa) ===
+targets: 1151 first switches in 54 conversations; 2189 position-matched monolingual words in 55 conversations
+  switch targets by context language -> target language: eng->spa 423, spa->eng 728   monolingual targets: eng 1096, spa 1093
+  layers where E1's language-direction gate failed (shown, but the direction is not trustworthy there): [3, 6, 10, 13, 16, 20, 23, 26]
+untouched model: surprisal of the switched-into word 21.94 bits; switch cost against monolingual words of the same language and position 1.83 [1.08, 2.64] bits
+Change in surprisal of the target word, bits (baseline 0 = no effect; negative = the word got easier).
+  SWITCH, context flipped, all tokens before the target (prediction: negative):
+      L3  ( 12%)  real -0.07 [-0.09, -0.04]   null -0.01 [-0.03, +0.02]   real minus null -0.06 [-0.09, -0.03]   (direction gate failed)
+      L6  ( 23%)  real -0.07 [-0.09, -0.05]   null -0.01 [-0.04, +0.02]   real minus null -0.06 [-0.09, -0.03]   (direction gate failed)
+      L10 ( 38%)  real -0.07 [-0.09, -0.05]   null -0.02 [-0.04, +0.00]   real minus null -0.05 [-0.08, -0.03]   (direction gate failed)
+      L13 ( 50%)  real -0.07 [-0.09, -0.05]   null -0.02 [-0.04, +0.01]   real minus null -0.05 [-0.08, -0.02]   (direction gate failed)
+      L16 ( 62%)  real -0.07 [-0.09, -0.05]   null -0.01 [-0.04, +0.01]   real minus null -0.06 [-0.08, -0.03]   (direction gate failed)
+      L20 ( 77%)  real -0.07 [-0.09, -0.05]   null -0.01 [-0.03, +0.01]   real minus null -0.06 [-0.08, -0.03]   (direction gate failed)
+      L23 ( 88%)  real -0.07 [-0.09, -0.05]   null -0.01 [-0.03, +0.01]   real minus null -0.06 [-0.09, -0.04]   (direction gate failed)
+      L26 (100%)  real -0.07 [-0.09, -0.05]   null -0.01 [-0.03, +0.01]   real minus null -0.06 [-0.08, -0.03]   (direction gate failed)
+  SWITCH, context flipped, only the EARLIER tokens (attention path; exactly 0 at the last layer):
+      L3  ( 12%)  real +0.00 [-0.01, +0.01]   null -0.00 [-0.02, +0.01]   real minus null +0.00 [-0.02, +0.03]   (direction gate failed)
+      L6  ( 23%)  real -0.01 [-0.02, +0.00]   null -0.00 [-0.01, +0.01]   real minus null -0.01 [-0.02, +0.00]   (direction gate failed)
+      L10 ( 38%)  real -0.01 [-0.02, -0.00]   null -0.01 [-0.02, -0.00]   real minus null -0.00 [-0.01, +0.01]   (direction gate failed)
+      L13 ( 50%)  real -0.01 [-0.02, -0.00]   null -0.00 [-0.01, +0.01]   real minus null -0.01 [-0.02, -0.00]   (direction gate failed)
+      L16 ( 62%)  real -0.01 [-0.01, +0.00]   null -0.00 [-0.01, +0.01]   real minus null -0.01 [-0.02, +0.00]   (direction gate failed)
+      L20 ( 77%)  real -0.00 [-0.01, +0.00]   null -0.00 [-0.01, +0.00]   real minus null +0.00 [-0.00, +0.01]   (direction gate failed)
+      L23 ( 88%)  real +0.00 [-0.00, +0.00]   null -0.00 [-0.00, +0.00]   real minus null +0.00 [-0.00, +0.01]   (direction gate failed)
+      L26 (100%)  real +0.00 [+0.00, +0.00]   null +0.00 [+0.00, +0.00]   real minus null +0.00 [+0.00, +0.00]   (direction gate failed)
+  SWITCH, context flipped, only the token right before the target (direct path):
+      L3  ( 12%)  real -0.06 [-0.08, -0.04]   (direction gate failed)
+      L6  ( 23%)  real -0.05 [-0.07, -0.04]   (direction gate failed)
+      L10 ( 38%)  real -0.06 [-0.08, -0.04]   (direction gate failed)
+      L13 ( 50%)  real -0.06 [-0.07, -0.04]   (direction gate failed)
+      L16 ( 62%)  real -0.06 [-0.08, -0.04]   (direction gate failed)
+      L20 ( 77%)  real -0.07 [-0.09, -0.05]   (direction gate failed)
+      L23 ( 88%)  real -0.07 [-0.09, -0.05]   (direction gate failed)
+      L26 (100%)  real -0.07 [-0.09, -0.05]   (direction gate failed)
+  NO SWITCH (monolingual, reweighted to the switch contexts' language mix), context flipped, all tokens (prediction: positive):
+      L3  ( 12%)  real +0.06 [+0.04, +0.08]   null +0.01 [+0.00, +0.03]   real minus null +0.05 [+0.03, +0.07]   (direction gate failed)
+      L6  ( 23%)  real +0.06 [+0.04, +0.07]   null +0.01 [-0.00, +0.02]   real minus null +0.05 [+0.03, +0.08]   (direction gate failed)
+      L10 ( 38%)  real +0.06 [+0.05, +0.08]   null +0.01 [+0.00, +0.03]   real minus null +0.06 [+0.04, +0.07]   (direction gate failed)
+      L13 ( 50%)  real +0.06 [+0.05, +0.08]   null +0.01 [-0.01, +0.02]   real minus null +0.07 [+0.05, +0.08]   (direction gate failed)
+      L16 ( 62%)  real +0.06 [+0.05, +0.07]   null +0.00 [-0.01, +0.01]   real minus null +0.07 [+0.05, +0.09]   (direction gate failed)
+      L20 ( 77%)  real +0.06 [+0.05, +0.08]   null +0.00 [-0.01, +0.02]   real minus null +0.07 [+0.05, +0.09]   (direction gate failed)
+      L23 ( 88%)  real +0.06 [+0.05, +0.08]   null +0.00 [-0.01, +0.01]   real minus null +0.07 [+0.05, +0.09]   (direction gate failed)
+      L26 (100%)  real +0.06 [+0.05, +0.08]   null -0.00 [-0.02, +0.01]   real minus null +0.07 [+0.06, +0.09]   (direction gate failed)
+  NO SWITCH, context flipped, only the earlier tokens:
+      L3  ( 12%)  real -0.01 [-0.02, -0.00]   null +0.00 [-0.00, +0.01]   real minus null -0.01 [-0.03, -0.00]   (direction gate failed)
+      L6  ( 23%)  real -0.00 [-0.01, +0.00]   null +0.00 [-0.01, +0.01]   real minus null +0.00 [-0.01, +0.01]   (direction gate failed)
+      L10 ( 38%)  real -0.00 [-0.00, +0.00]   null +0.00 [-0.00, +0.01]   real minus null -0.00 [-0.01, +0.00]   (direction gate failed)
+      L13 ( 50%)  real +0.00 [-0.00, +0.00]   null +0.00 [-0.00, +0.01]   real minus null -0.00 [-0.01, +0.00]   (direction gate failed)
+      L16 ( 62%)  real -0.00 [-0.00, +0.00]   null +0.00 [-0.00, +0.00]   real minus null -0.00 [-0.01, +0.00]   (direction gate failed)
+      L20 ( 77%)  real -0.00 [-0.00, +0.00]   null +0.00 [+0.00, +0.00]   real minus null -0.00 [-0.01, +0.00]   (direction gate failed)
+      L23 ( 88%)  real -0.00 [-0.00, +0.00]   null +0.00 [+0.00, +0.00]   real minus null -0.00 [-0.01, -0.00]   (direction gate failed)
+      L26 (100%)  real +0.00 [+0.00, +0.00]   null +0.00 [+0.00, +0.00]   real minus null +0.00 [+0.00, +0.00]   (direction gate failed)
+DOSE-RESPONSE at the layer with the largest attention-path reduction, chosen on the OTHER fold (fold -> layer: {0: 6, 1: 13}).
+  m = the multiplier on the context's language coordinate: 2 pushes it further into its own language, 0.5 moves it half
+  way to the midpoint, 0 sets it to the midpoint, -1 flips it. A language variable predicts a monotone, sign-changing row.
+    SWITCH, all tokens             m=2: +0.03 [+0.02, +0.04]   m=0.5: -0.01 [-0.02, -0.01]   m=0: -0.03 [-0.04, -0.02]   m=-1: -0.06 [-0.08, -0.04]
+      same doses, null direction   m=2: +0.01 [-0.00, +0.02]   m=0.5: -0.00 [-0.01, +0.00]   m=0: -0.01 [-0.02, +0.00]   m=-1: -0.02 [-0.04, +0.01]
+    SWITCH, earlier tokens only    m=2: +0.00 [-0.00, +0.01]   m=0.5: -0.00 [-0.00, +0.00]   m=0: -0.00 [-0.01, +0.00]   m=-1: -0.01 [-0.02, -0.00]
+    NO SWITCH, all tokens          m=2: -0.03 [-0.04, -0.02]   m=0.5: +0.02 [+0.01, +0.02]   m=0: +0.03 [+0.02, +0.04]   m=-1: +0.06 [+0.05, +0.08]
+      same doses, null direction   m=2: -0.00 [-0.01, +0.00]   m=0.5: +0.00 [-0.00, +0.00]   m=0: +0.00 [-0.00, +0.01]   m=-1: +0.01 [-0.00, +0.02]
+    NO SWITCH, earlier tokens only m=2: +0.00 [-0.00, +0.00]   m=0.5: -0.00 [-0.00, +0.00]   m=0: -0.00 [-0.00, +0.00]   m=-1: -0.00 [-0.01, +0.00]
+  share of the switch cost removed by flipping the earlier tokens at the held-out layer: 0.00 [-0.00, 0.01] (a ratio of two effects, not a mediation estimate)
+    switched into eng: -0.01 [-0.03, 0.00] bits (n=728)
+    switched into spa: 0.00 [-0.01, 0.01] bits (n=423)
+
+=== siarad (cym-eng) ===
+targets: 3090 first switches in 68 conversations; 1659 position-matched monolingual words in 68 conversations
+  switch targets by context language -> target language: cym->eng 2986, eng->cym 104   monolingual targets: cym 1094, eng 565
+  layers where E1's language-direction gate failed (shown, but the direction is not trustworthy there): [13, 16, 20, 23, 26]
+untouched model: surprisal of the switched-into word 23.49 bits; switch cost against monolingual words of the same language and position 3.53 [2.48, 4.52] bits
+Change in surprisal of the target word, bits (baseline 0 = no effect; negative = the word got easier).
+  SWITCH, context flipped, all tokens before the target (prediction: negative):
+      L3  ( 12%)  real -0.02 [-0.03, -0.00]   null -0.03 [-0.05, -0.01]   real minus null +0.01 [-0.01, +0.04]
+      L6  ( 23%)  real -0.03 [-0.04, -0.02]   null -0.01 [-0.02, +0.01]   real minus null -0.02 [-0.04, +0.00]
+      L10 ( 38%)  real -0.02 [-0.04, -0.01]   null -0.02 [-0.03, +0.00]   real minus null -0.01 [-0.03, +0.01]
+      L13 ( 50%)  real -0.03 [-0.04, -0.02]   null -0.02 [-0.03, -0.00]   real minus null -0.01 [-0.03, +0.02]   (direction gate failed)
+      L16 ( 62%)  real -0.03 [-0.04, -0.02]   null -0.01 [-0.02, +0.00]   real minus null -0.02 [-0.04, +0.00]   (direction gate failed)
+      L20 ( 77%)  real -0.03 [-0.04, -0.01]   null -0.00 [-0.02, +0.01]   real minus null -0.02 [-0.04, +0.00]   (direction gate failed)
+      L23 ( 88%)  real -0.02 [-0.03, -0.00]   null +0.00 [-0.01, +0.02]   real minus null -0.02 [-0.05, +0.00]   (direction gate failed)
+      L26 (100%)  real -0.01 [-0.03, +0.00]   null +0.01 [-0.01, +0.03]   real minus null -0.02 [-0.05, +0.00]   (direction gate failed)
+  SWITCH, context flipped, only the EARLIER tokens (attention path; exactly 0 at the last layer):
+      L3  ( 12%)  real +0.00 [-0.01, +0.01]   null -0.01 [-0.02, +0.00]   real minus null +0.01 [-0.00, +0.03]
+      L6  ( 23%)  real -0.01 [-0.01, -0.00]   null -0.00 [-0.01, +0.00]   real minus null -0.01 [-0.01, +0.00]
+      L10 ( 38%)  real -0.00 [-0.01, +0.00]   null -0.00 [-0.01, +0.01]   real minus null -0.00 [-0.01, +0.00]
+      L13 ( 50%)  real -0.01 [-0.01, -0.00]   null -0.01 [-0.01, -0.00]   real minus null +0.00 [-0.00, +0.01]   (direction gate failed)
+      L16 ( 62%)  real -0.01 [-0.02, -0.01]   null -0.01 [-0.01, -0.00]   real minus null -0.01 [-0.01, -0.00]   (direction gate failed)
+      L20 ( 77%)  real -0.01 [-0.02, -0.01]   null -0.00 [-0.01, -0.00]   real minus null -0.01 [-0.01, -0.00]   (direction gate failed)
+      L23 ( 88%)  real -0.00 [-0.01, -0.00]   null -0.00 [-0.00, -0.00]   real minus null -0.00 [-0.01, +0.00]   (direction gate failed)
+      L26 (100%)  real +0.00 [+0.00, +0.00]   null +0.00 [+0.00, +0.00]   real minus null +0.00 [+0.00, +0.00]   (direction gate failed)
+  SWITCH, context flipped, only the token right before the target (direct path):
+      L3  ( 12%)  real -0.02 [-0.04, -0.01]
+      L6  ( 23%)  real -0.02 [-0.03, -0.01]
+      L10 ( 38%)  real -0.02 [-0.03, -0.01]
+      L13 ( 50%)  real -0.02 [-0.03, -0.01]   (direction gate failed)
+      L16 ( 62%)  real -0.01 [-0.03, -0.00]   (direction gate failed)
+      L20 ( 77%)  real -0.01 [-0.03, -0.00]   (direction gate failed)
+      L23 ( 88%)  real -0.01 [-0.03, +0.00]   (direction gate failed)
+      L26 (100%)  real -0.01 [-0.03, +0.00]   (direction gate failed)
+  NO SWITCH (monolingual, reweighted to the switch contexts' language mix), context flipped, all tokens (prediction: positive):
+      L3  ( 12%)  real +0.15 [+0.11, +0.19]   null +0.01 [-0.02, +0.04]   real minus null +0.12 [+0.09, +0.16]
+      L6  ( 23%)  real +0.14 [+0.11, +0.18]   null +0.01 [-0.02, +0.04]   real minus null +0.11 [+0.07, +0.15]
+      L10 ( 38%)  real +0.15 [+0.11, +0.18]   null +0.02 [-0.00, +0.05]   real minus null +0.11 [+0.08, +0.15]
+      L13 ( 50%)  real +0.14 [+0.11, +0.17]   null +0.01 [-0.01, +0.04]   real minus null +0.12 [+0.09, +0.16]   (direction gate failed)
+      L16 ( 62%)  real +0.15 [+0.11, +0.17]   null +0.03 [+0.00, +0.05]   real minus null +0.11 [+0.08, +0.15]   (direction gate failed)
+      L20 ( 77%)  real +0.15 [+0.12, +0.18]   null +0.03 [+0.00, +0.05]   real minus null +0.12 [+0.09, +0.15]   (direction gate failed)
+      L23 ( 88%)  real +0.14 [+0.12, +0.17]   null +0.03 [+0.01, +0.05]   real minus null +0.11 [+0.08, +0.14]   (direction gate failed)
+      L26 (100%)  real +0.13 [+0.11, +0.16]   null +0.03 [+0.00, +0.05]   real minus null +0.11 [+0.08, +0.14]   (direction gate failed)
+  NO SWITCH, context flipped, only the earlier tokens:
+      L3  ( 12%)  real -0.00 [-0.02, +0.01]   null -0.01 [-0.02, +0.00]   real minus null +0.01 [-0.01, +0.02]
+      L6  ( 23%)  real -0.01 [-0.02, +0.00]   null -0.01 [-0.02, +0.00]   real minus null -0.00 [-0.01, +0.01]
+      L10 ( 38%)  real -0.01 [-0.01, +0.00]   null -0.00 [-0.01, +0.00]   real minus null -0.00 [-0.01, +0.01]
+      L13 ( 50%)  real -0.01 [-0.01, +0.00]   null -0.00 [-0.01, +0.01]   real minus null -0.00 [-0.01, +0.01]   (direction gate failed)
+      L16 ( 62%)  real -0.01 [-0.02, -0.01]   null +0.00 [-0.00, +0.01]   real minus null -0.01 [-0.01, -0.00]   (direction gate failed)
+      L20 ( 77%)  real -0.00 [-0.01, -0.00]   null -0.00 [-0.00, +0.00]   real minus null -0.00 [-0.01, +0.00]   (direction gate failed)
+      L23 ( 88%)  real +0.00 [-0.00, +0.00]   null -0.00 [-0.00, +0.00]   real minus null -0.00 [-0.00, +0.00]   (direction gate failed)
+      L26 (100%)  real +0.00 [+0.00, +0.00]   null +0.00 [+0.00, +0.00]   real minus null +0.00 [+0.00, +0.00]   (direction gate failed)
+DOSE-RESPONSE at the layer with the largest attention-path reduction, chosen on the OTHER fold (fold -> layer: {0: 6, 1: 6}).
+  m = the multiplier on the context's language coordinate: 2 pushes it further into its own language, 0.5 moves it half
+  way to the midpoint, 0 sets it to the midpoint, -1 flips it. A language variable predicts a monotone, sign-changing row.
+    SWITCH, all tokens             m=2: +0.02 [+0.01, +0.03]   m=0.5: -0.01 [-0.01, -0.01]   m=0: -0.02 [-0.02, -0.01]   m=-1: -0.03 [-0.04, -0.02]
+      same doses, null direction   m=2: +0.00 [-0.00, +0.01]   m=0.5: -0.00 [-0.01, +0.00]   m=0: -0.00 [-0.01, +0.00]   m=-1: -0.01 [-0.02, +0.01]
+    SWITCH, earlier tokens only    m=2: +0.00 [+0.00, +0.01]   m=0.5: -0.00 [-0.00, -0.00]   m=0: -0.00 [-0.01, -0.00]   m=-1: -0.01 [-0.01, -0.00]
+    NO SWITCH, all tokens          m=2: -0.07 [-0.09, -0.05]   m=0.5: +0.04 [+0.03, +0.04]   m=0: +0.07 [+0.05, +0.09]   m=-1: +0.14 [+0.11, +0.18]
+      same doses, null direction   m=2: -0.00 [-0.02, +0.01]   m=0.5: +0.00 [-0.00, +0.01]   m=0: +0.01 [-0.01, +0.02]   m=-1: +0.01 [-0.02, +0.04]
+    NO SWITCH, earlier tokens only m=2: +0.01 [+0.00, +0.01]   m=0.5: -0.00 [-0.00, +0.00]   m=0: -0.00 [-0.01, +0.00]   m=-1: -0.01 [-0.02, +0.00]
+  share of the switch cost removed by flipping the earlier tokens at the held-out layer: 0.00 [0.00, 0.00] (a ratio of two effects, not a mediation estimate)
+    switched into cym: -0.00 [-0.02, 0.02] bits (n=104)
+    switched into eng: -0.01 [-0.02, -0.00] bits (n=2986)
+
+=== patagonia (cym-spa) ===
+targets: 478 first switches in 43 conversations; 2148 position-matched monolingual words in 43 conversations
+  switch targets by context language -> target language: cym->spa 406, spa->cym 72   monolingual targets: cym 1087, spa 1061
+  layers where E1's language-direction gate failed (shown, but the direction is not trustworthy there): [3, 6, 10, 13, 16, 20, 23, 26]
+untouched model: surprisal of the switched-into word 28.33 bits; switch cost against monolingual words of the same language and position 5.86 [4.21, 8.27] bits
+Change in surprisal of the target word, bits (baseline 0 = no effect; negative = the word got easier).
+  SWITCH, context flipped, all tokens before the target (prediction: negative):
+      L3  ( 12%)  real -0.04 [-0.09, +0.01]   null -0.01 [-0.05, +0.02]   real minus null -0.03 [-0.09, +0.04]   (direction gate failed)
+      L6  ( 23%)  real -0.01 [-0.05, +0.03]   null -0.04 [-0.08, +0.00]   real minus null +0.02 [-0.03, +0.09]   (direction gate failed)
+      L10 ( 38%)  real -0.03 [-0.07, +0.00]   null -0.03 [-0.08, +0.00]   real minus null +0.00 [-0.05, +0.06]   (direction gate failed)
+      L13 ( 50%)  real -0.03 [-0.07, +0.00]   null -0.01 [-0.05, +0.02]   real minus null -0.02 [-0.07, +0.04]   (direction gate failed)
+      L16 ( 62%)  real -0.03 [-0.07, -0.01]   null -0.01 [-0.05, +0.02]   real minus null -0.02 [-0.07, +0.02]   (direction gate failed)
+      L20 ( 77%)  real -0.04 [-0.07, -0.01]   null -0.00 [-0.04, +0.03]   real minus null -0.03 [-0.08, +0.01]   (direction gate failed)
+      L23 ( 88%)  real -0.04 [-0.07, -0.01]   null +0.01 [-0.03, +0.03]   real minus null -0.04 [-0.09, -0.01]   (direction gate failed)
+      L26 (100%)  real -0.03 [-0.06, -0.01]   null +0.02 [-0.01, +0.04]   real minus null -0.05 [-0.09, -0.01]   (direction gate failed)
+  SWITCH, context flipped, only the EARLIER tokens (attention path; exactly 0 at the last layer):
+      L3  ( 12%)  real -0.01 [-0.04, +0.02]   null +0.01 [-0.02, +0.03]   real minus null -0.02 [-0.06, +0.02]   (direction gate failed)
+      L6  ( 23%)  real +0.02 [-0.00, +0.03]   null -0.02 [-0.04, +0.00]   real minus null +0.03 [+0.01, +0.06]   (direction gate failed)
+      L10 ( 38%)  real +0.01 [-0.01, +0.03]   null -0.01 [-0.02, +0.01]   real minus null +0.02 [-0.01, +0.04]   (direction gate failed)
+      L13 ( 50%)  real +0.00 [-0.02, +0.02]   null -0.01 [-0.02, +0.00]   real minus null +0.01 [-0.01, +0.03]   (direction gate failed)
+      L16 ( 62%)  real -0.00 [-0.02, +0.01]   null -0.01 [-0.02, +0.00]   real minus null +0.00 [-0.01, +0.02]   (direction gate failed)
+      L20 ( 77%)  real -0.00 [-0.02, +0.01]   null -0.01 [-0.02, +0.00]   real minus null +0.00 [-0.01, +0.01]   (direction gate failed)
+      L23 ( 88%)  real -0.01 [-0.02, -0.00]   null -0.00 [-0.01, +0.00]   real minus null -0.00 [-0.01, +0.00]   (direction gate failed)
+      L26 (100%)  real +0.00 [+0.00, +0.00]   null +0.00 [+0.00, +0.00]   real minus null +0.00 [+0.00, +0.00]   (direction gate failed)
+  SWITCH, context flipped, only the token right before the target (direct path):
+      L3  ( 12%)  real -0.03 [-0.06, +0.01]   (direction gate failed)
+      L6  ( 23%)  real -0.03 [-0.07, +0.00]   (direction gate failed)
+      L10 ( 38%)  real -0.04 [-0.07, -0.01]   (direction gate failed)
+      L13 ( 50%)  real -0.03 [-0.06, -0.01]   (direction gate failed)
+      L16 ( 62%)  real -0.03 [-0.06, -0.00]   (direction gate failed)
+      L20 ( 77%)  real -0.03 [-0.06, -0.01]   (direction gate failed)
+      L23 ( 88%)  real -0.03 [-0.06, -0.01]   (direction gate failed)
+      L26 (100%)  real -0.03 [-0.06, -0.01]   (direction gate failed)
+  NO SWITCH (monolingual, reweighted to the switch contexts' language mix), context flipped, all tokens (prediction: positive):
+      L3  ( 12%)  real +0.10 [+0.07, +0.13]   null -0.07 [-0.10, -0.03]   real minus null +0.15 [+0.11, +0.18]   (direction gate failed)
+      L6  ( 23%)  real +0.12 [+0.09, +0.15]   null -0.05 [-0.08, -0.03]   real minus null +0.14 [+0.10, +0.17]   (direction gate failed)
+      L10 ( 38%)  real +0.10 [+0.08, +0.13]   null -0.05 [-0.08, -0.03]   real minus null +0.14 [+0.11, +0.17]   (direction gate failed)
+      L13 ( 50%)  real +0.11 [+0.08, +0.13]   null -0.07 [-0.09, -0.04]   real minus null +0.14 [+0.11, +0.18]   (direction gate failed)
+      L16 ( 62%)  real +0.10 [+0.08, +0.13]   null -0.07 [-0.10, -0.04]   real minus null +0.14 [+0.11, +0.17]   (direction gate failed)
+      L20 ( 77%)  real +0.09 [+0.07, +0.11]   null -0.07 [-0.10, -0.05]   real minus null +0.14 [+0.11, +0.17]   (direction gate failed)
+      L23 ( 88%)  real +0.10 [+0.08, +0.12]   null -0.08 [-0.11, -0.06]   real minus null +0.15 [+0.12, +0.18]   (direction gate failed)
+      L26 (100%)  real +0.10 [+0.08, +0.12]   null -0.08 [-0.11, -0.06]   real minus null +0.15 [+0.12, +0.18]   (direction gate failed)
+  NO SWITCH, context flipped, only the earlier tokens:
+      L3  ( 12%)  real -0.01 [-0.02, +0.01]   null -0.02 [-0.03, -0.01]   real minus null +0.00 [-0.01, +0.02]   (direction gate failed)
+      L6  ( 23%)  real -0.01 [-0.03, -0.00]   null +0.00 [-0.01, +0.01]   real minus null -0.01 [-0.03, -0.00]   (direction gate failed)
+      L10 ( 38%)  real -0.01 [-0.01, +0.00]   null -0.00 [-0.01, +0.00]   real minus null -0.01 [-0.01, +0.00]   (direction gate failed)
+      L13 ( 50%)  real -0.00 [-0.01, +0.00]   null -0.01 [-0.01, -0.00]   real minus null +0.00 [-0.01, +0.01]   (direction gate failed)
+      L16 ( 62%)  real -0.01 [-0.01, -0.00]   null -0.01 [-0.01, -0.00]   real minus null +0.00 [-0.00, +0.01]   (direction gate failed)
+      L20 ( 77%)  real -0.00 [-0.01, -0.00]   null -0.01 [-0.01, -0.00]   real minus null +0.00 [-0.00, +0.01]   (direction gate failed)
+      L23 ( 88%)  real -0.00 [-0.00, +0.00]   null -0.01 [-0.01, -0.00]   real minus null +0.00 [-0.00, +0.01]   (direction gate failed)
+      L26 (100%)  real +0.00 [+0.00, +0.00]   null +0.00 [+0.00, +0.00]   real minus null +0.00 [+0.00, +0.00]   (direction gate failed)
+DOSE-RESPONSE at the layer with the largest attention-path reduction, chosen on the OTHER fold (fold -> layer: {0: 3, 1: 16}).
+  m = the multiplier on the context's language coordinate: 2 pushes it further into its own language, 0.5 moves it half
+  way to the midpoint, 0 sets it to the midpoint, -1 flips it. A language variable predicts a monotone, sign-changing row.
+    SWITCH, all tokens             m=2: +0.01 [-0.01, +0.03]   m=0.5: -0.01 [-0.02, +0.00]   m=0: -0.01 [-0.04, +0.00]   m=-1: -0.02 [-0.06, +0.01]
+      same doses, null direction   m=2: -0.00 [-0.02, +0.02]   m=0.5: +0.00 [-0.01, +0.01]   m=0: +0.00 [-0.02, +0.02]   m=-1: -0.00 [-0.05, +0.03]
+    SWITCH, earlier tokens only    m=2: -0.00 [-0.01, +0.01]   m=0.5: -0.00 [-0.01, +0.00]   m=0: -0.00 [-0.01, +0.01]   m=-1: +0.00 [-0.02, +0.02]
+    NO SWITCH, all tokens          m=2: -0.05 [-0.06, -0.04]   m=0.5: +0.03 [+0.02, +0.03]   m=0: +0.05 [+0.04, +0.07]   m=-1: +0.10 [+0.07, +0.13]
+      same doses, null direction   m=2: +0.04 [+0.02, +0.05]   m=0.5: -0.02 [-0.02, -0.01]   m=0: -0.03 [-0.05, -0.02]   m=-1: -0.07 [-0.10, -0.04]
+    NO SWITCH, earlier tokens only m=2: +0.00 [-0.00, +0.01]   m=0.5: -0.00 [-0.00, +0.00]   m=0: -0.00 [-0.01, +0.00]   m=-1: -0.00 [-0.02, +0.01]
+  share of the switch cost removed by flipping the earlier tokens at the held-out layer: -0.00 [-0.00, 0.00] (a ratio of two effects, not a mediation estimate)
+    switched into cym: -0.01 [-0.05, 0.03] bits (n=72)
+    switched into spa: 0.00 [-0.02, 0.02] bits (n=406)
+
+=== lince (eng-hin) ===
+targets: 1117 first switches in 1117 conversations; 1143 position-matched monolingual words in 1143 conversations
+  switch targets by context language -> target language: eng->hin 579, hin->eng 538   monolingual targets: eng 1016, hin 127
+  layers where E1's language-direction gate failed (shown, but the direction is not trustworthy there): [3, 6, 10, 13, 16, 20, 23, 26]
+untouched model: surprisal of the switched-into word 24.51 bits; switch cost against monolingual words of the same language and position -1.11 [-2.56, 0.35] bits
+Change in surprisal of the target word, bits (baseline 0 = no effect; negative = the word got easier).
+  SWITCH, context flipped, all tokens before the target (prediction: negative):
+      L3  ( 12%)  real -0.00 [-0.02, +0.01]   null +0.00 [-0.01, +0.02]   real minus null -0.01 [-0.03, +0.01]   (direction gate failed)
+      L6  ( 23%)  real +0.00 [-0.01, +0.01]   null +0.00 [-0.01, +0.02]   real minus null -0.00 [-0.02, +0.01]   (direction gate failed)
+      L10 ( 38%)  real -0.00 [-0.01, +0.01]   null +0.01 [-0.00, +0.02]   real minus null -0.01 [-0.03, +0.00]   (direction gate failed)
+      L13 ( 50%)  real -0.01 [-0.02, +0.00]   null +0.01 [-0.00, +0.02]   real minus null -0.02 [-0.03, -0.00]   (direction gate failed)
+      L16 ( 62%)  real -0.01 [-0.02, +0.00]   null +0.01 [-0.00, +0.02]   real minus null -0.02 [-0.03, -0.01]   (direction gate failed)
+      L20 ( 77%)  real -0.01 [-0.03, -0.00]   null +0.00 [-0.01, +0.02]   real minus null -0.02 [-0.03, -0.00]   (direction gate failed)
+      L23 ( 88%)  real -0.02 [-0.03, -0.00]   null +0.00 [-0.01, +0.01]   real minus null -0.02 [-0.03, -0.00]   (direction gate failed)
+      L26 (100%)  real -0.01 [-0.02, -0.00]   null -0.00 [-0.01, +0.01]   real minus null -0.01 [-0.02, +0.00]   (direction gate failed)
+  SWITCH, context flipped, only the EARLIER tokens (attention path; exactly 0 at the last layer):
+      L3  ( 12%)  real -0.00 [-0.01, +0.01]   null -0.00 [-0.01, +0.01]   real minus null -0.00 [-0.01, +0.01]   (direction gate failed)
+      L6  ( 23%)  real -0.00 [-0.01, +0.01]   null +0.00 [-0.01, +0.01]   real minus null -0.00 [-0.01, +0.01]   (direction gate failed)
+      L10 ( 38%)  real +0.00 [-0.01, +0.01]   null +0.00 [-0.00, +0.01]   real minus null -0.00 [-0.01, +0.01]   (direction gate failed)
+      L13 ( 50%)  real -0.00 [-0.01, +0.00]   null +0.00 [-0.00, +0.01]   real minus null -0.00 [-0.01, +0.00]   (direction gate failed)
+      L16 ( 62%)  real -0.00 [-0.01, +0.00]   null +0.00 [-0.00, +0.01]   real minus null -0.00 [-0.01, +0.00]   (direction gate failed)
+      L20 ( 77%)  real +0.00 [-0.00, +0.00]   null +0.00 [-0.00, +0.00]   real minus null -0.00 [-0.00, +0.00]   (direction gate failed)
+      L23 ( 88%)  real +0.00 [-0.00, +0.00]   null -0.00 [-0.00, +0.00]   real minus null +0.00 [-0.00, +0.01]   (direction gate failed)
+      L26 (100%)  real +0.00 [+0.00, +0.00]   null +0.00 [+0.00, +0.00]   real minus null +0.00 [+0.00, +0.00]   (direction gate failed)
+  SWITCH, context flipped, only the token right before the target (direct path):
+      L3  ( 12%)  real -0.00 [-0.01, +0.01]   (direction gate failed)
+      L6  ( 23%)  real +0.00 [-0.01, +0.01]   (direction gate failed)
+      L10 ( 38%)  real -0.00 [-0.01, +0.01]   (direction gate failed)
+      L13 ( 50%)  real -0.00 [-0.02, +0.00]   (direction gate failed)
+      L16 ( 62%)  real -0.01 [-0.02, +0.00]   (direction gate failed)
+      L20 ( 77%)  real -0.02 [-0.03, -0.01]   (direction gate failed)
+      L23 ( 88%)  real -0.02 [-0.03, -0.01]   (direction gate failed)
+      L26 (100%)  real -0.01 [-0.02, -0.00]   (direction gate failed)
+  NO SWITCH (monolingual, reweighted to the switch contexts' language mix), context flipped, all tokens (prediction: positive):
+      L3  ( 12%)  real +0.02 [-0.00, +0.04]   null -0.01 [-0.04, +0.02]   real minus null +0.02 [-0.00, +0.04]   (direction gate failed)
+      L6  ( 23%)  real +0.01 [-0.01, +0.03]   null -0.00 [-0.02, +0.02]   real minus null +0.01 [-0.01, +0.03]   (direction gate failed)
+      L10 ( 38%)  real +0.01 [-0.00, +0.03]   null +0.00 [-0.01, +0.02]   real minus null +0.01 [-0.01, +0.03]   (direction gate failed)
+      L13 ( 50%)  real +0.01 [+0.00, +0.03]   null +0.00 [-0.01, +0.02]   real minus null +0.01 [-0.01, +0.03]   (direction gate failed)
+      L16 ( 62%)  real +0.02 [+0.00, +0.03]   null +0.01 [-0.01, +0.02]   real minus null +0.00 [-0.01, +0.02]   (direction gate failed)
+      L20 ( 77%)  real +0.02 [+0.00, +0.03]   null +0.01 [-0.01, +0.03]   real minus null +0.00 [-0.01, +0.03]   (direction gate failed)
+      L23 ( 88%)  real +0.02 [+0.00, +0.03]   null +0.01 [-0.01, +0.03]   real minus null +0.01 [-0.01, +0.03]   (direction gate failed)
+      L26 (100%)  real +0.02 [+0.01, +0.03]   null +0.00 [-0.02, +0.02]   real minus null +0.01 [-0.01, +0.04]   (direction gate failed)
+  NO SWITCH, context flipped, only the earlier tokens:
+      L3  ( 12%)  real -0.00 [-0.02, +0.01]   null -0.01 [-0.02, +0.01]   real minus null +0.00 [-0.01, +0.01]   (direction gate failed)
+      L6  ( 23%)  real -0.00 [-0.01, +0.01]   null +0.00 [-0.01, +0.01]   real minus null -0.00 [-0.01, +0.01]   (direction gate failed)
+      L10 ( 38%)  real +0.00 [-0.01, +0.01]   null +0.00 [-0.00, +0.01]   real minus null -0.00 [-0.01, +0.01]   (direction gate failed)
+      L13 ( 50%)  real +0.01 [-0.00, +0.02]   null +0.00 [-0.01, +0.01]   real minus null +0.00 [-0.00, +0.01]   (direction gate failed)
+      L16 ( 62%)  real +0.00 [-0.00, +0.01]   null +0.00 [-0.00, +0.01]   real minus null +0.00 [-0.01, +0.01]   (direction gate failed)
+      L20 ( 77%)  real +0.00 [-0.00, +0.01]   null +0.00 [-0.00, +0.01]   real minus null +0.00 [-0.00, +0.01]   (direction gate failed)
+      L23 ( 88%)  real +0.00 [-0.00, +0.00]   null +0.00 [+0.00, +0.01]   real minus null +0.00 [-0.00, +0.00]   (direction gate failed)
+      L26 (100%)  real +0.00 [+0.00, +0.00]   null +0.00 [+0.00, +0.00]   real minus null +0.00 [+0.00, +0.00]   (direction gate failed)
+DOSE-RESPONSE at the layer with the largest attention-path reduction, chosen on the OTHER fold (fold -> layer: {0: 3, 1: 16}).
+  m = the multiplier on the context's language coordinate: 2 pushes it further into its own language, 0.5 moves it half
+  way to the midpoint, 0 sets it to the midpoint, -1 flips it. A language variable predicts a monotone, sign-changing row.
+    SWITCH, all tokens             m=2: +0.00 [-0.00, +0.01]   m=0.5: -0.00 [-0.00, +0.00]   m=0: -0.00 [-0.01, +0.00]   m=-1: -0.01 [-0.02, +0.01]
+      same doses, null direction   m=2: -0.00 [-0.01, +0.00]   m=0.5: +0.00 [-0.00, +0.00]   m=0: +0.00 [-0.00, +0.01]   m=-1: +0.01 [-0.01, +0.02]
+    SWITCH, earlier tokens only    m=2: +0.00 [-0.00, +0.00]   m=0.5: +0.00 [-0.00, +0.00]   m=0: +0.00 [-0.00, +0.00]   m=-1: +0.00 [-0.01, +0.01]
+    NO SWITCH, all tokens          m=2: -0.01 [-0.02, +0.00]   m=0.5: +0.00 [-0.00, +0.01]   m=0: +0.01 [-0.00, +0.02]   m=-1: +0.02 [-0.00, +0.03]
+      same doses, null direction   m=2: -0.00 [-0.01, +0.01]   m=0.5: +0.00 [-0.00, +0.01]   m=0: +0.00 [-0.01, +0.01]   m=-1: +0.00 [-0.02, +0.02]
+    NO SWITCH, earlier tokens only m=2: -0.00 [-0.01, +0.00]   m=0.5: +0.00 [-0.00, +0.00]   m=0: -0.00 [-0.01, +0.01]   m=-1: -0.00 [-0.01, +0.01]
+
+total seconds: 2394
+RUNNER_STATUS: done 
+
+Ending Cell 10-----------------------------------------

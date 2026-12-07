@@ -1,0 +1,93 @@
+
+===== attempt 1 2026-11-23T23:25:24Z runner f14554878397-20261123T190715Z =====
+Input Notebook:  /content/v2_E2_qwen15b_rand.injected.ipynb
+Output Notebook: /content/drive/MyDrive/cs-mech/queue/executed/v2_E2_qwen15b_rand.ipynb
+Working directory: /content
+Executing notebook with kernel: python3
+Executing Cell 1---------------------------------------
+Ending Cell 1------------------------------------------
+Executing Cell 2---------------------------------------
+Ending Cell 2------------------------------------------
+Executing Cell 3---------------------------------------
+runner overrides: {'TAGS': ['qwen15b_rand'], 'OUT_TAG': 'v2', 'HEADLESS': True}
+
+Ending Cell 3------------------------------------------
+Executing Cell 4---------------------------------------
+Ending Cell 4------------------------------------------
+Executing Cell 5---------------------------------------
+Ending Cell 5------------------------------------------
+Executing Cell 6---------------------------------------
+Ending Cell 6------------------------------------------
+Executing Cell 7---------------------------------------
+Ending Cell 7------------------------------------------
+Executing Cell 8---------------------------------------
+Ending Cell 8------------------------------------------
+Executing Cell 9---------------------------------------
+Ending Cell 9------------------------------------------
+Executing Cell 10--------------------------------------
+CHECK precision: TF32 is on; largest change in a last-position logit against plain float32 = 0.00524, same top token: True
+CHECK last-position logits [PASS]: max difference from the model's own logits = 0.0008
+[    10.0s] model Qwen/Qwen2.5-1.5B random_init label token ids {('digits', 'plain'): [[16], [17], [18], [19], [20]], ('digits', 'chat'): [[16], [17], [18], [19], [20]], ('letters', 'plain'): [[362], [425], [356], [422], [468]], ('letters', 'chat'): [[32, 362], [33, 425], [34, 356], [35, 422], [36, 468]]}
+
+E2 behaviour report for qwen15b_rand (Qwen/Qwen2.5-1.5B, random_init), analysis owner: luan
+stub=False  context_k=[0, 8, 32, None]  rotations=[0, 1, 2, 3, 4]  max_tokens=3500  gpu=NVIDIA A100-SXM4-80GB  dtype=torch.float32  tf32=True  code=e2-v6
+Task: five-option multiple choice about a natural code-switched dialogue (PingPong). Metric: accuracy, averaged
+over all rotations of the option order. Intervals are 95% bootstraps resampling dialogues (99 per pair).
+Every row carries its baselines: chance 0.20, and the NO CONTEXT accuracy of the same model and prompt.
+Options are labelled 1-5 (speakers are named A-E, so letter labels collide with the dialogue); the letter-label
+rows show how much that matters. Instruction-tuned variants use their chat template in the main rows and are
+also run on the plain prompt, so the comparison with the base model can be made on identical input.
+The context ladder keeps the LAST K turns, so a question about the start of a dialogue loses its evidence
+first; read the ladder as "how much of the dialogue the model needs", not as a pure length effect.
+What the first attempt taught: letter labels A-E are also the speaker names, so the answer token was the token
+that starts most dialogue lines; and scoring a digit right after "Answer:" put no probability on any label,
+because this tokenizer writes a space first. Labels are now digits, tokenised in place, and the probability
+the model puts on the five labels is printed in every row.
+Comparison target: the accuracies the PingPong paper reports for open models (set beside these in the cross-model table).
+  option cleaning: letter prefixes stripped from 60 questions, a "correct" mark removed from 10 options; 1 questions dropped for duplicate options; 0 questions have a bare digit 1-5 as an option text (digit labels collide there)
+
+=== hi-en ===  questions 492  dialogues 99
+  DATA PATTERN: always picking the LONGEST option scores 0.703; the longest option other than "no correct answer" scores 0.744. Where this is far above 0.2 the answer leaks through option length, and the
+    NO CONTEXT row is the baseline that absorbs it: read every accuracy as its gain over NO CONTEXT.
+  baselines that need no model: chance 0.200; most common gold position 0.222; informed chance 0.250 (a "no correct answer" option is present in 492 questions and correct in 1)
+  NO CONTEXT                     accuracy 0.202 [0.193, 0.211]  (chance 0.200; no context 0.202)
+                                 same outcome under every option order 0.15 | probability on the five labels 0.00 [LOW: the model is not answering in this format] | tokens 216 | turns used 0 | picked "no correct answer" 0.20 | predicted positions {1: 444, 2: 213, 3: 679, 4: 608, 5: 516}
+  last 8 turns                   accuracy 0.197 [0.188, 0.206]  (chance 0.200; no context 0.202)   gain over no context -0.005 [-0.018, 0.006]
+                                 same outcome under every option order 0.13 | probability on the five labels 0.00 [LOW: the model is not answering in this format] | tokens 350 | turns used 8 | picked "no correct answer" 0.20 | predicted positions {1: 810, 2: 265, 3: 588, 4: 427, 5: 370}
+  last 32 turns                  accuracy 0.196 [0.189, 0.202]  (chance 0.200; no context 0.202)   gain over no context -0.006 [-0.018, 0.005]
+                                 same outcome under every option order 0.07 | probability on the five labels 0.00 [LOW: the model is not answering in this format] | tokens 802 | turns used 31 | picked "no correct answer" 0.20 | predicted positions {1: 529, 2: 513, 3: 640, 4: 506, 5: 272}
+  full dialogue                  accuracy 0.197 [0.191, 0.202]  (chance 0.200; no context 0.202)   gain over no context -0.005 [-0.017, 0.006]
+                                 same outcome under every option order 0.04 | probability on the five labels 0.00 [LOW: the model is not answering in this format] | tokens 1187 | turns used 54 | picked "no correct answer" 0.20 | predicted positions {1: 586, 2: 474, 3: 461, 4: 750, 5: 189}
+  WRONG DIALOGUE (full length)   accuracy 0.200 [0.195, 0.204]  (chance 0.200; no context 0.202)   gain over no context -0.002 [-0.013, 0.008]
+                                 same outcome under every option order 0.03 | probability on the five labels 0.00 [LOW: the model is not answering in this format] | tokens 1182 | turns used 53 | picked "no correct answer" 0.20 | predicted positions {1: 653, 2: 445, 3: 373, 4: 860, 5: 129}
+  letter labels, NO CONTEXT      accuracy 0.195 [0.185, 0.204]  (chance 0.200; no context 0.195)
+                                 same outcome under every option order 0.19 | probability on the five labels 0.00 [LOW: the model is not answering in this format] | tokens 215 | turns used 0 | picked "no correct answer" 0.20 | predicted positions {1: 723, 2: 316, 3: 335, 4: 395, 5: 691}
+  letter labels, full dialogue   accuracy 0.200 [0.196, 0.204]  (chance 0.200; no context 0.195)   gain over no context 0.005 [-0.005, 0.016]
+                                 same outcome under every option order 0.05 | probability on the five labels 0.00 [LOW: the model is not answering in this format] | tokens 1186 | turns used 54 | picked "no correct answer" 0.20 | predicted positions {1: 270, 2: 322, 3: 681, 4: 700, 5: 487}
+  full dialogue minus WRONG DIALOGUE (the right evidence against a dialogue of similar length about something else): -0.003 [-0.010, 0.004]
+  option cleaning: letter prefixes stripped from 0 questions, a "correct" mark removed from 0 options; 0 questions dropped for duplicate options; 35 questions have a bare digit 1-5 as an option text (digit labels collide there)
+
+=== id-en ===  questions 494  dialogues 99
+  DATA PATTERN: always picking the LONGEST option scores 0.016; the longest option other than "no correct answer" scores 0.300. Where this is far above 0.2 the answer leaks through option length, and the
+    NO CONTEXT row is the baseline that absorbs it: read every accuracy as its gain over NO CONTEXT.
+  baselines that need no model: chance 0.200; most common gold position 0.213; informed chance 0.250 (a "no correct answer" option is present in 494 questions and correct in 0)
+  NO CONTEXT                     accuracy 0.204 [0.194, 0.214]  (chance 0.200; no context 0.204)   without the digit-option questions 0.203
+                                 same outcome under every option order 0.15 | probability on the five labels 0.00 [LOW: the model is not answering in this format] | tokens 70 | turns used 0 | picked "no correct answer" 0.21 | predicted positions {1: 311, 2: 484, 3: 601, 4: 483, 5: 591}
+  last 8 turns                   accuracy 0.201 [0.194, 0.208]  (chance 0.200; no context 0.204)   gain over no context -0.003 [-0.016, 0.010]   without the digit-option questions 0.201
+                                 same outcome under every option order 0.07 | probability on the five labels 0.00 [LOW: the model is not answering in this format] | tokens 184 | turns used 8 | picked "no correct answer" 0.20 | predicted positions {1: 199, 2: 531, 3: 466, 4: 815, 5: 459}
+  last 32 turns                  accuracy 0.198 [0.193, 0.202]  (chance 0.200; no context 0.204)   gain over no context -0.006 [-0.017, 0.004]   without the digit-option questions 0.197
+                                 same outcome under every option order 0.04 | probability on the five labels 0.00 [LOW: the model is not answering in this format] | tokens 548 | turns used 32 | picked "no correct answer" 0.20 | predicted positions {1: 168, 2: 875, 3: 293, 4: 698, 5: 436}
+  full dialogue                  accuracy 0.199 [0.197, 0.200]  (chance 0.200; no context 0.204)   gain over no context -0.005 [-0.016, 0.004]   without the digit-option questions 0.199
+                                 same outcome under every option order 0.01 | probability on the five labels 0.00 [LOW: the model is not answering in this format] | tokens 1188 | turns used 82 | picked "no correct answer" 0.20 | predicted positions {1: 56, 2: 590, 3: 264, 4: 795, 5: 765}
+  WRONG DIALOGUE (full length)   accuracy 0.197 [0.195, 0.200]  (chance 0.200; no context 0.204)   gain over no context -0.007 [-0.017, 0.003]   without the digit-option questions 0.197
+                                 same outcome under every option order 0.02 | probability on the five labels 0.00 [LOW: the model is not answering in this format] | tokens 1179 | turns used 81 | picked "no correct answer" 0.20 | predicted positions {1: 108, 2: 666, 3: 200, 4: 755, 5: 741}
+  letter labels, NO CONTEXT      accuracy 0.196 [0.185, 0.206]  (chance 0.200; no context 0.196)
+                                 same outcome under every option order 0.17 | probability on the five labels 0.00 [LOW: the model is not answering in this format] | tokens 69 | turns used 0 | picked "no correct answer" 0.21 | predicted positions {1: 735, 2: 356, 3: 877, 4: 253, 5: 249}
+  letter labels, full dialogue   accuracy 0.200 [0.197, 0.203]  (chance 0.200; no context 0.196)   gain over no context 0.004 [-0.007, 0.015]
+                                 same outcome under every option order 0.01 | probability on the five labels 0.00 [LOW: the model is not answering in this format] | tokens 1187 | turns used 82 | picked "no correct answer" 0.20 | predicted positions {1: 251, 2: 228, 3: 1150, 4: 670, 5: 171}
+  full dialogue minus WRONG DIALOGUE (the right evidence against a dialogue of similar length about something else): 0.002 [-0.001, 0.004]
+
+total seconds: 1027   batches redone item by item: 0
+RUNNER_STATUS: done 
+
+Ending Cell 10-----------------------------------------

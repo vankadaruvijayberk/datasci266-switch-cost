@@ -1,0 +1,69 @@
+
+===== attempt 1 2026-11-23T22:59:22Z runner f14554878397-20261123T190715Z =====
+Input Notebook:  /content/v1_E4_qwen15b_it.injected.ipynb
+Output Notebook: /content/drive/MyDrive/cs-mech/queue/executed/v1_E4_qwen15b_it.ipynb
+Working directory: /content
+Executing notebook with kernel: python3
+Executing Cell 1---------------------------------------
+Ending Cell 1------------------------------------------
+Executing Cell 2---------------------------------------
+Ending Cell 2------------------------------------------
+Executing Cell 3---------------------------------------
+runner overrides: {'TAGS': ['qwen15b_it'], 'OUT_TAG': 'v1', 'HEADLESS': True}
+
+Ending Cell 3------------------------------------------
+Executing Cell 4---------------------------------------
+Ending Cell 4------------------------------------------
+Executing Cell 5---------------------------------------
+Ending Cell 5------------------------------------------
+Executing Cell 6---------------------------------------
+Ending Cell 6------------------------------------------
+Executing Cell 7---------------------------------------
+Ending Cell 7------------------------------------------
+Executing Cell 8---------------------------------------
+Ending Cell 8------------------------------------------
+Executing Cell 9---------------------------------------
+Ending Cell 9------------------------------------------
+Executing Cell 10--------------------------------------
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]
+[    17.7s] miami pseudo items {'spa': 1500, 'eng': 1500} 13s
+
+[    36.1s] siarad pseudo items {'cym': 1500, 'eng': 442} 32s
+
+[    56.1s] patagonia pseudo items {'cym': 1500, 'spa': 1500} 52s
+
+[    71.3s] lince pseudo items {'eng': 1500, 'hin': 106} 67s
+
+E4 relocation-control report for qwen15b_it (Qwen/Qwen2.5-1.5B-Instruct, instruct), analysis owner: luan
+stub=False  n_mono_per_lang=1500  seed=0  E1 tag v1  gpu=NVIDIA A100-SXM4-80GB  tf32=True  code=e4-v1
+Metric, per item: surprisal at switched-into words minus surprisal at non-switch words (before any switch, or 3+
+after one), reordered minus natural, in bits. CODE-SWITCHED rows come from E1 (same model). MONOLINGUAL rows apply
+the same reordering to monolingual utterances cut into pseudo-blocks with block sizes copied from code-switched
+utterances of the same corpus. Baseline for each row: 0. DIFFERENCE = code-switched minus monolingual: what
+moving a real switch costs beyond what breaking word order costs. "length-adjusted" uses the residual of surprisal
+after a regression on subword and character counts fitted on all rows of the corpus. Intervals: 95%, by conversation.
+
+=== miami (eng-spa) ===   bits per extra subword in this corpus: +3.81
+  raw             MONOLINGUAL permuted minus natural +3.63 [+3.32, +3.92] (items 2164)   CODE-SWITCHED relocated minus natural +1.33 [+1.01, +1.69] (items 739)   DIFFERENCE -2.30 [-2.76, -1.82]
+  length-adjusted MONOLINGUAL permuted minus natural +4.42 [+4.17, +4.67] (items 2164)   CODE-SWITCHED relocated minus natural +1.69 [+1.37, +2.05] (items 739)   DIFFERENCE -2.73 [-3.14, -2.32]
+  check: in NATURAL monolingual text the pseudo switched-into words differ from other words by -1.09 bits raw, -1.13 length-adjusted (no switch there, so this should be near 0)
+
+=== siarad (cym-eng) ===   bits per extra subword in this corpus: +2.73
+  raw             MONOLINGUAL permuted minus natural +1.95 [+1.43, +2.46] (items 1552)   CODE-SWITCHED relocated minus natural -0.34 [-0.71, +0.08] (items 3091)   DIFFERENCE -2.29 [-2.86, -1.65]
+  length-adjusted MONOLINGUAL permuted minus natural +3.48 [+3.03, +3.90] (items 1552)   CODE-SWITCHED relocated minus natural +0.54 [+0.30, +0.80] (items 3091)   DIFFERENCE -2.93 [-3.40, -2.41]
+  check: in NATURAL monolingual text the pseudo switched-into words differ from other words by -1.63 bits raw, -1.86 length-adjusted (no switch there, so this should be near 0)
+
+=== patagonia (cym-spa) ===   bits per extra subword in this corpus: +4.65
+  raw             MONOLINGUAL permuted minus natural +1.84 [+1.24, +2.25] (items 2294)   CODE-SWITCHED relocated minus natural -0.36 [-1.13, +0.38] (items 452)   DIFFERENCE -2.20 [-3.13, -1.28]
+  length-adjusted MONOLINGUAL permuted minus natural +3.23 [+2.62, +3.71] (items 2294)   CODE-SWITCHED relocated minus natural +0.35 [-0.36, +1.05] (items 452)   DIFFERENCE -2.89 [-3.70, -2.01]
+  check: in NATURAL monolingual text the pseudo switched-into words differ from other words by -1.71 bits raw, -1.93 length-adjusted (no switch there, so this should be near 0)
+
+=== lince (eng-hin) ===   bits per extra subword in this corpus: +5.81
+  raw             MONOLINGUAL permuted minus natural +5.60 [+5.27, +5.92] (items 1441)   CODE-SWITCHED relocated minus natural +2.02 [+1.67, +2.38] (items 1053)   DIFFERENCE -3.58 [-4.03, -3.01]
+  length-adjusted MONOLINGUAL permuted minus natural +5.38 [+5.11, +5.67] (items 1441)   CODE-SWITCHED relocated minus natural +1.89 [+1.58, +2.18] (items 1053)   DIFFERENCE -3.50 [-3.89, -3.00]
+  check: in NATURAL monolingual text the pseudo switched-into words differ from other words by -0.77 bits raw, -0.55 length-adjusted (no switch there, so this should be near 0)
+
+total seconds: 77
+RUNNER_STATUS: done 
+
+Ending Cell 10-----------------------------------------
